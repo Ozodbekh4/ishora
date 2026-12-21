@@ -4,6 +4,7 @@ Qo'l ishoralarini **matnga va ovozga** aylantiruvchi veb-ilova. Gapirish imkoniy
 
 - Kameradan boshqa hech narsa kerak emas — server, hisob, internet talab qilinmaydi
 - **Oflayn ishlaydi** (PWA — telefonga ilova sifatida o'rnatiladi)
+- **11 ta ishora darhol ishlaydi** — o'rgatish shart emas
 - **216 ta tayyor ibora** 13 guruhda + ekran klaviaturasi (istalgan so'zni yozish)
 - Ishoralar **foydalanuvchining o'ziga o'rgatiladi** — standart imo-ishora bilish shart emas
 - Bir va **ikki qo'lli** ishoralar, qimirlamaydigan va harakatli ishoralar
@@ -72,6 +73,7 @@ Yoqmagan ishorani **O'tkazib yuborish** bilan tashlab ketasiz, istalgan paytda *
 
 | Bo'lim | Vazifasi |
 |---|---|
+| **Bazaviy** | O'rgatishsiz ishlaydigan 11 ta ishora. Ma'nosini o'zgartirish mumkin |
 | **Lug'at** | 216 ta tayyor ibora 13 guruhda. Har biriga ishora biriktiriladi. Yangi ibora ham qo'shsa bo'ladi |
 | **Tezkor** | Katta tugmalar — kamera ishlamasa yoki shoshilinch holatda bir teginishda ishlaydi |
 | **Klaviatura** | **Istalgan so'zni yozish** — so'z bashorati bilan. Lug'atda yo'q so'z, ism, joy nomi uchun |
@@ -79,13 +81,48 @@ Yoqmagan ishorani **O'tkazib yuborish** bilan tashlab ketasiz, istalgan paytda *
 | **O'rgatish** | Ishora yozib olish ustasi va **ketma-ket rejim** |
 | **Sozlamalar** | Aniqlik, qulaylik, ovoz, foydalanuvchilar, standart baza, zaxira nusxa |
 
+### Bazaviy ishoralar — darhol ishlaydi
+
+Ilovani birinchi marta ochganda ham **11 ta ishora ishlab turadi**, hech narsa o'rgatmasdan:
+
+| Ishora | Qanday qilinadi | Standart ma'nosi |
+|---|---|---|
+| 🖐️ Ochiq kaft | Barcha barmoqlar to'g'ri va yoyilgan | Salom |
+| ✊ Musht | Barcha barmoqlar yopiq | To'xtang |
+| 👍 Bosh barmoq yuqoriga | Musht, bosh barmoq tepaga | Ha |
+| 👎 Bosh barmoq pastga | Musht, bosh barmoq pastga | Yo'q |
+| ☝️ Bitta barmoq | Faqat ko'rsatkich to'g'ri | Suv bering |
+| ✌️ Ikki barmoq | Ko'rsatkich + o'rta, yoyilgan | Ovqat bering |
+| 🤚 Uch barmoq | Ko'rsatkich + o'rta + nomsiz | Hojatxonaga olib boring |
+| 👌 Halqa | Bosh barmoq va ko'rsatkich uchi birlashgan | Yaxshiman |
+| 🤙 Bosh barmoq + jimjiloq | Faqat shu ikkisi ochiq | Qo'ng'iroq qiling |
+| 🙌 Ikki ochiq kaft | Ikkala qo'l ochiq | Yordam bering! |
+| 👋 Kaftni silkitish | Ochiq kaftni o'ngga-chapga | Xayr |
+
+**Har birining ma'nosini o'zgartirish mumkin** — "Bazaviy" bo'limida matn maydoniga yangi iborani yozasiz. Keraksizini o'chirib qo'yasiz.
+
+#### Nega bular namuna emas, qoida?
+
+O'rgatilgan ishoralar KNN bilan ishlaydi — yozib olingan namunaga o'xshashlik o'lchanadi. Bu aniq, lekin namuna kimning qo'lidan olingan bo'lsa, o'shanga moslashadi.
+
+Bazaviy ishoralar hammaga ishlashi kerak, shuning uchun ular **geometrik qoidaga** asoslanadi: har bir barmoqning bo'g'imdagi burchagi, bosh barmoq yo'nalishi, barmoq uchlari orasidagi masofa, kaft normali. Bu o'lchovlar qo'lning kattaligiga, kameragacha masofaga va teri rangiga bog'liq emas.
+
+Qoidalar qo'lning kinematik modelida sinovdan o'tkazilgan: nuqtalarga ±0.014 shovqin qo'shilganda 94–100% to'g'ri, qo'l ±45° burilganda hammasi to'g'ri, barmoqlar to'liq bukilmaganda ham to'g'ri. Bo'sh osilgan qo'l hech qanday ishora deb tanilmaydi.
+
+**Cheklov:** qoida bilan faqat bir-biridan aniq farq qiladigan ishoralarni ajratish mumkin. Nozik farqli ishoralar uchun o'rgatish rejimi kerak.
+
+#### O'rgatilgan ishora doim ustun
+
+Agar siz biror shaklni o'zingiz yozib olsangiz, o'sha shakl ko'rsatilganda **sizning ma'noyingiz** chiqadi, bazaviy ma'no emas. Bazaviy ishora faqat mos keladigan o'rgatilgan ishora topilmaganda ishlaydi.
+
 ### Uch qatlamli qamrov
 
 Loyiha "hamma so'zga ishora" tamoyilida qurilmagan — bu na texnik, na insoniy jihatdan imkonsiz. Buning o'rniga:
 
 | Qatlam | Nima qoplaydi | Tezligi |
 |---|---|---|
-| **Ishoralar** | eng ko'p ishlatiladigan iboralar (216 tagacha) | 1 ishora = 1 ibora |
+| **Bazaviy ishoralar** | 11 ta eng kerakli ibora, o'rgatishsiz | darhol |
+| **O'rgatilgan ishoralar** | eng ko'p ishlatiladigan iboralar (216 tagacha) | 1 ishora = 1 ibora |
 | **Klaviatura** | **qolgan hamma so'z** | so'z bashorati bilan tez |
 | **Daktil** | ism, qisqa so'z | sekin, zaxira usul |
 
@@ -158,6 +195,7 @@ ishora/
 ├── js/
 │   ├── app.js                 interfeys va umumiy mantiq
 │   ├── recognizer.js          tanib olish yadrosi (KNN + DTW)
+│   ├── builtin.js             bazaviy ishoralar (geometrik qoidalar)
 │   ├── keyboard.js            ekran klaviaturasi va so'z bashorati
 │   ├── vocabulary.js          lug'at, alifbo, bashorat so'zlari
 │   ├── storage.js             IndexedDB, sozlamalar, zaxira

@@ -122,7 +122,8 @@
       <section class="card">
         <div class="tabs" role="tablist" id="tabs">
           <span class="tab-pill" id="tabPill" aria-hidden="true"></span>
-          <button class="tab" role="tab" data-tab="vocab" aria-selected="true" data-i18n="nav.vocab"></button>
+          <button class="tab" role="tab" data-tab="base" aria-selected="true" data-i18n="nav.base"></button>
+          <button class="tab" role="tab" data-tab="vocab" aria-selected="false" data-i18n="nav.vocab"></button>
           <button class="tab" role="tab" data-tab="quick" aria-selected="false" data-i18n="nav.quick"></button>
           <button class="tab" role="tab" data-tab="kb" aria-selected="false" data-i18n="nav.keyboard"></button>
           <button class="tab" role="tab" data-tab="alpha" aria-selected="false" data-i18n="nav.alphabet"></button>
@@ -131,8 +132,15 @@
           <button class="tab" role="tab" data-tab="help" aria-selected="false" data-i18n="nav.help"></button>
         </div>
 
+        <!-- ---- BAZAVIY ISHORALAR ---- -->
+        <div class="panel" id="panel-base" role="tabpanel" style="margin-top: 18px">
+          <h3 data-i18n="base.title"></h3>
+          <p class="hint" style="margin-bottom: 14px" data-i18n="base.intro"></p>
+          <div id="baseList"></div>
+        </div>
+
         <!-- ---- LUG'AT ---- -->
-        <div class="panel" id="panel-vocab" role="tabpanel" style="margin-top: 18px">
+        <div class="panel" id="panel-vocab" role="tabpanel" hidden style="margin-top: 18px">
           <h3 data-i18n="vocab.title"></h3>
           <p class="hint" data-i18n="vocab.intro"></p>
           <div class="progress-bar"><i id="vocabFill"></i></div>

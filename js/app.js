@@ -6,6 +6,7 @@ import { LANGS, t, initLang, setLang, getLang, applyI18n, speechLangs } from './
 import { CATEGORIES, ALPHABET, allPhrases } from './vocabulary.js';
 import { Recognizer, SampleCollector, packVec, unpackVec } from './recognizer.js';
 import { Keyboard } from './keyboard.js';
+import { BuiltinRecognizer, BUILTINS, defaultMap } from './builtin.js';
 import * as store from './storage.js';
 
 /* ------------------------------------------------------------
@@ -28,6 +29,8 @@ const S = {
   training: null, // o'rgatish ustasi holati
   series: null, // ketma-ket o'rgatish holati
   keyboard: null,
+  builtin: new BuiltinRecognizer(),
+  builtinMap: {},
   recognizer: new Recognizer(),
 };
 
@@ -43,7 +46,7 @@ const el = {};
   'outText', 'btnSpeak', 'btnCopy', 'btnSpace', 'btnBack', 'btnClear', 'emptyHint',
   'tabs', 'vocabList', 'vocabProgress', 'newPhrase', 'btnAddPhrase', 'quickGrid',
   'alphaGrid', 'scriptSelect', 'trainSteps', 'trainBody', 'setBody', 'helpBody', 'kbBody',
-  'toasts', 'confirmModal', 'confirmText', 'confirmYes', 'confirmNo', 'modeSelect',
+  'toasts', 'confirmModal', 'confirmText', 'confirmYes', 'confirmNo', 'modeSelect', 'baseList',
 ].forEach((k) => (el[k] = $(k)));
 
 const ctx = el.overlay.getContext('2d');
@@ -610,6 +613,9 @@ function refreshRecognizer() {
   if (S.mode === 'vocab') list = list.filter((g) => !g.letterId);
   else if (S.mode === 'alpha') list = list.filter((g) => !!g.letterId);
   S.recognizer.setGestures(list);
+  S.recognizer.setBuiltin(S.builtin);
+  // harflab yozish rejimida bazaviy ishoralar xalaqit bermasin
+  S.builtin.enabled = S.settings.useBuiltin !== false && S.mode !== 'alpha';
   S.recognizer.setOptions({
     threshold: S.settings.threshold,
     seqThreshold: S.settings.seqThreshold,
@@ -710,6 +716,82 @@ el.btnAddPhrase.addEventListener('click', () => {
 el.newPhrase.addEventListener('keydown', (e) => {
   if (e.key === 'Enter') el.btnAddPhrase.click();
 });
+
+/* ---------- bazaviy ishoralar ---------- */
+
+function loadBuiltinMap() {
+  const saved = store.getSetting('builtinMap_' + S.profileId, null);
+  S.builtinMap = saved && typeof saved === 'object' ? { ...defaultMap(), ...saved } : defaultMap();
+  S.builtin.setMap(S.builtinMap);
+  S.builtin.enabled = S.settings.useBuiltin !== false;
+  S.recognizer.setBuiltin(S.builtin);
+}
+
+function saveBuiltinMap() {
+  store.setSetting('builtinMap_' + S.profileId, S.builtinMap);
+  S.builtin.setMap(S.builtinMap);
+  refreshRecognizer();
+}
+
+function renderBase() {
+  const rows = BUILTINS.map((b) => {
+    const cur = S.builtinMap[b.id] || { text: b.text, enabled: true };
+    const tags = [];
+    if (b.hands === 2) tags.push(t('base.twoHands'));
+    if (b.dynamic) tags.push(t('base.dynamic'));
+    return `<div class="item" style="align-items:flex-start">
+      <span class="ico" style="font-size:1.8rem" aria-hidden="true">${b.icon}</span>
+      <span class="txt">
+        <b>${esc(b.name)}${tags.length ? ` <small style="color:var(--fg-mute)">· ${esc(tags.join(' · '))}</small>` : ''}</b>
+        <small>${esc(b.how)}</small>
+        <input type="text" class="base-text" data-bid="${esc(b.id)}"
+          value="${esc(cur.text)}" placeholder="${esc(t('base.meaningPh'))}"
+          style="margin-top:8px;max-width:340px" />
+      </span>
+      <label class="switch" style="min-height:auto">
+        <input type="checkbox" data-bon="${esc(b.id)}" ${cur.enabled !== false ? 'checked' : ''} />
+        <span class="sr-only">${esc(t('base.on'))}</span>
+      </label>
+    </div>`;
+  }).join('');
+
+  el.baseList.innerHTML = `
+    <label class="switch" style="margin-bottom:6px">
+      <input type="checkbox" id="useBuiltin" ${S.settings.useBuiltin !== false ? 'checked' : ''} />
+      <span>${esc(t('base.useBuiltin'))}</span>
+    </label>
+    <p class="hint" style="margin:0 0 14px">${esc(t('base.useBuiltinHint'))}</p>
+    <div class="items">${rows}</div>
+    <button class="btn btn-sm" id="baseReset" style="margin-top:14px">${esc(t('base.reset'))}</button>`;
+
+  $('useBuiltin').addEventListener('change', (e) => {
+    S.settings.useBuiltin = store.setSetting('useBuiltin', e.target.checked);
+    S.builtin.enabled = e.target.checked;
+    refreshRecognizer();
+  });
+  el.baseList.querySelectorAll('[data-bid]').forEach((inp) =>
+    inp.addEventListener('change', () => {
+      const id = inp.dataset.bid;
+      S.builtinMap[id] = { ...(S.builtinMap[id] || {}), text: inp.value.trim() || null };
+      saveBuiltinMap();
+      toast(t('base.saved'), 'ok');
+    })
+  );
+  el.baseList.querySelectorAll('[data-bon]').forEach((cb) =>
+    cb.addEventListener('change', () => {
+      const id = cb.dataset.bon;
+      S.builtinMap[id] = { ...(S.builtinMap[id] || {}), enabled: cb.checked };
+      saveBuiltinMap();
+    })
+  );
+  $('baseReset').addEventListener('click', async () => {
+    if (await confirmAsk(t('base.reset') + '?')) {
+      S.builtinMap = defaultMap();
+      saveBuiltinMap();
+      renderBase();
+    }
+  });
+}
 
 function saveCustom() {
   store.setSetting('customPhrases_' + S.profileId, S.customPhrases);
@@ -1570,7 +1652,7 @@ function switchTab(name) {
     b.setAttribute('aria-selected', String(b.dataset.tab === name))
   );
   moveTabPill();
-  ['vocab', 'quick', 'kb', 'alpha', 'train', 'set', 'help'].forEach((n) => {
+  ['base', 'vocab', 'quick', 'kb', 'alpha', 'train', 'set', 'help'].forEach((n) => {
     const p = $('panel-' + n);
     if (p) p.hidden = n !== name;
   });
@@ -1578,6 +1660,7 @@ function switchTab(name) {
   if (name === 'help') renderHelp();
   if (name === 'train') renderTrain();
   if (name === 'kb') renderKeyboard();
+  if (name === 'base') renderBase();
 }
 
 el.tabs.querySelectorAll('[data-tab]').forEach((b) =>
@@ -1599,6 +1682,7 @@ async function switchProfile(id) {
   S.profileId = id;
   store.setSetting('activeProfileId', id);
   loadCustom();
+  loadBuiltinMap();
   await loadGestures();
   renderProfiles();
   renderAll();
@@ -1627,6 +1711,7 @@ el.langSelect.addEventListener('change', (e) => {
 
 function renderAll() {
   applyI18n();
+  renderBase();
   renderVocab();
   renderQuick();
   renderAlpha();
@@ -1670,6 +1755,7 @@ async function init() {
     S.profiles = profiles;
     S.profileId = activeId;
     loadCustom();
+    loadBuiltinMap();
     await loadGestures();
   } catch (e) {
     toast('Xotira ochilmadi: ' + e.message, 'err');

@@ -7,7 +7,7 @@
    oshiring, aks holda brauzer eski nusxani ko'rsatadi.
    ============================================================ */
 
-const CACHE = 'ishora-v3';
+const CACHE = 'ishora-v5';
 
 const CORE = [
   './',
@@ -20,6 +20,7 @@ const CORE = [
   './js/recognizer.js',
   './js/storage.js',
   './js/keyboard.js',
+  './js/builtin.js',
   './icons/icon.svg',
   './fonts/bricolage-grotesque-latin-wght-normal.woff2',
   './fonts/bricolage-grotesque-latin-ext-wght-normal.woff2',
@@ -69,19 +70,46 @@ self.addEventListener('fetch', (e) => {
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;
 
-  // Avval keshdan, bo'lmasa tarmoqdan (va keshga yozib qo'yamiz)
+  /* Ikki xil strategiya.
+
+     1) Kod va sahifa (html, css, js) — AVVAL TARMOQ.
+        Sabab: yangi versiya chiqqanda foydalanuvchi uni darhol ko'rishi
+        kerak. Avval keshdan berilsa, odam eski dizaynni ko'rib turadi va
+        brauzer keshini qo'lda tozalashga majbur bo'ladi.
+        Tarmoq bo'lmasa — keshdan beriladi, ya'ni oflayn ishlash saqlanadi.
+
+     2) Og'ir va o'zgarmas fayllar (model, shriftlar, ikonkalar) —
+        AVVAL KESH. Ular deyarli hech qachon o'zgarmaydi va 24 MB
+        bo'lgani uchun har safar tarmoqdan tortib o'tirish ma'nosiz. */
+
+  const isAsset = /\/(vendor|fonts|icons)\//.test(url.pathname);
+
+  if (isAsset) {
+    e.respondWith(
+      caches.match(req).then(
+        (hit) =>
+          hit ||
+          fetch(req).then((res) => {
+            if (res && res.status === 200 && res.type === 'basic') {
+              const copy = res.clone();
+              caches.open(CACHE).then((c) => c.put(req, copy));
+            }
+            return res;
+          })
+      )
+    );
+    return;
+  }
+
   e.respondWith(
-    caches.match(req).then((hit) => {
-      if (hit) return hit;
-      return fetch(req)
-        .then((res) => {
-          if (res && res.status === 200 && res.type === 'basic') {
-            const copy = res.clone();
-            caches.open(CACHE).then((c) => c.put(req, copy));
-          }
-          return res;
-        })
-        .catch(() => caches.match('./index.html'));
-    })
+    fetch(req)
+      .then((res) => {
+        if (res && res.status === 200 && res.type === 'basic') {
+          const copy = res.clone();
+          caches.open(CACHE).then((c) => c.put(req, copy));
+        }
+        return res;
+      })
+      .catch(() => caches.match(req).then((hit) => hit || caches.match('./index.html')))
   );
 });

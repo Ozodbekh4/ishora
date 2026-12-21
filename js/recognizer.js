@@ -261,6 +261,7 @@ export function resampleSeq(frames) {
 export class Recognizer {
   constructor() {
     this.gestures = []; // {id, text, kind, handCount, samples[], seqs[]}
+    this.builtin = null; // BuiltinRecognizer — o'rgatilmagan bazaviy ishoralar
     this.opt = {
       threshold: 0.45, // qabul qilish chegarasi (kichik = qat'iy)
       seqThreshold: 0.55,
@@ -314,10 +315,17 @@ export class Recognizer {
     this._cand = null;
     this._candCount = 0;
     this._missFrames = 0;
+    if (this.builtin) this.builtin.reset();
   }
 
+  setBuiltin(b) {
+    this.builtin = b;
+  }
+
+  /** Tanish uchun hech narsa yo'qmi? Bazaviy ishoralar ham hisobga olinadi. */
   get isEmpty() {
-    return this.gestures.length === 0;
+    if (this.gestures.length) return false;
+    return !(this.builtin && this.builtin.enabled);
   }
 
   /** Harakat quvvati — bilakning so'nggi kadrlardagi siljishi.
@@ -453,7 +461,27 @@ export class Recognizer {
     const vec = buildStatic(hands, this.opt.mirrorSingle);
     if (!vec) return { state: 'nohand' };
 
-    const m = this.matchStatic(vec, handCount);
+    let m = this.matchStatic(vec, handCount);
+
+    /* O'rgatilgan ishora topilmasa, bazaviy (geometrik) ishoralarga
+       murojaat qilamiz. Tartib muhim: foydalanuvchi o'zi yozib olgan
+       ishora doim ustun turadi — u o'z qo'liga moslangan. */
+    if ((!m || m.distance > this.opt.threshold) && this.builtin) {
+      const b = this.builtin.match(hands);
+      if (b) {
+        m = {
+          gesture: {
+            id: 'b_' + b.def.id,
+            text: b.text,
+            builtin: true,
+            def: b.def,
+          },
+          distance: 0,
+          confidence: b.confidence,
+        };
+      }
+    }
+
     if (!m || m.distance > this.opt.threshold) {
       // Bitta noaniq kadr yig'ilgan ishonchni butunlay yo'qotmasin:
       // nolga tushirish o'rniga asta kamaytiramiz.

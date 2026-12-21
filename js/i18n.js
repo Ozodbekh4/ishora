@@ -23,6 +23,7 @@ export const LANGS = {
     },
 
     nav: {
+      base: 'Bazaviy',
       vocab: 'Lug\u02bbat',
       alphabet: 'Alifbo',
       quick: 'Tezkor',
@@ -60,7 +61,7 @@ export const LANGS = {
       unknown: 'Noma\u02bclum ishora',
       confidence: 'Ishonch',
       moving: 'Harakat\u2026',
-      empty: 'Hali birorta ishora o\u02bbrgatilmagan. "O\u02bbrgatish" bo\u02bblimidan boshlang.',
+      empty: 'Bazaviy ishoralar yoqilgan \u2014 "Bazaviy" bo\u02bblimidagi ishoralarni darhol sinab ko\u02bbring. O\u02bbz ishorangizni qo\u02bbshish uchun "O\u02bbrgatish" bo\u02bblimiga o\u02bbting.',
       emptyShort: 'Ishora o\u02bbrgatilmagan',
     },
 
@@ -75,6 +76,23 @@ export const LANGS = {
       clear: 'Tozalash',
       clearAsk: 'Matn to\u02bbliq tozalansinmi?',
       newLine: 'Yangi qator',
+    },
+
+    base: {
+      title: 'Bazaviy ishoralar',
+      intro:
+        'Bular darhol ishlaydi \u2014 o\u02bbrgatish shart emas. Ilova barmoqlarning holatini o\u02bblchab taniydi, shuning uchun har qanday qo\u02bblga mos keladi.',
+      meaning: 'Ma\u02bcnosi',
+      meaningPh: 'Bu ishora nimani bildirsin?',
+      on: 'Yoqilgan',
+      how: 'Qanday qilinadi',
+      saved: 'Ma\u02bcno o\u02bbzgartirildi',
+      useBuiltin: 'Bazaviy ishoralardan foydalanish',
+      useBuiltinHint:
+        'O\u02bbzingiz yozib olgan ishora doim ustun turadi. Bazaviy ishora faqat mos keladigan o\u02bbrgatilgan ishora topilmaganda ishlaydi.',
+      reset: 'Standart ma\u02bcnolarni qaytarish',
+      twoHands: 'ikki qo\u02bbl',
+      dynamic: 'harakatli',
     },
 
     vocab: {
