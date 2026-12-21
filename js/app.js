@@ -7,6 +7,7 @@ import { CATEGORIES, ALPHABET, allPhrases } from './vocabulary.js';
 import { Recognizer, SampleCollector, packVec, unpackVec } from './recognizer.js';
 import { Keyboard } from './keyboard.js';
 import { BuiltinRecognizer, BUILTINS, defaultMap } from './builtin.js';
+import { UzslEngine, prettyLabel, UZSL_SIGNS } from './uzsl.js';
 import * as store from './storage.js';
 
 /* ------------------------------------------------------------
@@ -30,6 +31,7 @@ const S = {
   series: null, // ketma-ket o'rgatish holati
   keyboard: null,
   builtin: new BuiltinRecognizer(),
+  uzsl: null, // UzSL rejimi dvigateli (faqat so'ralganda yuklanadi)
   builtinMap: {},
   recognizer: new Recognizer(),
 };
@@ -315,6 +317,7 @@ async function startCamera() {
     el.camToggle.textContent = t('cam.stop');
     setStatus('ready');
     loop();
+    if (S.mode === 'uzsl') ensureUzsl();
   } catch (e) {
     const name = e && e.name;
     if (name === 'NotAllowedError' || name === 'SecurityError') {
@@ -367,7 +370,11 @@ async function loop() {
     sending = true;
     lastFrameAt = now;
     try {
-      await S.hands.send({ image: el.video });
+      if (S.mode === 'uzsl' && S.uzsl && S.uzsl.ready) {
+        await S.uzsl.send(el.video);
+      } else {
+        await S.hands.send({ image: el.video });
+      }
     } catch (e) {
       /* kadr tashlab ketilishi mumkin */
     }
@@ -857,6 +864,112 @@ el.scriptSelect.addEventListener('change', () => {
 });
 
 /* ------------------------------------------------------------
+   UzSL REJIMI (50 ta imo-ishora)
+   Alohida model, alohida kuzatuv quvuri. Faqat so'ralganda yuklanadi.
+   ------------------------------------------------------------ */
+
+async function ensureUzsl() {
+  if (!S.uzsl) {
+    S.uzsl = new UzslEngine();
+    S.uzsl.onProgress = (p) => setRing(p, p >= 1);
+    S.uzsl.onFrame = (res) => drawHolistic(res);
+    S.uzsl.onResult = (label, conf, err) => {
+      if (err || !label) {
+        el.detectLabel.textContent = t('rec.unknown');
+        el.detectLabel.classList.add('dim');
+        return;
+      }
+      const text = prettyLabel(label);
+      el.detectLabel.textContent = text;
+      el.detectLabel.classList.remove('dim');
+      el.detectSub.textContent = Math.round(conf * 100) + '%';
+      // Ishonch past bo'lsa matnga yozmaymiz — noto'g'ri so'z aytilgandan
+      // ko'ra hech narsa aytmagan yaxshiroq.
+      if (conf >= 0.55) {
+        appendPhrase(text);
+        if (S.settings.speakOnDetect) speak(text);
+        if (S.settings.effects !== 'off') {
+          el.stageWrap.classList.remove('hit');
+          void el.stageWrap.offsetWidth;
+          el.stageWrap.classList.add('hit');
+          setTimeout(() => el.stageWrap.classList.remove('hit'), 600);
+        }
+      } else {
+        el.detectSub.textContent = t('uzsl.lowConf', { label: text });
+      }
+    };
+  }
+  if (S.uzsl.ready) return true;
+
+  const parts = {
+    labels: t('uzsl.partLabels'),
+    runtime: t('uzsl.partRuntime'),
+    model: t('uzsl.partModel'),
+    holistic: t('uzsl.partHolistic'),
+  };
+  try {
+    el.detectLabel.classList.add('dim');
+    await S.uzsl.load((k) => {
+      el.detectLabel.textContent = t('uzsl.loading', { part: parts[k] || k });
+    });
+    el.detectLabel.textContent = t('uzsl.ready');
+    el.emptyHint.textContent = t('uzsl.note') + ' ' + t('uzsl.source');
+    toast(t('uzsl.ready'), 'ok');
+    return true;
+  } catch (e) {
+    toast(t('uzsl.failed') + ' ' + (e && e.message ? e.message : ''), 'err');
+    S.mode = 'vocab';
+    if (el.modeSelect) el.modeSelect.value = 'vocab';
+    refreshRecognizer();
+    return false;
+  }
+}
+
+/** Holistic natijasini chizish: qo'llar yorqin, yuz nuqtalari xira */
+function drawHolistic(res) {
+  const w = el.overlay.width;
+  const h = el.overlay.height;
+  ctx.clearRect(0, 0, w, h);
+  const unit = w / 400;
+  const fx = S.settings.effects !== 'off' && !S.settings.contrast;
+
+  if (res.faceLandmarks) {
+    ctx.fillStyle = 'rgba(243,238,251,0.22)';
+    for (const l of res.faceLandmarks) {
+      ctx.beginPath();
+      ctx.arc(l.x * w, l.y * h, 0.9 * unit, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+  const drawHand = (lms, color) => {
+    if (!lms) return;
+    if (fx) {
+      ctx.shadowColor = color;
+      ctx.shadowBlur = 12 * unit;
+    }
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 3 * unit;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    for (const [a, b] of CONNECTIONS) {
+      if (!lms[a] || !lms[b]) continue;
+      ctx.moveTo(lms[a].x * w, lms[a].y * h);
+      ctx.lineTo(lms[b].x * w, lms[b].y * h);
+    }
+    ctx.stroke();
+    ctx.shadowBlur = 0;
+    ctx.fillStyle = color;
+    for (const l of lms) {
+      ctx.beginPath();
+      ctx.arc(l.x * w, l.y * h, 3 * unit, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  };
+  drawHand(res.rightHandLandmarks, S.settings.contrast ? '#ffffff' : '#ffb454');
+  drawHand(res.leftHandLandmarks, S.settings.contrast ? '#ffd400' : '#5fd6a4');
+}
+
+/* ------------------------------------------------------------
    EKRAN KLAVIATURASI
    ------------------------------------------------------------ */
 
@@ -1060,7 +1173,10 @@ function renderTrain() {
           <option value="dynamic">${esc(t('train.kindDynamic'))}</option>
         </select>
       </label>
-      <p class="hint" style="margin-bottom:14px">• ${esc(t('train.tip1'))}<br>• ${esc(t('train.tip2'))}<br>• ${esc(t('train.tip3'))}</p>
+      <p class="hint" style="margin-bottom:10px">• ${esc(t('train.tip1'))}<br>• ${esc(t('train.tip2'))}<br>• ${esc(t('train.tip3'))}</p>
+      <p class="notice" style="margin-bottom:14px">${esc(t('dict.use'))}
+        <a href="https://imo-ishora.uz/search" target="_blank" rel="noopener"
+           style="color:var(--amber);display:inline-block;margin-top:6px">${esc(t('dict.openSearch'))} ↗</a></p>
       <div class="row">
         <button class="btn btn-primary" id="trStart">${esc(t('train.startRec'))}</button>
         <button class="btn btn-ghost" id="trCancel">${esc(t('train.cancel'))}</button>
@@ -1623,6 +1739,30 @@ function renderHelp() {
     <h3>${esc(t('help.h1'))}</h3><p>${nl(t('help.p1'))}</p>
     <h3>${esc(t('help.h2'))}</h3><p>${nl(t('help.p2'))}</p>
     <h3 style="color:var(--warn)">${esc(t('help.h3'))}</h3><p>${nl(t('help.p3'))}</p>
+    <h3>${esc(t('dict.title'))}</h3>
+    <p>${esc(t('dict.intro'))}</p>
+    <p>${esc(t('dict.use'))}</p>
+    <div class="row" style="margin-bottom:10px">
+      ${[
+        ['https://imo-ishora.uz/dictionary/20-tez-tez-islatiladigan-sozlar', t('dict.catCommon')],
+        ['https://imo-ishora.uz/dictionary/9-sifoxona', t('dict.catHospital')],
+        ['https://imo-ishora.uz/dictionary/12-taomlar', t('dict.catFood')],
+        ['https://imo-ishora.uz/dictionary/8-oila', t('dict.catFamily')],
+        ['https://imo-ishora.uz/dictionary/7-tanisuv', t('dict.catMeet')],
+        ['https://imo-ishora.uz/', t('dict.open')],
+      ].map(([u, label]) => `<a class="btn btn-sm" href="${u}" target="_blank" rel="noopener">${esc(label)} ↗</a>`).join('')}
+    </div>
+    <p class="hint" style="margin-bottom:18px">${esc(t('dict.owner'))}</p>
+
+    <h3>${esc(t('uzsl.title'))}</h3>
+    <p>${esc(t('uzsl.note'))}</p>
+    <p class="hint">${esc(t('uzsl.source'))}</p>
+    <details style="margin-bottom:14px">
+      <summary style="cursor:pointer;padding:8px 0">${esc(t('uzsl.signList'))} (50)</summary>
+      <div class="quick-grid" style="margin-top:10px">${UZSL_SIGNS.map(
+        (sg) => `<div class="quick-btn" style="min-height:58px;font-size:0.86rem;cursor:default">${esc(prettyLabel(sg))}</div>`
+      ).join('')}</div>
+    </details>
     <h3>${esc(t('help.h4'))}</h3><p>${nl(t('help.p4'))}</p>
     <p class="notice" id="swInfo"></p>`;
   const sw = $('swInfo');
@@ -1744,9 +1884,22 @@ async function init() {
   /* kirish rejimi */
   if (el.modeSelect) {
     el.modeSelect.value = S.mode;
-    el.modeSelect.addEventListener('change', (e) => {
-      S.mode = e.target.value;
-      refreshRecognizer();
+    el.modeSelect.addEventListener('change', async (e) => {
+      const want = e.target.value;
+      if (want === 'uzsl') {
+        const ok = await confirmAsk(t('uzsl.ask'));
+        if (!ok) {
+          e.target.value = S.mode;
+          return;
+        }
+        S.mode = 'uzsl';
+        refreshRecognizer();
+        await ensureUzsl();
+      } else {
+        S.mode = want;
+        if (S.uzsl) S.uzsl.reset();
+        refreshRecognizer();
+      }
     });
   }
 

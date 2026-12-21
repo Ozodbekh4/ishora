@@ -5,6 +5,7 @@ Qo'l ishoralarini **matnga va ovozga** aylantiruvchi veb-ilova. Gapirish imkoniy
 - Kameradan boshqa hech narsa kerak emas — server, hisob, internet talab qilinmaydi
 - **Oflayn ishlaydi** (PWA — telefonga ilova sifatida o'rnatiladi)
 - **11 ta ishora darhol ishlaydi** — o'rgatish shart emas
+- **UzSL rejimi** — 50 ta haqiqiy o'zbek imo-ishorasi (ixtiyoriy)
 - **216 ta tayyor ibora** 13 guruhda + ekran klaviaturasi (istalgan so'zni yozish)
 - Ishoralar **foydalanuvchining o'ziga o'rgatiladi** — standart imo-ishora bilish shart emas
 - Bir va **ikki qo'lli** ishoralar, qimirlamaydigan va harakatli ishoralar
@@ -115,6 +116,46 @@ Qoidalar qo'lning kinematik modelida sinovdan o'tkazilgan: nuqtalarga ±0.014 sh
 
 Agar siz biror shaklni o'zingiz yozib olsangiz, o'sha shakl ko'rsatilganda **sizning ma'noyingiz** chiqadi, bazaviy ma'no emas. Bazaviy ishora faqat mos keladigan o'rgatilgan ishora topilmaganda ishlaydi.
 
+### Rasmiy UzSL lug'ati — imo-ishora.uz
+
+Ilova ishorani yozib olish oynasidan va Yordam bo'limidan **imo-ishora.uz** saytiga havola beradi. Bu o'zbek imo-ishora tilining rasmiy onlayn lug'ati: 2000+ so'z, har biri video bilan, 20 ta toifada (shu jumladan **Şifoxona** va **Tez-tez ishlatiladigan sözlar** — bizning maqsadimizga eng mos ikkitasi).
+
+Lug'at Toshkent shahar **"SHAROIT PLYUS"** nogironlar jamoat birlashmasiga tegishli, FESF dasturchiligida. U lingvistlar, karlar hamjamiyati yetakchilari va imo-ishora tili olimlari bilan birgalikda tuzilgan.
+
+**Nega bu muhim:** ilova foydalanuvchiga o'z ishorasini o'ylab topishga ruxsat beradi — bu qo'l imkoniyati cheklanganlar uchun zarur. Lekin imkoni bo'lsa, **haqiqiy UzSL ishorasini** o'rgangan yaxshiroq: shunda foydalanuvchini boshqa odamlar ham tushunadi, faqat ilova emas.
+
+**Muhim:** bu loyiha lug'atdan hech narsa ko'chirmaydi — faqat havola beradi. Sayt materiallari himoyalangan (© SHAROIT PLYUS). Agar ularning video yoki ma'lumotlaridan foydalanmoqchi bo'lsangiz, to'g'ridan-to'g'ri murojaat qiling: imoishora.uz@gmail.com
+
+### UzSL rejimi — 50 ta haqiqiy imo-ishora
+
+Ixtiyoriy rejim. Yoqilsa, ilova **50 ta o'zbek imo-ishora tili belgisini** taniydi: *assalomu alaykum, iltimos, yordam berish, kitob, maktab, bozor, qor, poezd…* (to'liq ro'yxat ilovaning "Yordam" bo'limida).
+
+**Manba.** Model quyidagi ilmiy loyihadan olingan — **muallifning ruxsati bilan**:
+
+> *Vision-Based Isolated Dynamic Uzbek Sign Language (UzSL) Recognition with Manual and Non-Manual Features for Real-Time Applications*
+> https://github.com/akkomron/uzslr-isolated-dynamic
+
+PyTorch modeli ONNX formatiga o'tkazildi va brauzerda `onnxruntime-web` orqali ishlaydi — server kerak emas.
+
+**O'tkazish tekshirilgan:**
+- Qayta ishlash kodi asl nusxaga **aynan teng** (farq 0.000, NaN li kirishlarda ham)
+- ONNX chiqishi PyTorch bilan **3.6×10⁻⁷** aniqlikda mos, 20/20 bir xil javob
+- Brauzerda bir bashorat **~16 ms**
+
+**Cheklovlar — muhim:**
+
+| | |
+|---|---|
+| **Yuz kerak** | Model kirishidagi 118 nuqtadan 76 tasi yuz (lab, ko'z, burun). Imo-ishora tilida yuz ifodasi grammatik ma'no tashiydi. **Yuz ko'rinmasa model ishlamaydi** — karavotda yotgan yoki niqob taqqan foydalanuvchi uchun yaramaydi |
+| **~48 MB** | Holistic (26 MB) + ONNX Runtime (14 MB) + model (7 MB). Faqat rejim yoqilganda yuklanadi, keyin keshlanadi |
+| **Og'irroq** | Holistic yuz + tana + ikki qo'lni kuzatadi — oddiy rejimdan ancha ko'p resurs talab qiladi |
+| **87% aniqlik** | Muallifning sinov to'plamida. Boshqa odamda va boshqa yorug'likda pasayadi. Ayrim so'zlar zaif: `internet` f1=0.29, `bozor` f1=0.50 |
+| **Lug'at boshqacha** | 50 ta so'z umumiy/o'quv lug'ati. Kundalik ehtiyoj so'zlari (suv, og'riq, dori, hojatxona) unda **yo'q** |
+
+Shuning uchun UzSL rejimi asosiy rejimni **almashtirmaydi** — yonida turadi. Asosiy rejim yengil, tez va yuzni talab qilmaydi.
+
+Ishonch 55% dan past bo'lsa so'z matnga **yozilmaydi** — noto'g'ri so'z aytilgandan ko'ra hech narsa aytmagan yaxshiroq.
+
 ### Uch qatlamli qamrov
 
 Loyiha "hamma so'zga ishora" tamoyilida qurilmagan — bu na texnik, na insoniy jihatdan imkonsiz. Buning o'rniga:
@@ -192,10 +233,12 @@ ishora/
 ├── sw.js                      Service Worker (oflayn ishlash)
 ├── css/style.css              ko'rinish, qulaylik rejimlari
 ├── base-model.json            ixtiyoriy: tayyor ishoralar to'plami
+├── models/                    UzSL modeli (ONNX) va belgilar ro'yxati
 ├── js/
 │   ├── app.js                 interfeys va umumiy mantiq
 │   ├── recognizer.js          tanib olish yadrosi (KNN + DTW)
 │   ├── builtin.js             bazaviy ishoralar (geometrik qoidalar)
+│   ├── uzsl.js                UzSL rejimi (50 ishora, ONNX model)
 │   ├── keyboard.js            ekran klaviaturasi va so'z bashorati
 │   ├── vocabulary.js          lug'at, alifbo, bashorat so'zlari
 │   ├── storage.js             IndexedDB, sozlamalar, zaxira
@@ -262,4 +305,10 @@ Qo'l bir-ikki kadrga yo'qolsa yoki noaniq tanilsa, yig'ilgan ishonch **butunlay 
 - WebAssembly SIMD qo'llab-quvvatlanishi (2021-yildan keyingi barcha brauzerlarda bor)
 - `https://` yoki `localhost`
 
-Kutubxona: [MediaPipe Hands](https://github.com/google-ai-edge/mediapipe) (Apache 2.0), loyiha ichida `vendor/mediapipe/` papkasida.
+## 10. Manbalar va minnatdorchilik
+
+- [MediaPipe Hands / Holistic](https://github.com/google-ai-edge/mediapipe) — Google, Apache 2.0. Loyiha ichida: `vendor/mediapipe/`, `vendor/holistic/`
+- [ONNX Runtime Web](https://github.com/microsoft/onnxruntime) — Microsoft, MIT. Loyiha ichida: `vendor/ort/`
+- [Bricolage Grotesque](https://github.com/ateliertriay/bricolage) — SIL Open Font License. Loyiha ichida: `fonts/`
+- **[imo-ishora.uz](https://imo-ishora.uz/)** — O'zbek imo-ishora tilining rasmiy lug'ati, Toshkent shahar "SHAROIT PLYUS" nogironlar jamoat birlashmasi. Ilova faqat havola beradi, material ko'chirilmagan
+- **[uzslr-isolated-dynamic](https://github.com/akkomron/uzslr-isolated-dynamic)** — UzSL modeli va uning qayta ishlash mantig'i. Muallif ruxsati bilan ishlatilgan. UzSL rejimidan foydalansangiz, iltimos, ularning ishiga havola bering.

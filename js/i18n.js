@@ -51,6 +51,44 @@ export const LANGS = {
       modeVocab: 'So\u02bbz va iboralar',
       modeAlpha: 'Harflab yozish',
       modeAll: 'Hammasi',
+      modeUzsl: 'UzSL \u2014 50 ta imo-ishora',
+    },
+
+    dict: {
+      title: 'Rasmiy UzSL lug\u02bbati',
+      intro:
+        'imo-ishora.uz \u2014 o\u02bbzbek imo-ishora tilining rasmiy onlayn lug\u02bbati: 2000+ so\u02bbz, har biri video bilan. Lingvistlar, karlar hamjamiyati yetakchilari va imo-ishora tili olimlari bilan birgalikda tuzilgan.',
+      use:
+        'Ishorani yozib olishdan oldin shu yerdan uning TO\u02bcG\u02bcRI bajarilishini ko\u02bbrib oling. Shunda sizning ishorangiz boshqa odamlar tushunadigan haqiqiy imo-ishora bo\u02bbladi.',
+      open: 'Lug\u02bbatni ochish',
+      openSearch: 'Lug\u02bbatdan qidirish',
+      catHospital: '\u015eifoxona',
+      catCommon: 'Tez-tez ishlatiladigan so\u02bbzlar',
+      catFood: 'Taomlar',
+      catFamily: 'Oila',
+      catMeet: 'Tani\u015fuv',
+      owner:
+        'Lug\u02bbat Toshkent shahar "SHAROIT PLYUS" nogironlar jamoat birlashmasiga tegishli. Bu ilova unga faqat havola beradi \u2014 video va materiallar ko\u02bbchirilmagan.',
+    },
+
+    uzsl: {
+      title: 'UzSL rejimi',
+      ask:
+        'Bu rejim qo\u02bbshimcha ~48 MB yuklab oladi va YUZINGIZ kameraga ko\u02bbrinib turishini talab qiladi. Davom etaylikmi?',
+      loading: 'Yuklanmoqda: {part}',
+      partLabels: 'ro\u02bbyxat',
+      partRuntime: 'hisoblash kutubxonasi',
+      partModel: 'model',
+      partHolistic: 'yuz va tana kuzatuvi',
+      ready: 'UzSL rejimi tayyor \u2014 ishorani bajaring',
+      failed: 'UzSL rejimi yuklanmadi:',
+      collecting: 'Ishora yozilmoqda\u2026',
+      needFace: 'Yuzingiz kameraga ko\u02bbrinsin',
+      lowConf: 'Ishonchsiz: {label}',
+      note:
+        'Bu model 50 ta ishorani taniydi va muallifning ma\u02bclumotlarida 87% aniqlik ko\u02bbrsatgan. Boshqa odamda va boshqa yorug\u02bblikda aniqlik pasayishi mumkin.',
+      source: 'Manba: akkomron/uzslr-isolated-dynamic (muallif ruxsati bilan)',
+      signList: 'Taniydigan ishoralar',
     },
 
     rec: {

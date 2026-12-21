@@ -7,7 +7,7 @@
    oshiring, aks holda brauzer eski nusxani ko'rsatadi.
    ============================================================ */
 
-const CACHE = 'ishora-v5';
+const CACHE = 'ishora-v8';
 
 const CORE = [
   './',
@@ -21,6 +21,7 @@ const CORE = [
   './js/storage.js',
   './js/keyboard.js',
   './js/builtin.js',
+  './js/uzsl.js',
   './icons/icon.svg',
   './fonts/bricolage-grotesque-latin-wght-normal.woff2',
   './fonts/bricolage-grotesque-latin-ext-wght-normal.woff2',
@@ -68,7 +69,27 @@ self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
-  if (url.origin !== location.origin) return;
+
+  /* CDN'dan kelgan UzSL kutubxonalarini ham keshlaymiz — shunda
+     birinchi yuklanishdan keyin bu rejim ham oflayn ishlaydi. */
+  if (url.origin !== location.origin) {
+    if (url.hostname === 'cdn.jsdelivr.net') {
+      e.respondWith(
+        caches.match(req).then(
+          (hit) =>
+            hit ||
+            fetch(req).then((res) => {
+              if (res && (res.status === 200 || res.type === 'opaque')) {
+                const copy = res.clone();
+                caches.open(CACHE).then((c) => c.put(req, copy));
+              }
+              return res;
+            })
+        )
+      );
+    }
+    return;
+  }
 
   /* Ikki xil strategiya.
 
@@ -82,7 +103,7 @@ self.addEventListener('fetch', (e) => {
         AVVAL KESH. Ular deyarli hech qachon o'zgarmaydi va 24 MB
         bo'lgani uchun har safar tarmoqdan tortib o'tirish ma'nosiz. */
 
-  const isAsset = /\/(vendor|fonts|icons)\//.test(url.pathname);
+  const isAsset = /\/(vendor|fonts|icons|models)\//.test(url.pathname);
 
   if (isAsset) {
     e.respondWith(
