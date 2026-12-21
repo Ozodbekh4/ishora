@@ -1,0 +1,290 @@
+/* ============================================================
+   i18n.js — interfeys tillari
+   ------------------------------------------------------------
+   YANGI TIL QO'SHISH:
+   1. Quyidagi LANGS obyektiga yangi kalit qo'shing (masalan "ru").
+   2. "uz" dagi barcha kalitlarni nusxalab, qiymatlarini tarjima qiling.
+   3. Tayyor — til tanlash ro'yxatida avtomatik paydo bo'ladi.
+
+   HTML da matn qo'yish:   <span data-i18n="app.title"></span>
+   Atribut qo'yish:        <input data-i18n-placeholder="train.namePh">
+   JS da:                  t('app.title')
+   ============================================================ */
+
+export const LANGS = {
+  uz: {
+    _name: "O'zbekcha",
+    _dir: 'ltr',
+    _speech: ['uz-UZ', 'tr-TR', 'ru-RU'], // ovoz tanlash tartibi
+
+    app: {
+      title: 'Ishora → Matn',
+      subtitle: 'Qo\u02bbl ishoralarini matnga va ovozga aylantiruvchi vosita',
+    },
+
+    nav: {
+      vocab: 'Lug\u02bbat',
+      alphabet: 'Alifbo',
+      quick: 'Tezkor',
+      train: 'O\u02bbrgatish',
+      settings: 'Sozlamalar',
+      help: 'Yordam',
+    },
+
+    cam: {
+      start: 'Kamerani yoqish',
+      stop: 'To\u02bbxtatish',
+      starting: 'Kamera yoqilmoqda\u2026',
+      loading: 'Model yuklanmoqda\u2026',
+      ready: 'Tayyor \u2014 ishora ko\u02bbrsating',
+      noHand: 'Qo\u02bbl ko\u02bbrinmayapti',
+      denied: 'Kameraga ruxsat berilmadi. Brauzer sozlamalaridan ruxsat bering.',
+      insecure:
+        'Kamera faqat https:// yoki localhost manzilida ishlaydi. README faylidagi ishga tushirish yo\u02bbriqnomasiga qarang.',
+      noCam: 'Kamera topilmadi.',
+      failed: 'Kamerani ochib bo\u02bblmadi:',
+      mirror: 'Oyna effekti',
+      hands: 'Topilgan qo\u02bbl:',
+    },
+
+    rec: {
+      waiting: 'Kutilmoqda',
+      detected: 'Tanildi',
+      unknown: 'Noma\u02bclum ishora',
+      confidence: 'Ishonch',
+      moving: 'Harakat\u2026',
+      empty: 'Hali birorta ishora o\u02bbrgatilmagan. "O\u02bbrgatish" bo\u02bblimidan boshlang.',
+      emptyShort: 'Ishora o\u02bbrgatilmagan',
+    },
+
+    text: {
+      label: 'Yig\u02bbilgan matn',
+      placeholder: 'Bu yerda ishoralardan yig\u02bbilgan matn paydo bo\u02bbladi\u2026',
+      speak: 'O\u02bbqish',
+      copy: 'Nusxa',
+      copied: 'Nusxalandi',
+      space: 'Bo\u02bbsh joy',
+      backspace: 'Bitta o\u02bbchirish',
+      clear: 'Tozalash',
+      clearAsk: 'Matn to\u02bbliq tozalansinmi?',
+      newLine: 'Yangi qator',
+    },
+
+    vocab: {
+      title: 'So\u02bbz va iboralar lug\u02bbati',
+      intro:
+        'Har bir ibora uchun o\u02bbzingizga qulay ishorani yozib oling. Standart imo-ishora shart emas \u2014 qo\u02bblingiz bajara oladigan harakatni tanlang.',
+      trained: 'o\u02bbrgatilgan',
+      untrained: 'bo\u02bbsh',
+      record: 'Yozib olish',
+      rerecord: 'Qayta yozish',
+      remove: 'O\u02bbchirish',
+      removeAsk: 'Bu ishora o\u02bbchirilsinmi?',
+      add: 'Yangi ibora qo\u02bbshish',
+      addPh: 'Ibora matnini yozing\u2026',
+      samples: 'namuna',
+      emergency: 'Shoshilinch',
+      progress: 'O\u02bbrgatilgan: {done} / {total}',
+      speakOnDetect: 'Tanilganda darhol ovoz chiqarsin',
+    },
+
+    alpha: {
+      title: 'Alifbo (daktil)',
+      intro:
+        'Harflab yozish sekin \u2014 uni faqat ism, joy nomi va lug\u02bbatda yo\u02bbq so\u02bbzlar uchun ishlating. Har bir harf uchun barmoq ishorasini o\u02bbzingiz yozib olasiz.',
+      newAlpha: 'Yangi alifbo (28 harf)',
+      oldAlpha: 'Amaldagi yozuv (o\u02bb, g\u02bb, sh, ch)',
+      outputAs: 'Matnni shu yozuvda chiqarish:',
+      apostrophe: 'Tutuq belgisi',
+    },
+
+    quick: {
+      title: 'Tezkor iboralar',
+      intro:
+        'Kamera ishlamasa yoki shoshilinch holatda \u2014 tugmani bosing. Ishora o\u02bbrgatish shart emas.',
+      hint: 'Tugmani bosing \u2014 matnga qo\u02bbshiladi va ovoz chiqadi.',
+    },
+
+    train: {
+      title: 'Ishora yozib olish',
+      step1: 'Qaysi ibora uchun?',
+      step2: 'Ishorani ko\u02bbrsating',
+      step3: 'Tekshirish',
+      pick: 'Lug\u02bbatdan tanlang yoki yangisini yozing',
+      namePh: 'Yangi ibora matni\u2026',
+      kind: 'Ishora turi',
+      kindStatic: 'Qimirlamaydigan (qo\u02bbl bir holatda turadi)',
+      kindDynamic: 'Harakatli (qo\u02bbl harakat qiladi)',
+      kindAuto: 'O\u02bbzi aniqlasin',
+      handsOne: 'Bir qo\u02bbl',
+      handsTwo: 'Ikki qo\u02bbl',
+      handsAuto: 'O\u02bbzi aniqlasin',
+      startRec: 'Yozib olishni boshlash',
+      getReady: 'Tayyorlaning\u2026',
+      holdNow: 'Ushlab turing!',
+      doNow: 'Harakatni bajaring!',
+      captured: '{n} ta namuna olindi',
+      needHand: 'Qo\u02bbl ko\u02bbrinmayapti \u2014 qo\u02bblingizni kameraga tuting',
+      again: 'Yana bir marta',
+      save: 'Saqlash',
+      saved: 'Saqlandi',
+      cancel: 'Bekor qilish',
+      testHint: 'Endi shu ishorani ko\u02bbrsating \u2014 to\u02bbg\u02bbri tanilayotganini tekshiring.',
+      tip1: 'Qo\u02bblingiz to\u02bbliq kadrda bo\u02bblsin.',
+      tip2: 'Yorug\u02bblik yuzingizga emas, qo\u02bblingizga tushsin.',
+      tip3: 'Har safar biroz boshqacha burchakda ko\u02bbrsating \u2014 shunda aniqroq taniydi.',
+      needCam: 'Avval kamerani yoqing.',
+      tooFew:
+        'Yetarli namuna yig\u02bbilmadi \u2014 ishora saqlanmadi. Qo\u02bblingiz kamerada to\u02bbliq ko\u02bbringanini tekshirib, qaytadan urinib ko\u02bbring.',
+      tooFewHint:
+        'Sabablari: qo\u02bbl kadrdan chiqib ketgan, yorug\u02bblik yetarli emas yoki qurilma sekin ishlayapti. Sozlamalardan "Yengil" model sifatini tanlab ko\u02bbring.',
+      conflict:
+        'Diqqat: bu ishora "{other}" ishorasiga juda o\u02bbxshash. Boshqacharoq ishora tanlashni maslahat beramiz.',
+    },
+
+    set: {
+      title: 'Sozlamalar',
+      profile: 'Foydalanuvchi',
+      profileNew: 'Yangi foydalanuvchi',
+      profileNamePh: 'Ism\u2026',
+      profileHint:
+        'Har bir foydalanuvchining o\u02bbz ishoralari bo\u02bbladi. Bitta qurilmada bir necha kishi ishlatishi mumkin.',
+      profileRemove: 'Foydalanuvchini o\u02bbchirish',
+      profileRemoveAsk: 'Bu foydalanuvchi va uning barcha ishoralari o\u02bbchirilsinmi?',
+
+      recognition: 'Tanish aniqligi',
+      threshold: 'Qat\u02bbiylik',
+      thresholdHint:
+        'Pastroq = kamroq xato, lekin ishorani tanimasligi mumkin. Balandroq = tezroq taniydi, lekin xato ko\u02bbpayadi.',
+      confirmFrames: 'Tasdiqlash uchun kadrlar soni',
+      confirmFramesHint: 'Ishora necha kadr barqaror tursa, qabul qilinadi.',
+      cooldown: 'Takroriy ishora oralig\u02bbi (soniya)',
+      quality: 'Model sifati',
+      qualityLite: 'Yengil (sekin qurilmalar uchun)',
+      qualityFull: 'To\u02bbliq (aniqroq)',
+
+      access: 'Qulaylik',
+      fontSize: 'Matn kattaligi',
+      contrast: 'Yuqori kontrast',
+      bigButtons: 'Katta tugmalar',
+      reduceMotion: 'Animatsiyani kamaytirish',
+      autoSpeak: 'Har bir so\u02bbzni avtomatik o\u02bbqish',
+      voice: 'Ovoz',
+      voiceNone: 'Ovoz topilmadi',
+      voiceTest: 'Sinab ko\u02bbrish',
+      rate: 'Ovoz tezligi',
+
+      data: 'Ma\u02bclumotlar',
+      dataHint:
+        'Barcha ishoralar faqat shu qurilmada saqlanadi \u2014 internetga hech narsa yuborilmaydi.',
+      export: 'Zaxira nusxa (JSON)',
+      import: 'Zaxiradan tiklash',
+      imported: '{n} ta ishora tiklandi',
+      importFail: 'Faylni o\u02bbqib bo\u02bblmadi',
+      reset: 'Hammasini o\u02bbchirish',
+      resetAsk: 'BARCHA ishoralar va foydalanuvchilar o\u02bbchirilsinmi? Buni qaytarib bo\u02bblmaydi.',
+      storage: 'Band qilingan joy',
+    },
+
+    help: {
+      title: 'Yordam',
+      h1: 'Qanday boshlash kerak',
+      p1: '1. "Kamerani yoqish" tugmasini bosing va ruxsat bering.\n2. "O\u02bbrgatish" bo\u02bblimiga o\u02bbting.\n3. Lug\u02bbatdan ibora tanlab, unga o\u02bbzingizga qulay ishorani yozib oling.\n4. 10\u201315 ta ibora o\u02bbrgatilgandan keyin "Lug\u02bbat" rejimida ishlatishingiz mumkin.',
+      h2: 'Aniqlik pasaysa',
+      p2: 'Yorug\u02bblikni yaxshilang, qo\u02bblingiz to\u02bbliq kadrda bo\u02bblsin, orqa fon sodda bo\u02bblsin. O\u02bbxshash ishoralarni qayta yozib oling.',
+      h3: 'Muhim ogohlantirish',
+      p3: 'Bu vosita shoshilinch va hayot uchun xavfli holatlarda yagona aloqa vositasi bo\u02bblmasligi kerak. Yorug\u02bblik, kamera yoki quvvat muammosi bo\u02bblishi mumkin. Har doim yonida yozma usul va "Tezkor iboralar" paneli tursin.',
+      h4: 'Maxfiylik',
+      p4: 'Kamera tasviri qurilmadan chiqmaydi. Hech qanday server, hisob yoki internet aloqasi talab qilinmaydi. Barcha ishoralar brauzer xotirasida saqlanadi.',
+      offlineOk: 'Oflayn ishlashga tayyor',
+      offlineWait: 'Oflayn uchun fayllar yuklanmoqda\u2026',
+    },
+
+    common: {
+      yes: 'Ha',
+      no: 'Yo\u02bbq',
+      ok: 'Tushunarli',
+      close: 'Yopish',
+      back: 'Orqaga',
+      next: 'Keyingi',
+      all: 'Barchasi',
+      none: 'Yo\u02bbq',
+      on: 'Yoqilgan',
+      off: 'O\u02bbchirilgan',
+    },
+  },
+};
+
+/* ---- ichki mexanizm ---- */
+
+let current = 'uz';
+
+export function setLang(code) {
+  if (LANGS[code]) current = code;
+  try {
+    localStorage.setItem('ishora.lang', current);
+  } catch (e) {
+    /* xotira yopiq bo'lishi mumkin */
+  }
+  document.documentElement.lang = current;
+  document.documentElement.dir = LANGS[current]._dir || 'ltr';
+  applyI18n();
+}
+
+export function getLang() {
+  return current;
+}
+
+export function initLang() {
+  let saved = null;
+  try {
+    saved = localStorage.getItem('ishora.lang');
+  } catch (e) {
+    /* e'tiborsiz */
+  }
+  current = saved && LANGS[saved] ? saved : 'uz';
+  document.documentElement.lang = current;
+}
+
+/** t('vocab.title') yoki t('vocab.progress', {done:3, total:37}) */
+export function t(path, vars) {
+  const parts = path.split('.');
+  let node = LANGS[current];
+  for (const p of parts) {
+    if (node == null) break;
+    node = node[p];
+  }
+  if (node == null && current !== 'uz') {
+    node = LANGS.uz;
+    for (const p of parts) {
+      if (node == null) break;
+      node = node[p];
+    }
+  }
+  let s = typeof node === 'string' ? node : path;
+  if (vars) {
+    for (const k in vars) s = s.split('{' + k + '}').join(vars[k]);
+  }
+  return s;
+}
+
+/** Sahifadagi barcha data-i18n elementlarini yangilaydi */
+export function applyI18n(root) {
+  const scope = root || document;
+  scope.querySelectorAll('[data-i18n]').forEach((el) => {
+    el.textContent = t(el.getAttribute('data-i18n'));
+  });
+  scope.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+    el.placeholder = t(el.getAttribute('data-i18n-placeholder'));
+  });
+  scope.querySelectorAll('[data-i18n-label]').forEach((el) => {
+    el.setAttribute('aria-label', t(el.getAttribute('data-i18n-label')));
+  });
+  scope.querySelectorAll('[data-i18n-title]').forEach((el) => {
+    el.title = t(el.getAttribute('data-i18n-title'));
+  });
+}
+
+export function speechLangs() {
+  return LANGS[current]._speech || ['uz-UZ'];
+}

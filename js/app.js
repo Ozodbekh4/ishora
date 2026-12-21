@@ -1,0 +1,1256 @@
+/* ============================================================
+   app.js — interfeys va umumiy mantiq
+   ============================================================ */
+
+import { LANGS, t, initLang, setLang, getLang, applyI18n, speechLangs } from './i18n.js';
+import { CATEGORIES, ALPHABET, allPhrases } from './vocabulary.js';
+import { Recognizer, SampleCollector, packVec, unpackVec } from './recognizer.js';
+import * as store from './storage.js';
+
+/* ------------------------------------------------------------
+   HOLAT
+   ------------------------------------------------------------ */
+const S = {
+  settings: store.readSettings(),
+  profiles: [],
+  profileId: null,
+  gestures: [], // xotiradagi (unpack qilingan) ishoralar
+  customPhrases: [], // foydalanuvchi qo'shgan iboralar
+  camera: { on: false, stream: null, loading: false },
+  hands: null,
+  lastHands: [],
+  fps: 0,
+  tab: 'vocab',
+  mode: 'vocab', // 'vocab' | 'alpha' | 'all'
+  text: '',
+  lastHandSeen: 0,
+  training: null, // o'rgatish ustasi holati
+  recognizer: new Recognizer(),
+};
+
+/* ------------------------------------------------------------
+   DOM
+   ------------------------------------------------------------ */
+const $ = (id) => document.getElementById(id);
+const el = {};
+[
+  'profileSelect', 'langSelect', 'stage', 'video', 'overlay', 'stageEmpty', 'stageMsg',
+  'statusDot', 'detectLabel', 'confBar', 'camToggle', 'mirrorView', 'fpsLabel',
+  'outText', 'btnSpeak', 'btnCopy', 'btnSpace', 'btnBack', 'btnClear', 'emptyHint',
+  'tabs', 'vocabList', 'vocabProgress', 'newPhrase', 'btnAddPhrase', 'quickGrid',
+  'alphaGrid', 'scriptSelect', 'trainSteps', 'trainBody', 'setBody', 'helpBody',
+  'toasts', 'confirmModal', 'confirmText', 'confirmYes', 'confirmNo', 'modeSelect',
+].forEach((k) => (el[k] = $(k)));
+
+const ctx = el.overlay.getContext('2d');
+
+/* ------------------------------------------------------------
+   KICHIK YORDAMCHILAR
+   ------------------------------------------------------------ */
+
+function toast(msg, kind) {
+  const d = document.createElement('div');
+  d.className = 'toast' + (kind ? ' ' + kind : '');
+  d.textContent = msg;
+  el.toasts.appendChild(d);
+  setTimeout(() => d.remove(), 3200);
+}
+
+let confirmResolve = null;
+function confirmAsk(text) {
+  el.confirmText.textContent = text;
+  el.confirmModal.hidden = false;
+  el.confirmYes.focus();
+  return new Promise((res) => (confirmResolve = res));
+}
+el.confirmYes.addEventListener('click', () => {
+  el.confirmModal.hidden = true;
+  confirmResolve && confirmResolve(true);
+});
+el.confirmNo.addEventListener('click', () => {
+  el.confirmModal.hidden = true;
+  confirmResolve && confirmResolve(false);
+});
+el.confirmModal.addEventListener('click', (e) => {
+  if (e.target === el.confirmModal) {
+    el.confirmModal.hidden = true;
+    confirmResolve && confirmResolve(false);
+  }
+});
+
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+/* ------------------------------------------------------------
+   OVOZ (TTS)
+   ------------------------------------------------------------ */
+
+let voices = [];
+function loadVoices() {
+  if (!('speechSynthesis' in window)) return;
+  voices = speechSynthesis.getVoices() || [];
+}
+if ('speechSynthesis' in window) {
+  loadVoices();
+  speechSynthesis.onvoiceschanged = () => {
+    loadVoices();
+    if (S.tab === 'set') renderSettings();
+  };
+}
+
+/** Eng mos ovozni tanlaydi.
+ *  Diqqat: yangi o'zbek alifbosidagi ö, ğ, ş, ç harflari turk alifbosi
+ *  bilan bir xil — shuning uchun turk ovozi o'zbekchani ancha to'g'ri o'qiydi. */
+function pickVoice() {
+  if (!voices.length) return null;
+  const want = S.settings.voiceURI;
+  if (want) {
+    const v = voices.find((x) => x.voiceURI === want);
+    if (v) return v;
+  }
+  for (const pref of speechLangs()) {
+    const v = voices.find((x) => x.lang && x.lang.toLowerCase().startsWith(pref.slice(0, 2).toLowerCase()) && x.lang.toLowerCase() === pref.toLowerCase());
+    if (v) return v;
+  }
+  for (const pref of speechLangs()) {
+    const v = voices.find((x) => x.lang && x.lang.toLowerCase().startsWith(pref.slice(0, 2).toLowerCase()));
+    if (v) return v;
+  }
+  return voices[0] || null;
+}
+
+function speak(text) {
+  if (!text || !('speechSynthesis' in window)) return;
+  try {
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    const v = pickVoice();
+    if (v) {
+      u.voice = v;
+      u.lang = v.lang;
+    }
+    u.rate = S.settings.rate || 1;
+    speechSynthesis.speak(u);
+  } catch (e) {
+    /* ovoz bo'lmasligi mumkin — ishlashga xalal bermaydi */
+  }
+}
+
+/* ------------------------------------------------------------
+   MATN BUFERI
+   ------------------------------------------------------------ */
+
+function renderText() {
+  el.outText.textContent = S.text;
+  el.outText.dataset.ph = t('text.placeholder');
+  el.outText.scrollTop = el.outText.scrollHeight;
+}
+
+function appendPhrase(text) {
+  const sep = S.text && !/[\s\n]$/.test(S.text) ? ' ' : '';
+  S.text += sep + text + ' ';
+  renderText();
+}
+
+function appendLetter(ch) {
+  S.text += ch;
+  renderText();
+}
+
+function addSpace() {
+  if (S.text && !/\s$/.test(S.text)) S.text += ' ';
+  renderText();
+}
+
+function backspace() {
+  // oxirgi so'zni emas, oxirgi belgini o'chiradi (surrogat juftliklarni hisobga olib)
+  S.text = Array.from(S.text).slice(0, -1).join('');
+  renderText();
+}
+
+el.btnSpace.addEventListener('click', addSpace);
+el.btnBack.addEventListener('click', backspace);
+el.btnClear.addEventListener('click', async () => {
+  if (!S.text) return;
+  if (await confirmAsk(t('text.clearAsk'))) {
+    S.text = '';
+    renderText();
+  }
+});
+el.btnSpeak.addEventListener('click', () => speak(S.text.trim()));
+el.btnCopy.addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText(S.text.trim());
+    toast(t('text.copied'), 'ok');
+  } catch (e) {
+    const r = document.createRange();
+    r.selectNodeContents(el.outText);
+    const sel = getSelection();
+    sel.removeAllRanges();
+    sel.addRange(r);
+    toast(t('text.copied'), 'ok');
+  }
+});
+
+document.addEventListener('keydown', (e) => {
+  if (/input|textarea|select/i.test(e.target.tagName)) return;
+  if (e.key === 'Backspace') {
+    e.preventDefault();
+    backspace();
+  } else if (e.key === ' ') {
+    e.preventDefault();
+    addSpace();
+  }
+});
+
+/* ------------------------------------------------------------
+   KAMERA VA MODEL
+   ------------------------------------------------------------ */
+
+const CONNECTIONS = [
+  [0, 1], [1, 2], [2, 3], [3, 4],
+  [0, 5], [5, 6], [6, 7], [7, 8],
+  [5, 9], [9, 10], [10, 11], [11, 12],
+  [9, 13], [13, 14], [14, 15], [15, 16],
+  [13, 17], [17, 18], [18, 19], [19, 20],
+  [0, 17],
+];
+
+function setStatus(kind, msg) {
+  el.statusDot.dataset.s = kind;
+  if (msg != null) el.stageMsg.textContent = msg;
+}
+
+async function createHands() {
+  if (S.hands) return S.hands;
+  if (typeof Hands === 'undefined') {
+    throw new Error('MediaPipe kutubxonasi yuklanmadi (vendor/mediapipe papkasini tekshiring)');
+  }
+  const h = new Hands({ locateFile: (f) => 'vendor/mediapipe/' + f });
+  h.setOptions({
+    maxNumHands: 2,
+    modelComplexity: S.settings.modelQuality === 'lite' ? 0 : 1,
+    minDetectionConfidence: 0.6,
+    minTrackingConfidence: 0.55,
+    selfieMode: false,
+  });
+  h.onResults(onResults);
+  await h.initialize();
+  S.hands = h;
+  return h;
+}
+
+async function startCamera() {
+  if (S.camera.on || S.camera.loading) return;
+  S.camera.loading = true;
+  el.camToggle.disabled = true;
+
+  if (!window.isSecureContext) {
+    setStatus('err', t('cam.insecure'));
+    toast(t('cam.insecure'), 'err');
+    S.camera.loading = false;
+    el.camToggle.disabled = false;
+    return;
+  }
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    setStatus('err', t('cam.noCam'));
+    S.camera.loading = false;
+    el.camToggle.disabled = false;
+    return;
+  }
+
+  try {
+    setStatus('wait', t('cam.loading'));
+    await createHands();
+
+    setStatus('wait', t('cam.starting'));
+    const stream = await navigator.mediaDevices.getUserMedia({
+      video: { facingMode: 'user', width: { ideal: 960 }, height: { ideal: 720 } },
+      audio: false,
+    });
+    S.camera.stream = stream;
+    el.video.srcObject = stream;
+    await el.video.play();
+
+    el.overlay.width = el.video.videoWidth || 960;
+    el.overlay.height = el.video.videoHeight || 720;
+
+    S.camera.on = true;
+    el.stageEmpty.style.display = 'none';
+    el.camToggle.textContent = t('cam.stop');
+    setStatus('ready');
+    loop();
+  } catch (e) {
+    const name = e && e.name;
+    if (name === 'NotAllowedError' || name === 'SecurityError') {
+      setStatus('err', t('cam.denied'));
+      toast(t('cam.denied'), 'err');
+    } else if (name === 'NotFoundError' || name === 'OverconstrainedError') {
+      setStatus('err', t('cam.noCam'));
+      toast(t('cam.noCam'), 'err');
+    } else {
+      setStatus('err', t('cam.failed') + ' ' + (e && e.message ? e.message : ''));
+      toast(t('cam.failed') + ' ' + (e && e.message ? e.message : ''), 'err');
+    }
+  } finally {
+    S.camera.loading = false;
+    el.camToggle.disabled = false;
+  }
+}
+
+function stopCamera() {
+  S.camera.on = false;
+  if (S.camera.stream) {
+    S.camera.stream.getTracks().forEach((tr) => tr.stop());
+    S.camera.stream = null;
+  }
+  el.video.srcObject = null;
+  ctx.clearRect(0, 0, el.overlay.width, el.overlay.height);
+  el.stageEmpty.style.display = '';
+  el.camToggle.textContent = t('cam.start');
+  setStatus('off', t('cam.start'));
+  el.detectLabel.textContent = t('rec.waiting');
+  el.detectLabel.classList.add('dim');
+  el.confBar.style.width = '0';
+  S.recognizer.reset();
+}
+
+el.camToggle.addEventListener('click', () => (S.camera.on ? stopCamera() : startCamera()));
+
+let sending = false;
+let lastFrameAt = 0;
+let fpsAcc = [];
+
+async function loop() {
+  if (!S.camera.on) return;
+  const now = performance.now();
+  // ~24 kadr/sek — telefon batareyasini tejaydi
+  if (!sending && now - lastFrameAt > 40 && el.video.readyState >= 2) {
+    sending = true;
+    lastFrameAt = now;
+    try {
+      await S.hands.send({ image: el.video });
+    } catch (e) {
+      /* kadr tashlab ketilishi mumkin */
+    }
+    sending = false;
+    fpsAcc.push(performance.now() - now);
+    if (fpsAcc.length > 20) fpsAcc.shift();
+  }
+  requestAnimationFrame(loop);
+}
+
+/* ------------------------------------------------------------
+   HAR BIR KADR
+   ------------------------------------------------------------ */
+
+function onResults(res) {
+  if (!S.camera.on) return;
+
+  const hands = [];
+  if (res.multiHandLandmarks && res.multiHandLandmarks.length) {
+    res.multiHandLandmarks.forEach((lm, i) => {
+      const hd = res.multiHandedness && res.multiHandedness[i];
+      hands.push({ landmarks: lm, label: hd ? hd.label : 'Right', score: hd ? hd.score : 1 });
+    });
+  }
+  S.lastHands = hands;
+  draw(hands);
+
+  if (fpsAcc.length > 4) {
+    const avg = fpsAcc.reduce((a, b) => a + b, 0) / fpsAcc.length;
+    el.fpsLabel.textContent = Math.round(1000 / Math.max(avg, 1)) + ' fps · ' + t('cam.hands') + ' ' + hands.length;
+  }
+
+  const now = performance.now();
+  if (hands.length) S.lastHandSeen = now;
+
+  /* --- o'rgatish rejimi kadrni o'zi oladi --- */
+  if (S.training && S.training.phase === 'capture') {
+    handleTrainingFrame(hands, now);
+    return;
+  }
+
+  /* --- avtomatik bo'sh joy (harflab yozishda) --- */
+  if (
+    (S.mode === 'alpha' || S.mode === 'all') &&
+    S.text &&
+    !/\s$/.test(S.text) &&
+    now - S.lastHandSeen > S.settings.autoSpaceMs
+  ) {
+    addSpace();
+  }
+
+  if (S.recognizer.isEmpty) {
+    el.detectLabel.textContent = t('rec.emptyShort');
+    el.detectLabel.classList.add('dim');
+    return;
+  }
+
+  const r = S.recognizer.push(hands, now);
+  updateDetect(r);
+
+  if (r.state === 'emit' && r.gesture) {
+    onGestureEmitted(r.gesture);
+  }
+}
+
+function updateDetect(r) {
+  const lab = el.detectLabel;
+  switch (r.state) {
+    case 'nohand':
+      lab.textContent = t('cam.noHand');
+      lab.classList.add('dim');
+      el.confBar.style.width = '0';
+      break;
+    case 'moving':
+      lab.textContent = t('rec.moving');
+      lab.classList.add('dim');
+      break;
+    case 'unknown':
+      lab.textContent = t('rec.unknown');
+      lab.classList.add('dim');
+      el.confBar.style.width = '0';
+      break;
+    case 'candidate':
+      lab.textContent = r.gesture.text;
+      lab.classList.remove('dim');
+      el.confBar.style.width = Math.round((r.progress || 0) * 100) + '%';
+      break;
+    case 'cooldown':
+      lab.textContent = r.gesture.text;
+      lab.classList.remove('dim');
+      break;
+    case 'emit':
+      lab.textContent = r.gesture.text;
+      lab.classList.remove('dim');
+      el.confBar.style.width = '100%';
+      break;
+    default:
+      lab.textContent = t('rec.waiting');
+      lab.classList.add('dim');
+  }
+}
+
+function onGestureEmitted(g) {
+  if (g.letterId) {
+    const row = ALPHABET.find((l) => l.id === g.letterId);
+    const ch = row ? (S.settings.script === 'old' ? row.old : row.neu) : '';
+    appendLetter(ch);
+    if (S.settings.autoSpeak) speak(ch);
+  } else {
+    appendPhrase(g.text);
+    if (S.settings.speakOnDetect) speak(g.text);
+  }
+  if (navigator.vibrate) {
+    try {
+      navigator.vibrate(30);
+    } catch (e) {
+      /* e'tiborsiz */
+    }
+  }
+}
+
+/* ------------------------------------------------------------
+   CHIZISH
+   ------------------------------------------------------------ */
+
+function draw(hands) {
+  const w = el.overlay.width;
+  const h = el.overlay.height;
+  ctx.clearRect(0, 0, w, h);
+  if (!hands.length) return;
+
+  const contrast = S.settings.contrast;
+  hands.forEach((hand, hi) => {
+    const lm = hand.landmarks;
+    const color = hi === 0 ? (contrast ? '#00e5ff' : '#38bdf8') : contrast ? '#ffd400' : '#a78bfa';
+
+    ctx.lineWidth = Math.max(2, w / 260);
+    ctx.strokeStyle = color;
+    ctx.globalAlpha = 0.9;
+    ctx.beginPath();
+    for (const [a, b] of CONNECTIONS) {
+      ctx.moveTo(lm[a].x * w, lm[a].y * h);
+      ctx.lineTo(lm[b].x * w, lm[b].y * h);
+    }
+    ctx.stroke();
+
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = contrast ? '#ffffff' : '#e8eef7';
+    for (let i = 0; i < lm.length; i++) {
+      const r = i === 0 || i % 4 === 0 ? w / 110 : w / 170;
+      ctx.beginPath();
+      ctx.arc(lm[i].x * w, lm[i].y * h, r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  });
+  ctx.globalAlpha = 1;
+}
+
+/* ------------------------------------------------------------
+   ISHORALARNI YUKLASH / SAQLASH
+   ------------------------------------------------------------ */
+
+async function loadGestures() {
+  const raw = await store.listGestures(S.profileId);
+  S.gestures = raw.map((g) => ({
+    ...g,
+    samples: (g.samples || []).map(unpackVec),
+    seqs: (g.seqs || []).map(unpackVec),
+  }));
+  refreshRecognizer();
+}
+
+/** Tanib oluvchiga joriy rejimga mos ishoralarni beradi */
+function refreshRecognizer() {
+  let list = S.gestures;
+  if (S.mode === 'vocab') list = list.filter((g) => !g.letterId);
+  else if (S.mode === 'alpha') list = list.filter((g) => !!g.letterId);
+  S.recognizer.setGestures(list);
+  S.recognizer.setOptions({
+    threshold: S.settings.threshold,
+    seqThreshold: S.settings.seqThreshold,
+    confirmFrames: S.settings.confirmFrames,
+    cooldownMs: S.settings.cooldownMs,
+    mirrorSingle: S.settings.mirrorSingle,
+  });
+  el.emptyHint.textContent = S.recognizer.isEmpty ? t('rec.empty') : '';
+}
+
+function gestureFor(key) {
+  return S.gestures.find((g) => g.phraseId === key || g.letterId === key) || null;
+}
+
+/* ------------------------------------------------------------
+   LUG'AT RO'YXATI
+   ------------------------------------------------------------ */
+
+function customCats() {
+  if (!S.customPhrases.length) return [];
+  return [
+    {
+      id: 'custom',
+      title: "Qo'shilgan iboralar",
+      icon: '\u2795',
+      items: S.customPhrases,
+    },
+  ];
+}
+
+function renderVocab() {
+  const cats = [...CATEGORIES, ...customCats()];
+  const total = cats.reduce((n, c) => n + c.items.length, 0);
+  let done = 0;
+
+  const html = cats
+    .map((c) => {
+      const rows = c.items
+        .map((it) => {
+          const g = gestureFor(it.id);
+          if (g) done++;
+          const n = g ? (g.kind === 'static' ? g.samples.length : g.seqs.length) : 0;
+          return `<div class="item${c.urgent ? ' urgent' : ''}">
+            <span class="ico" aria-hidden="true">${it.icon || '•'}</span>
+            <span class="txt"><b>${esc(it.text)}</b>${
+              g ? `<small>${n} ${esc(t('vocab.samples'))} · ${g.kind === 'static' ? '◻' : '➜'}</small>` : ''
+            }</span>
+            <span class="state${g ? ' on' : ''}">${esc(g ? t('vocab.trained') : t('vocab.untrained'))}</span>
+            <span class="acts">
+              <button class="btn btn-sm" data-rec="${esc(it.id)}">${esc(g ? t('vocab.rerecord') : t('vocab.record'))}</button>
+              ${g ? `<button class="btn btn-sm btn-danger" data-del="${esc(g.id)}">✕</button>` : ''}
+            </span>
+          </div>`;
+        })
+        .join('');
+      const trained = c.items.filter((it) => gestureFor(it.id)).length;
+      return `<div class="cat">
+        <div class="cat-head"><span aria-hidden="true">${c.icon}</span>
+          <span>${esc(c.title)}</span>
+          <span class="count">${trained}/${c.items.length}</span>
+        </div>
+        <div class="items">${rows}</div>
+      </div>`;
+    })
+    .join('');
+
+  el.vocabList.innerHTML = html;
+  el.vocabProgress.textContent = t('vocab.progress', { done, total });
+
+  el.vocabList.querySelectorAll('[data-rec]').forEach((b) =>
+    b.addEventListener('click', () => startTraining({ phraseId: b.dataset.rec }))
+  );
+  el.vocabList.querySelectorAll('[data-del]').forEach((b) =>
+    b.addEventListener('click', async () => {
+      if (await confirmAsk(t('vocab.removeAsk'))) {
+        await store.removeGesture(b.dataset.del);
+        await loadGestures();
+        renderAll();
+        toast(t('common.ok'), 'ok');
+      }
+    })
+  );
+}
+
+el.btnAddPhrase.addEventListener('click', () => {
+  const v = el.newPhrase.value.trim();
+  if (!v) return;
+  const id = 'c_' + Date.now().toString(36);
+  S.customPhrases.push({ id, text: v, icon: '\u{1F5E3}\uFE0F' });
+  saveCustom();
+  el.newPhrase.value = '';
+  renderVocab();
+  renderQuick();
+});
+el.newPhrase.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') el.btnAddPhrase.click();
+});
+
+function saveCustom() {
+  store.setSetting('customPhrases_' + S.profileId, S.customPhrases);
+}
+function loadCustom() {
+  S.customPhrases = store.getSetting('customPhrases_' + S.profileId, []) || [];
+}
+
+/* ------------------------------------------------------------
+   TEZKOR PANEL
+   ------------------------------------------------------------ */
+
+function renderQuick() {
+  const cats = [...CATEGORIES, ...customCats()];
+  el.quickGrid.innerHTML = cats
+    .flatMap((c) =>
+      c.items.map(
+        (it) =>
+          `<button class="quick-btn${c.urgent ? ' urgent' : ''}" data-say="${esc(it.text)}">
+             <span class="ico" aria-hidden="true">${it.icon || '•'}</span>
+             <span>${esc(it.text)}</span>
+           </button>`
+      )
+    )
+    .join('');
+  el.quickGrid.querySelectorAll('[data-say]').forEach((b) =>
+    b.addEventListener('click', () => {
+      appendPhrase(b.dataset.say);
+      speak(b.dataset.say);
+    })
+  );
+}
+
+/* ------------------------------------------------------------
+   ALIFBO
+   ------------------------------------------------------------ */
+
+function renderAlpha() {
+  el.scriptSelect.value = S.settings.script;
+  el.alphaGrid.innerHTML = ALPHABET.map((l) => {
+    const g = gestureFor(l.id);
+    const main = S.settings.script === 'old' ? l.old : l.neu;
+    const alt = S.settings.script === 'old' ? l.neu : l.old;
+    return `<button class="alpha-cell${g ? ' trained' : ''}" data-letter="${l.id}" title="${esc(
+      g ? t('vocab.rerecord') : t('vocab.record')
+    )}">
+      <span class="ch">${esc(main)}</span>
+      ${alt !== main ? `<span class="alt">${esc(alt)}</span>` : ''}
+    </button>`;
+  }).join('');
+  el.alphaGrid.querySelectorAll('[data-letter]').forEach((b) =>
+    b.addEventListener('click', () => startTraining({ letterId: b.dataset.letter }))
+  );
+}
+
+el.scriptSelect.addEventListener('change', () => {
+  S.settings.script = store.setSetting('script', el.scriptSelect.value);
+  renderAlpha();
+});
+
+/* ------------------------------------------------------------
+   O'RGATISH USTASI
+   ------------------------------------------------------------ */
+
+function targetLabel(target) {
+  if (target.letterId) {
+    const l = ALPHABET.find((x) => x.id === target.letterId);
+    return l ? (S.settings.script === 'old' ? l.old : l.neu) : target.letterId;
+  }
+  if (target.phraseId) {
+    const p = [...allPhrases(), ...S.customPhrases].find((x) => x.id === target.phraseId);
+    return p ? p.text : target.phraseId;
+  }
+  return target.text || '';
+}
+
+function startTraining(target) {
+  S.training = {
+    target,
+    kind: 'static',
+    phase: 'setup',
+    collector: null,
+    repIndex: 0,
+    conflict: null,
+  };
+  switchTab('train');
+  renderTrain();
+}
+
+function setSteps(n) {
+  [...el.trainSteps.children].forEach((d, i) => d.classList.toggle('on', i === n));
+}
+
+function renderTrain() {
+  const tr = S.training;
+  if (!tr) {
+    setSteps(0);
+    el.trainBody.innerHTML = `<p class="hint">${esc(t('train.pick'))}</p>
+      <div class="row">
+        <input type="text" id="freeName" data-i18n-placeholder="train.namePh" style="flex:1;min-width:180px" />
+        <button class="btn btn-primary" id="freeStart">${esc(t('train.startRec'))}</button>
+      </div>
+      <p class="hint" style="margin-top:14px">• ${esc(t('train.tip1'))}<br>• ${esc(t('train.tip2'))}<br>• ${esc(t('train.tip3'))}</p>`;
+    applyI18n(el.trainBody);
+    $('freeStart').addEventListener('click', () => {
+      const v = $('freeName').value.trim();
+      if (!v) return;
+      const id = 'c_' + Date.now().toString(36);
+      S.customPhrases.push({ id, text: v, icon: '\u{1F5E3}\uFE0F' });
+      saveCustom();
+      startTraining({ phraseId: id });
+    });
+    return;
+  }
+
+  const name = targetLabel(tr.target);
+
+  if (tr.phase === 'setup') {
+    setSteps(0);
+    el.trainBody.innerHTML = `
+      <p class="notice"><b>${esc(name)}</b></p>
+      <label class="field"><span class="lbl">${esc(t('train.kind'))}</span>
+        <select id="trKind">
+          <option value="static">${esc(t('train.kindStatic'))}</option>
+          <option value="dynamic">${esc(t('train.kindDynamic'))}</option>
+        </select>
+      </label>
+      <p class="hint" style="margin-bottom:14px">• ${esc(t('train.tip1'))}<br>• ${esc(t('train.tip2'))}<br>• ${esc(t('train.tip3'))}</p>
+      <div class="row">
+        <button class="btn btn-primary" id="trStart">${esc(t('train.startRec'))}</button>
+        <button class="btn btn-ghost" id="trCancel">${esc(t('train.cancel'))}</button>
+      </div>`;
+    $('trKind').value = tr.kind;
+    $('trKind').addEventListener('change', (e) => (tr.kind = e.target.value));
+    $('trCancel').addEventListener('click', () => {
+      S.training = null;
+      renderTrain();
+    });
+    $('trStart').addEventListener('click', () => {
+      if (!S.camera.on) {
+        toast(t('train.needCam'), 'err');
+        return;
+      }
+      beginCapture();
+    });
+    return;
+  }
+
+  if (tr.phase === 'countdown' || tr.phase === 'capture') {
+    setSteps(1);
+    const reps = tr.kind === 'dynamic' ? ` (${tr.repIndex + 1}/3)` : '';
+    el.trainBody.innerHTML = `
+      <p class="notice"><b>${esc(name)}</b>${reps}</p>
+      <div class="countdown" id="trCount"></div>
+      <div class="capture-bar"><i id="trBar"></i></div>
+      <p class="hint" id="trMsg"></p>
+      <div class="row"><button class="btn btn-ghost" id="trCancel2">${esc(t('train.cancel'))}</button></div>`;
+    $('trCancel2').addEventListener('click', cancelCapture);
+    return;
+  }
+
+  if (tr.phase === 'review') {
+    setSteps(2);
+    const n = tr.kind === 'static' ? tr.collector.samples.length : tr.collector.samples.length;
+    const conflictHtml = tr.conflict
+      ? `<p class="notice warn">${esc(t('train.conflict', { other: tr.conflict.gesture.text }))}</p>`
+      : '';
+    const head = tr.tooFew
+      ? `<p class="notice danger">${esc(t('train.tooFew'))}</p>`
+      : `<p class="notice ok">${esc(t('train.captured', { n }))} — <b>${esc(name)}</b></p>`;
+    el.trainBody.innerHTML = `
+      ${head}
+      ${conflictHtml}
+      <p class="hint">${esc(tr.tooFew ? t('train.tooFewHint') : t('train.testHint'))}</p>
+      <div class="row">
+        <button class="btn btn-primary" id="trSave"${tr.tooFew ? ' disabled' : ''}>${esc(t('train.save'))}</button>
+        <button class="btn" id="trAgain">${esc(t('train.again'))}</button>
+        <button class="btn btn-ghost" id="trCancel3">${esc(t('train.cancel'))}</button>
+      </div>`;
+    $('trSave').addEventListener('click', saveTraining);
+    $('trAgain').addEventListener('click', () => {
+      tr.phase = 'setup';
+      tr.collector = null;
+      tr.repIndex = 0;
+      renderTrain();
+    });
+    $('trCancel3').addEventListener('click', () => {
+      S.training = null;
+      renderTrain();
+    });
+  }
+}
+
+function cancelCapture() {
+  S.training = null;
+  renderTrain();
+}
+
+function beginCapture() {
+  const tr = S.training;
+  tr.collector = tr.collector || new SampleCollector(tr.kind, tr.kind === 'static' ? 18 : 3);
+  tr.phase = 'countdown';
+  tr.countFrom = 3;
+  tr.countAt = performance.now();
+  renderTrain();
+  tickCountdown();
+}
+
+function tickCountdown() {
+  const tr = S.training;
+  if (!tr || tr.phase !== 'countdown') return;
+  const left = 3 - Math.floor((performance.now() - tr.countAt) / 700);
+  const cEl = $('trCount');
+  if (cEl) cEl.textContent = left > 0 ? String(left) : '●';
+  if (left > 0) {
+    requestAnimationFrame(tickCountdown);
+  } else {
+    tr.phase = 'capture';
+    tr.captureStart = performance.now();
+    const m = $('trMsg');
+    if (m) m.textContent = tr.kind === 'static' ? t('train.holdNow') : t('train.doNow');
+  }
+}
+
+/** Kadr kelganda chaqiriladi (onResults ichidan) */
+function handleTrainingFrame(hands, now) {
+  const tr = S.training;
+  const col = tr.collector;
+  const msg = $('trMsg');
+  const bar = $('trBar');
+  const cEl = $('trCount');
+
+  if (!hands.length) {
+    if (msg) msg.textContent = t('train.needHand');
+    return;
+  }
+
+  if (tr.kind === 'static') {
+    col.addStatic(hands, now, S.settings.mirrorSingle);
+    if (bar) bar.style.width = Math.round(col.progress * 100) + '%';
+    if (cEl) cEl.textContent = col.samples.length + '/' + col.target;
+    if (msg) msg.textContent = t('train.holdNow');
+    if (col.done) finishCapture();
+    return;
+  }
+
+  // harakatli: ~1.8 soniya yozamiz, keyin keyingi takror
+  col.addFrame(hands, S.settings.mirrorSingle);
+  const dur = now - tr.captureStart;
+  if (bar) bar.style.width = Math.round(Math.min(1, dur / 1800) * 100) + '%';
+  if (cEl) cEl.textContent = tr.repIndex + 1 + '/3';
+  if (msg) msg.textContent = t('train.doNow');
+
+  /* Takrorni tugatish sharti: vaqt ham, kadrlar soni ham yetarli bo'lsin.
+     Sekin qurilmada 1.8 soniyada bir necha kadrgina kelishi mumkin —
+     unday takror yaroqsiz, shuning uchun biroz ko'proq kutamiz
+     (lekin 4 soniyadan oshirmaymiz, aks holda cheksiz kutib qolamiz). */
+  const enough = col.current.length >= 8;
+  if ((dur > 1800 && enough) || dur > 4000) {
+    col.endRepetition();
+    tr.repIndex++;
+    if (tr.repIndex >= 3) {
+      finishCapture();
+    } else {
+      tr.phase = 'countdown';
+      tr.countAt = performance.now();
+      renderTrain();
+      tickCountdown();
+    }
+  }
+}
+
+function finishCapture() {
+  const tr = S.training;
+  tr.phase = 'review';
+  const kind = tr.kind;
+  const handCount = tr.collector.handCount || 1;
+  tr.handCount = handCount;
+  // Yetarli namuna yig'ilmagan bo'lsa, buni yashirmaymiz
+  tr.tooFew = tr.collector.samples.length < (kind === 'static' ? 5 : 1);
+  tr.conflict = tr.tooFew
+    ? null
+    : S.recognizer.findConflict(tr.collector.samples, kind, handCount, null);
+  renderTrain();
+}
+
+async function saveTraining() {
+  const tr = S.training;
+  if (!tr.collector || tr.collector.samples.length === 0) {
+    toast(t('train.tooFew'), 'err');
+    return;
+  }
+  const name = targetLabel(tr.target);
+  const existing = gestureFor(tr.target.phraseId || tr.target.letterId);
+  const rec = {
+    id: existing ? existing.id : undefined,
+    profileId: S.profileId,
+    phraseId: tr.target.phraseId || null,
+    letterId: tr.target.letterId || null,
+    text: name,
+    kind: tr.kind,
+    handCount: tr.handCount || 1,
+    samples: tr.kind === 'static' ? tr.collector.samples.map(packVec) : [],
+    seqs: tr.kind === 'dynamic' ? tr.collector.samples.map(packVec) : [],
+  };
+  await store.saveGesture(rec);
+  await loadGestures();
+  S.training = null;
+  renderAll();
+  toast(t('train.saved') + ': ' + name, 'ok');
+}
+
+/* ------------------------------------------------------------
+   SOZLAMALAR
+   ------------------------------------------------------------ */
+
+function renderSettings() {
+  const s = S.settings;
+  const bytes = '';
+  el.setBody.innerHTML = `
+    <h3>${esc(t('set.profile'))}</h3>
+    <p class="hint">${esc(t('set.profileHint'))}</p>
+    <div class="row" style="margin-bottom:18px">
+      <input type="text" id="newProfile" placeholder="${esc(t('set.profileNamePh'))}" style="flex:1;min-width:160px" />
+      <button class="btn" id="btnAddProfile">${esc(t('set.profileNew'))}</button>
+      <button class="btn btn-danger" id="btnDelProfile">${esc(t('set.profileRemove'))}</button>
+    </div>
+
+    <h3>${esc(t('set.recognition'))}</h3>
+    <label class="field"><span class="lbl">${esc(t('set.threshold'))}: <b id="thVal">${s.threshold.toFixed(2)}</b></span>
+      <input type="range" id="setTh" min="0.2" max="0.9" step="0.01" value="${s.threshold}" />
+      <span class="hint">${esc(t('set.thresholdHint'))}</span>
+    </label>
+    <label class="field"><span class="lbl">${esc(t('set.confirmFrames'))}: <b id="cfVal">${s.confirmFrames}</b></span>
+      <input type="range" id="setCf" min="2" max="20" step="1" value="${s.confirmFrames}" />
+      <span class="hint">${esc(t('set.confirmFramesHint'))}</span>
+    </label>
+    <label class="field"><span class="lbl">${esc(t('set.cooldown'))}: <b id="cdVal">${(s.cooldownMs / 1000).toFixed(1)}</b></span>
+      <input type="range" id="setCd" min="300" max="4000" step="100" value="${s.cooldownMs}" />
+    </label>
+    <label class="field"><span class="lbl">${esc(t('set.quality'))}</span>
+      <select id="setQ">
+        <option value="full">${esc(t('set.qualityFull'))}</option>
+        <option value="lite">${esc(t('set.qualityLite'))}</option>
+      </select>
+    </label>
+
+    <h3>${esc(t('set.access'))}</h3>
+    <label class="field"><span class="lbl">${esc(t('set.fontSize'))}: <b id="fsVal">${Math.round(s.fontSize * 100)}%</b></span>
+      <input type="range" id="setFs" min="0.85" max="1.8" step="0.05" value="${s.fontSize}" />
+    </label>
+    <label class="switch"><input type="checkbox" id="setContrast" ${s.contrast ? 'checked' : ''} /><span>${esc(t('set.contrast'))}</span></label>
+    <label class="switch"><input type="checkbox" id="setBig" ${s.bigButtons ? 'checked' : ''} /><span>${esc(t('set.bigButtons'))}</span></label>
+    <label class="switch"><input type="checkbox" id="setRm" ${s.reduceMotion ? 'checked' : ''} /><span>${esc(t('set.reduceMotion'))}</span></label>
+    <label class="switch"><input type="checkbox" id="setSpeak" ${s.speakOnDetect ? 'checked' : ''} /><span>${esc(t('vocab.speakOnDetect'))}</span></label>
+    <label class="field" style="margin-top:14px"><span class="lbl">${esc(t('set.voice'))}</span>
+      <select id="setVoice"></select>
+    </label>
+    <label class="field"><span class="lbl">${esc(t('set.rate'))}: <b id="rtVal">${s.rate.toFixed(1)}</b></span>
+      <input type="range" id="setRate" min="0.5" max="1.6" step="0.1" value="${s.rate}" />
+    </label>
+    <button class="btn" id="btnVoiceTest" style="margin-bottom:18px">${esc(t('set.voiceTest'))}</button>
+
+    <h3>${esc(t('set.data'))}</h3>
+    <p class="hint">${esc(t('set.dataHint'))}</p>
+    <div class="row" style="margin-bottom:10px">
+      <button class="btn" id="btnExport">${esc(t('set.export'))}</button>
+      <button class="btn" id="btnImport">${esc(t('set.import'))}</button>
+      <input type="file" id="fileImport" accept="application/json" hidden />
+    </div>
+    <p class="hint" id="storageInfo">${bytes}</p>
+    <button class="btn btn-danger" id="btnReset">${esc(t('set.reset'))}</button>
+  `;
+
+  $('setQ').value = s.modelQuality;
+
+  /* ovozlar ro'yxati */
+  const vs = $('setVoice');
+  if (!voices.length) {
+    vs.innerHTML = `<option value="">${esc(t('set.voiceNone'))}</option>`;
+  } else {
+    vs.innerHTML =
+      `<option value="">—</option>` +
+      voices.map((v) => `<option value="${esc(v.voiceURI)}">${esc(v.name)} (${esc(v.lang)})</option>`).join('');
+    vs.value = s.voiceURI || '';
+  }
+
+  const bind = (id, key, fmtId, fmt, after) =>
+    $(id).addEventListener('input', (e) => {
+      const val = parseFloat(e.target.value);
+      S.settings[key] = store.setSetting(key, val);
+      if (fmtId && $(fmtId)) $(fmtId).textContent = fmt(val);
+      if (after) after(val);
+      refreshRecognizer();
+    });
+
+  bind('setTh', 'threshold', 'thVal', (v) => v.toFixed(2));
+  bind('setCf', 'confirmFrames', 'cfVal', (v) => String(v));
+  bind('setCd', 'cooldownMs', 'cdVal', (v) => (v / 1000).toFixed(1));
+  bind('setFs', 'fontSize', 'fsVal', (v) => Math.round(v * 100) + '%', applyAccessibility);
+  bind('setRate', 'rate', 'rtVal', (v) => v.toFixed(1));
+
+  $('setQ').addEventListener('change', (e) => {
+    S.settings.modelQuality = store.setSetting('modelQuality', e.target.value);
+    if (S.hands) {
+      S.hands.setOptions({ modelComplexity: e.target.value === 'lite' ? 0 : 1 });
+    }
+  });
+  const toggle = (id, key, after) =>
+    $(id).addEventListener('change', (e) => {
+      S.settings[key] = store.setSetting(key, e.target.checked);
+      if (after) after();
+    });
+  toggle('setContrast', 'contrast', applyAccessibility);
+  toggle('setBig', 'bigButtons', applyAccessibility);
+  toggle('setRm', 'reduceMotion', applyAccessibility);
+  toggle('setSpeak', 'speakOnDetect');
+
+  vs.addEventListener('change', (e) => {
+    S.settings.voiceURI = store.setSetting('voiceURI', e.target.value);
+  });
+  $('btnVoiceTest').addEventListener('click', () => speak('Salom. Men sizga yordam beraman.'));
+
+  /* profillar */
+  $('btnAddProfile').addEventListener('click', async () => {
+    const name = $('newProfile').value.trim();
+    if (!name) return;
+    const p = await store.addProfile(name);
+    store.setSetting('activeProfileId', p.id);
+    await switchProfile(p.id);
+    toast(t('train.saved'), 'ok');
+  });
+  $('btnDelProfile').addEventListener('click', async () => {
+    if (S.profiles.length <= 1) return;
+    if (await confirmAsk(t('set.profileRemoveAsk'))) {
+      await store.removeProfile(S.profileId);
+      const { profiles, activeId } = await store.ensureProfile();
+      S.profiles = profiles;
+      await switchProfile(activeId);
+    }
+  });
+
+  /* zaxira */
+  $('btnExport').addEventListener('click', async () => {
+    const data = await store.exportAll();
+    const blob = new Blob([JSON.stringify(data)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'ishora-zaxira-' + new Date().toISOString().slice(0, 10) + '.json';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => {
+      URL.revokeObjectURL(a.href);
+      a.remove();
+    }, 1000);
+  });
+  $('btnImport').addEventListener('click', () => $('fileImport').click());
+  $('fileImport').addEventListener('change', async (e) => {
+    const f = e.target.files && e.target.files[0];
+    if (!f) return;
+    try {
+      const data = JSON.parse(await f.text());
+      const n = await store.importAll(data, { merge: true });
+      const { profiles, activeId } = await store.ensureProfile();
+      S.profiles = profiles;
+      await switchProfile(activeId);
+      toast(t('set.imported', { n }), 'ok');
+    } catch (err) {
+      toast(t('set.importFail'), 'err');
+    }
+    e.target.value = '';
+  });
+  $('btnReset').addEventListener('click', async () => {
+    if (await confirmAsk(t('set.resetAsk'))) {
+      await store.clearAll();
+      location.reload();
+    }
+  });
+
+  store.usedBytes().then((b) => {
+    if (b && $('storageInfo')) {
+      $('storageInfo').textContent = t('set.storage') + ': ' + (b / 1048576).toFixed(1) + ' MB';
+    }
+  });
+}
+
+function applyAccessibility() {
+  const s = S.settings;
+  const r = document.documentElement;
+  r.style.setProperty('--fs', s.fontSize);
+  r.dataset.contrast = s.contrast ? '1' : '0';
+  r.dataset.big = s.bigButtons ? '1' : '0';
+  r.dataset.reduceMotion = s.reduceMotion ? '1' : '0';
+}
+
+/* ------------------------------------------------------------
+   YORDAM
+   ------------------------------------------------------------ */
+
+function renderHelp() {
+  const nl = (s) => esc(s).replace(/\n/g, '<br>');
+  el.helpBody.innerHTML = `
+    <h3>${esc(t('help.h1'))}</h3><p>${nl(t('help.p1'))}</p>
+    <h3>${esc(t('help.h2'))}</h3><p>${nl(t('help.p2'))}</p>
+    <h3 style="color:var(--warn)">${esc(t('help.h3'))}</h3><p>${nl(t('help.p3'))}</p>
+    <h3>${esc(t('help.h4'))}</h3><p>${nl(t('help.p4'))}</p>
+    <p class="notice" id="swInfo"></p>`;
+  const sw = $('swInfo');
+  if (sw) {
+    sw.textContent = navigator.serviceWorker && navigator.serviceWorker.controller
+      ? t('help.offlineOk')
+      : t('help.offlineWait');
+  }
+}
+
+/* ------------------------------------------------------------
+   BO'LIMLAR
+   ------------------------------------------------------------ */
+
+function switchTab(name) {
+  S.tab = name;
+  el.tabs.querySelectorAll('[data-tab]').forEach((b) =>
+    b.setAttribute('aria-selected', String(b.dataset.tab === name))
+  );
+  ['vocab', 'quick', 'alpha', 'train', 'set', 'help'].forEach((n) => {
+    const p = $('panel-' + n);
+    if (p) p.hidden = n !== name;
+  });
+  if (name === 'set') renderSettings();
+  if (name === 'help') renderHelp();
+  if (name === 'train') renderTrain();
+}
+
+el.tabs.querySelectorAll('[data-tab]').forEach((b) =>
+  b.addEventListener('click', () => switchTab(b.dataset.tab))
+);
+
+/* ------------------------------------------------------------
+   PROFIL
+   ------------------------------------------------------------ */
+
+function renderProfiles() {
+  el.profileSelect.innerHTML = S.profiles
+    .map((p) => `<option value="${esc(p.id)}">${esc(p.name)}</option>`)
+    .join('');
+  el.profileSelect.value = S.profileId;
+}
+
+async function switchProfile(id) {
+  S.profileId = id;
+  store.setSetting('activeProfileId', id);
+  loadCustom();
+  await loadGestures();
+  renderProfiles();
+  renderAll();
+}
+
+el.profileSelect.addEventListener('change', (e) => switchProfile(e.target.value));
+
+/* ------------------------------------------------------------
+   TIL
+   ------------------------------------------------------------ */
+
+function renderLangs() {
+  el.langSelect.innerHTML = Object.keys(LANGS)
+    .map((k) => `<option value="${k}">${esc(LANGS[k]._name)}</option>`)
+    .join('');
+  el.langSelect.value = getLang();
+}
+el.langSelect.addEventListener('change', (e) => {
+  setLang(e.target.value);
+  renderAll();
+});
+
+/* ------------------------------------------------------------
+   UMUMIY QAYTA CHIZISH
+   ------------------------------------------------------------ */
+
+function renderAll() {
+  applyI18n();
+  renderVocab();
+  renderQuick();
+  renderAlpha();
+  renderText();
+  refreshRecognizer();
+  if (S.tab === 'set') renderSettings();
+  if (S.tab === 'help') renderHelp();
+  if (S.tab === 'train') renderTrain();
+  el.camToggle.textContent = S.camera.on ? t('cam.stop') : t('cam.start');
+  if (!S.camera.on) el.stageMsg.textContent = t('cam.start');
+}
+
+/* ------------------------------------------------------------
+   ISHGA TUSHIRISH
+   ------------------------------------------------------------ */
+
+async function init() {
+  initLang();
+  renderLangs();
+  applyAccessibility();
+
+  /* oyna effekti */
+  el.mirrorView.checked = S.settings.mirrorView;
+  el.stage.classList.toggle('mirrored', S.settings.mirrorView);
+  el.mirrorView.addEventListener('change', (e) => {
+    S.settings.mirrorView = store.setSetting('mirrorView', e.target.checked);
+    el.stage.classList.toggle('mirrored', e.target.checked);
+  });
+
+  /* kirish rejimi */
+  if (el.modeSelect) {
+    el.modeSelect.value = S.mode;
+    el.modeSelect.addEventListener('change', (e) => {
+      S.mode = e.target.value;
+      refreshRecognizer();
+    });
+  }
+
+  try {
+    const { profiles, activeId } = await store.ensureProfile();
+    S.profiles = profiles;
+    S.profileId = activeId;
+    loadCustom();
+    await loadGestures();
+  } catch (e) {
+    toast('Xotira ochilmadi: ' + e.message, 'err');
+  }
+
+  renderProfiles();
+  renderAll();
+  setStatus('off', t('cam.start'));
+
+  /* oflayn ishlash */
+  if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+    navigator.serviceWorker.register('sw.js').catch(() => {
+      /* oflayn bo'lmasa ham ishlaydi */
+    });
+  }
+}
+
+init();
+
+/* Nosozliklarni tekshirish va avtomatik sinovlar uchun.
+   __feed() — tayyor nuqtalarni to'g'ridan-to'g'ri quvurga uzatadi
+   (kamerasiz sinab ko'rish imkonini beradi). */
+S.__feed = onResults;
+S.__render = renderAll;
+window.ISHORA = S;
