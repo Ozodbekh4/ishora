@@ -27,11 +27,19 @@
         </div>
       </div>
 
-      <label class="sr-only" for="profileSelect" data-i18n="set.profile"></label>
-      <select id="profileSelect" style="max-width: 150px"></select>
+      <div class="screens" role="tablist" aria-label="Rejim">
+        <button class="screen-btn" id="scSay" role="tab" aria-selected="true" data-screen="say"
+                data-i18n="nav.screenSay"></button>
+        <button class="screen-btn" id="scSet" role="tab" aria-selected="false" data-screen="setup"
+                data-i18n="nav.screenSetup"></button>
+      </div>
 
-      <label class="sr-only" for="langSelect">Til</label>
-      <select id="langSelect"></select>
+      <div class="topbar-config" id="topConfig">
+        <label class="sr-only" for="profileSelect" data-i18n="set.profile"></label>
+        <select id="profileSelect" style="max-width: 150px"></select>
+        <label class="sr-only" for="langSelect">Til</label>
+        <select id="langSelect"></select>
+      </div>
     </header>
 
     <main class="main">
@@ -67,8 +75,8 @@
         </div>
       </section>
 
-      <!-- ============ NAZORAT: KAMERA + TANILGAN ============ -->
-      <section class="watch">
+      <!-- ============ KAMERA + TANILGAN (bitta panel) ============ -->
+      <section class="watch" id="watchPanel">
         <div class="stage-wrap" id="stageWrap">
           <h2 class="sr-only">Kamera</h2>
           <div class="stage mirrored" id="stage">
@@ -82,9 +90,9 @@
           <div class="stage-bar">
             <span class="status-dot" id="statusDot" data-s="off"></span>
             <button class="btn btn-sm btn-primary" id="camToggle" data-i18n="cam.start"></button>
-            <label class="switch" style="min-height: 38px">
+            <label class="switch" style="min-height: 34px">
               <input type="checkbox" id="mirrorView" checked />
-              <span style="font-size: 0.82rem" data-i18n="cam.mirror"></span>
+              <span style="font-size: 0.8rem" data-i18n="cam.mirror"></span>
             </label>
             <span class="fps" id="fpsLabel"></span>
           </div>
@@ -104,17 +112,13 @@
               <div class="detect-sub" id="detectSub"></div>
             </div>
           </div>
-
-          <label class="field" style="margin: 0">
-            <span class="lbl" data-i18n="cam.mode"></span>
-            <select id="modeSelect">
-              <option value="vocab" data-i18n="cam.modeVocab"></option>
-              <option value="alpha" data-i18n="cam.modeAlpha"></option>
-              <option value="all" data-i18n="cam.modeAll"></option>
-              <option value="uzsl" data-i18n="cam.modeUzsl"></option>
-            </select>
-          </label>
-
+          <label class="sr-only" for="modeSelect" data-i18n="cam.mode"></label>
+          <select id="modeSelect">
+            <option value="vocab" data-i18n="cam.modeVocab"></option>
+            <option value="alpha" data-i18n="cam.modeAlpha"></option>
+            <option value="all" data-i18n="cam.modeAll"></option>
+            <option value="uzsl" data-i18n="cam.modeUzsl"></option>
+          </select>
           <p class="hint" id="emptyHint" style="margin: 0"></p>
         </div>
       </section>
@@ -123,18 +127,17 @@
       <section class="card">
         <div class="tabs" role="tablist" id="tabs">
           <span class="tab-pill" id="tabPill" aria-hidden="true"></span>
-          <button class="tab" role="tab" data-tab="base" aria-selected="true" data-i18n="nav.base"></button>
-          <button class="tab" role="tab" data-tab="vocab" aria-selected="false" data-i18n="nav.vocab"></button>
-          <button class="tab" role="tab" data-tab="quick" aria-selected="false" data-i18n="nav.quick"></button>
-          <button class="tab" role="tab" data-tab="kb" aria-selected="false" data-i18n="nav.keyboard"></button>
-          <button class="tab" role="tab" data-tab="alpha" aria-selected="false" data-i18n="nav.alphabet"></button>
-          <button class="tab" role="tab" data-tab="train" aria-selected="false" data-i18n="nav.train"></button>
-          <button class="tab" role="tab" data-tab="set" aria-selected="false" data-i18n="nav.settings"></button>
-          <button class="tab" role="tab" data-tab="help" aria-selected="false" data-i18n="nav.help"></button>
+          <button class="tab" role="tab" data-tab="quick" data-screen="say" aria-selected="true" data-i18n="nav.quick"></button>
+          <button class="tab" role="tab" data-tab="kb" data-screen="say" aria-selected="false" data-i18n="nav.keyboard"></button>
+          <button class="tab" role="tab" data-tab="vocab" data-screen="setup" aria-selected="false" data-i18n="nav.vocab" hidden></button>
+          <button class="tab" role="tab" data-tab="base" data-screen="setup" aria-selected="false" data-i18n="nav.base" hidden></button>
+          <button class="tab" role="tab" data-tab="alpha" data-screen="setup" aria-selected="false" data-i18n="nav.alphabet" hidden></button>
+          <button class="tab" role="tab" data-tab="set" data-screen="setup" aria-selected="false" data-i18n="nav.settings" hidden></button>
+          <button class="tab" role="tab" data-tab="help" data-screen="setup" aria-selected="false" data-i18n="nav.help" hidden></button>
         </div>
 
         <!-- ---- BAZAVIY ISHORALAR ---- -->
-        <div class="panel" id="panel-base" role="tabpanel" style="margin-top: 18px">
+        <div class="panel" id="panel-base" role="tabpanel" hidden style="margin-top: 18px">
           <h3 data-i18n="base.title"></h3>
           <p class="hint" style="margin-bottom: 14px" data-i18n="base.intro"></p>
           <div id="baseList"></div>
@@ -153,8 +156,19 @@
           <div id="vocabList"></div>
         </div>
 
+        <!-- o'rgatish Lug'at bo'limi ichida ochiladi -->
+        <div class="panel" id="panel-train" role="tabpanel" hidden style="margin-top: 18px">
+          <h3 data-i18n="train.title"></h3>
+          <div class="steps" id="trainSteps">
+            <div class="on" data-i18n="train.step1"></div>
+            <div data-i18n="train.step2"></div>
+            <div data-i18n="train.step3"></div>
+          </div>
+          <div id="trainBody"></div>
+        </div>
+
         <!-- ---- TEZKOR ---- -->
-        <div class="panel" id="panel-quick" role="tabpanel" hidden style="margin-top: 18px">
+        <div class="panel" id="panel-quick" role="tabpanel" style="margin-top: 18px">
           <h3 data-i18n="quick.title"></h3>
           <p class="hint" style="margin-bottom: 14px" data-i18n="quick.intro"></p>
           <div class="quick-grid" id="quickGrid"></div>
@@ -179,17 +193,6 @@
             </select>
           </label>
           <div class="alpha-grid" id="alphaGrid"></div>
-        </div>
-
-        <!-- ---- O'RGATISH ---- -->
-        <div class="panel" id="panel-train" role="tabpanel" hidden style="margin-top: 18px">
-          <h3 data-i18n="train.title"></h3>
-          <div class="steps" id="trainSteps">
-            <div class="on" data-i18n="train.step1"></div>
-            <div data-i18n="train.step2"></div>
-            <div data-i18n="train.step3"></div>
-          </div>
-          <div id="trainBody"></div>
         </div>
 
         <!-- ---- SOZLAMALAR ---- -->

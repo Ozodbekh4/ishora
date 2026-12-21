@@ -23,8 +23,10 @@ export const LANGS = {
     },
 
     nav: {
-      base: 'Bazaviy',
-      vocab: 'Lug\u02bbat',
+      screenSay: '\u{1F4AC} Muloqot',
+      screenSetup: '\u2699\uFE0F Sozlash',
+      base: 'Bazaviy ishoralar',
+      vocab: 'Ishoralar',
       alphabet: 'Alifbo',
       quick: 'Tezkor',
       keyboard: 'Klaviatura',

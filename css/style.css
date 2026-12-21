@@ -250,15 +250,69 @@ p {
   .topbar select {
     font-size: 0.82rem;
     padding: 8px 6px;
-    min-height: 38px;
-    max-width: 96px;
+    min-height: 36px;
+    max-width: 110px;
     flex: 0 1 auto;
+  }
+  .brand-text strong {
+    font-size: 0.88rem;
   }
 }
 
 .topbar select {
   min-height: 40px;
   width: auto;
+}
+
+/* Ikki ekran: kundalik "Muloqot" va kamdan-kam ochiladigan "Sozlash".
+   Gapira olmaydigan odam kunda faqat birinchisini ko'radi. */
+/* Profil va til — sozlama. Kundalik "Muloqot" ekranida ko'rinmaydi,
+   shunda sarlavha telefonda ham bitta qatorga sig'adi. */
+.topbar-config {
+  display: flex;
+  gap: 8px;
+  min-width: 0;
+}
+.topbar-config[hidden] {
+  display: none;
+}
+
+.screens {
+  display: flex;
+  gap: 3px;
+  padding: 3px;
+  background: var(--ink);
+  border: 1px solid var(--line-soft);
+  border-radius: 999px;
+  flex: none;
+}
+.screen-btn {
+  border: 0;
+  background: transparent;
+  color: var(--fg-dim);
+  border-radius: 999px;
+  padding: 0 14px;
+  min-height: 36px;
+  cursor: pointer;
+  white-space: nowrap;
+  font-size: 0.88rem;
+  transition: background 0.2s var(--ease), color 0.2s var(--ease);
+}
+.screen-btn[aria-selected='true'] {
+  background: var(--surface-2);
+  color: var(--fg);
+  font-weight: 600;
+}
+@media (max-width: 620px) {
+  .screen-btn {
+    padding: 0 10px;
+    font-size: 0.8rem;
+    min-height: 34px;
+  }
+}
+
+.tab[hidden] {
+  display: none;
 }
 
 /* ============ UMUMIY ELEMENTLAR ============ */
@@ -544,6 +598,16 @@ html[data-fx='off'] .say-text .w.land {
   }
 }
 
+/* Kamera o'chiq bo'lsa katta qora quti va bo'sh panel joy egallamasin —
+   tezkor tugmalar bilan ishlaydigan foydalanuvchiga ular kerak emas. */
+.watch.cam-off {
+  grid-template-columns: 1fr;
+}
+.watch.cam-off .stage,
+.watch.cam-off .detect {
+  display: none;
+}
+
 .stage-wrap {
   border-radius: var(--r-lg);
   border: 1px solid var(--line-soft);
@@ -589,7 +653,7 @@ html[data-fx='off'] .stage-wrap.live::after {
   position: relative;
   background: #0c0912;
   aspect-ratio: 16 / 11;
-  max-height: 320px;
+  max-height: 260px;
   width: 100%;
   overflow: hidden;
 }

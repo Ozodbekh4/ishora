@@ -23,7 +23,8 @@ const S = {
   hands: null,
   lastHands: [],
   fps: 0,
-  tab: 'vocab',
+  screen: 'say', // 'say' (kundalik) | 'setup' (sozlash)
+  tab: 'quick',
   mode: 'vocab', // 'vocab' | 'alpha' | 'all'
   text: '',
   lastHandSeen: 0,
@@ -49,6 +50,7 @@ const el = {};
   'tabs', 'vocabList', 'vocabProgress', 'newPhrase', 'btnAddPhrase', 'quickGrid',
   'alphaGrid', 'scriptSelect', 'trainSteps', 'trainBody', 'setBody', 'helpBody', 'kbBody',
   'toasts', 'confirmModal', 'confirmText', 'confirmYes', 'confirmNo', 'modeSelect', 'baseList',
+  'watchPanel',
 ].forEach((k) => (el[k] = $(k)));
 
 const ctx = el.overlay.getContext('2d');
@@ -312,6 +314,7 @@ async function startCamera() {
 
     S.camera.on = true;
     document.body.classList.add('listening');
+    el.watchPanel.classList.remove('cam-off');
     el.stageWrap.classList.add('live');
     el.stageEmpty.style.display = 'none';
     el.camToggle.textContent = t('cam.stop');
@@ -339,6 +342,7 @@ async function startCamera() {
 function stopCamera() {
   S.camera.on = false;
   document.body.classList.remove('listening');
+  el.watchPanel.classList.add('cam-off');
   el.stageWrap.classList.remove('live');
   if (S.camera.stream) {
     S.camera.stream.getTracks().forEach((tr) => tr.stop());
@@ -689,7 +693,8 @@ function renderVocab() {
     })
     .join('');
 
-  el.vocabList.innerHTML = html;
+  el.vocabList.innerHTML = seriesPanelHtml() + html;
+  bindSeriesPanel();
   el.vocabProgress.textContent = t('vocab.progress', { done, total });
   if (el.vocabFill) {
     el.vocabFill.style.width = total ? Math.round((done / total) * 100) + '%' : '0';
@@ -1014,7 +1019,9 @@ function startTraining(target) {
     repIndex: 0,
     conflict: null,
   };
-  switchTab('train');
+  if (S.screen !== 'setup') switchScreen('setup');
+  switchTab('vocab');
+  syncTrainPanel();
   renderTrain();
 }
 
@@ -1139,25 +1146,13 @@ function bindSeriesPanel() {
 }
 
 function renderTrain() {
+  syncTrainPanel();
   const tr = S.training;
   if (!tr) {
+    // O'rgatish faol emas — ro'yxatga qaytamiz
     setSteps(0);
-    el.trainBody.innerHTML = seriesPanelHtml() + `<p class="hint">${esc(t('train.pick'))}</p>
-      <div class="row">
-        <input type="text" id="freeName" data-i18n-placeholder="train.namePh" style="flex:1;min-width:180px" />
-        <button class="btn btn-primary" id="freeStart">${esc(t('train.startRec'))}</button>
-      </div>
-      <p class="hint" style="margin-top:14px">• ${esc(t('train.tip1'))}<br>• ${esc(t('train.tip2'))}<br>• ${esc(t('train.tip3'))}</p>`;
-    applyI18n(el.trainBody);
-    bindSeriesPanel();
-    $('freeStart').addEventListener('click', () => {
-      const v = $('freeName').value.trim();
-      if (!v) return;
-      const id = 'c_' + Date.now().toString(36);
-      S.customPhrases.push({ id, text: v, icon: '\u{1F5E3}\uFE0F' });
-      saveCustom();
-      startTraining({ phraseId: id });
-    });
+    el.trainBody.innerHTML = '';
+    renderVocab();
     return;
   }
 
@@ -1777,6 +1772,32 @@ function renderHelp() {
    BO'LIMLAR
    ------------------------------------------------------------ */
 
+/* ---------- IKKI EKRAN ----------
+   say   — kundalik muloqot: gap, kamera, tezkor tugmalar, klaviatura
+   setup — sozlash: ishoralar, alifbo, sozlamalar, yordam
+   Ajratishning sababi: ilovani har kuni ishlatadigan odam o'rgatish va
+   sozlash bo'limlarini ko'rishi shart emas, ular faqat chalg'itadi. */
+
+const SCREEN_FIRST = { say: 'quick', setup: 'vocab' };
+
+function switchScreen(name) {
+  S.screen = name;
+  document.querySelectorAll('[data-screen]').forEach((b) => {
+    if (b.classList.contains('screen-btn')) {
+      b.setAttribute('aria-selected', String(b.dataset.screen === name));
+    } else {
+      b.hidden = b.dataset.screen !== name;
+    }
+  });
+  // sozlash ekranida katta matn maydoni kerak emas
+  const say = document.querySelector('.say');
+  if (say) say.hidden = name === 'setup';
+  // profil va til tanlovi faqat sozlash ekranida
+  const cfg = $('topConfig');
+  if (cfg) cfg.hidden = name !== 'setup';
+  switchTab(SCREEN_FIRST[name]);
+}
+
 /** Tanlangan bo'lim ostidagi "tabletka"ni siljitadi */
 function moveTabPill() {
   const active = el.tabs.querySelector('[aria-selected="true"]');
@@ -1792,19 +1813,41 @@ function switchTab(name) {
     b.setAttribute('aria-selected', String(b.dataset.tab === name))
   );
   moveTabPill();
+  // O'rgatish alohida bo'lim emas: u "Ishoralar" ichida ochiladi.
+  const training = !!(S.training || S.series);
   ['base', 'vocab', 'quick', 'kb', 'alpha', 'train', 'set', 'help'].forEach((n) => {
     const p = $('panel-' + n);
-    if (p) p.hidden = n !== name;
+    if (!p) return;
+    if (n === 'vocab') p.hidden = !(name === 'vocab' && !training);
+    else if (n === 'train') p.hidden = !(name === 'vocab' && training);
+    else p.hidden = n !== name;
   });
   if (name === 'set') renderSettings();
   if (name === 'help') renderHelp();
   if (name === 'train') renderTrain();
   if (name === 'kb') renderKeyboard();
   if (name === 'base') renderBase();
+  if (name === 'vocab') {
+    if (S.training || S.series) renderTrain();
+    else renderVocab();
+  }
+}
+
+/** O'rgatish boshlanganda/tugaganda panelni almashtirish */
+function syncTrainPanel() {
+  if (S.tab !== 'vocab') return;
+  const training = !!(S.training || S.series);
+  const pv = $('panel-vocab');
+  const pt = $('panel-train');
+  if (pv) pv.hidden = training;
+  if (pt) pt.hidden = !training;
 }
 
 el.tabs.querySelectorAll('[data-tab]').forEach((b) =>
   b.addEventListener('click', () => switchTab(b.dataset.tab))
+);
+document.querySelectorAll('.screen-btn').forEach((b) =>
+  b.addEventListener('click', () => switchScreen(b.dataset.screen))
 );
 
 /* ------------------------------------------------------------
@@ -1859,7 +1902,8 @@ function renderAll() {
   refreshRecognizer();
   if (S.tab === 'set') renderSettings();
   if (S.tab === 'help') renderHelp();
-  if (S.tab === 'train') renderTrain();
+  if (S.tab === 'vocab' && (S.training || S.series)) renderTrain();
+  syncTrainPanel();
   el.camToggle.textContent = S.camera.on ? t('cam.stop') : t('cam.start');
   if (!S.camera.on) el.stageMsg.textContent = t('cam.start');
 }
@@ -1916,6 +1960,8 @@ async function init() {
 
   renderProfiles();
   renderAll();
+  switchScreen('say');
+  el.watchPanel.classList.toggle('cam-off', !S.camera.on);
   moveTabPill();
   setStatus('off', t('cam.start'));
 
