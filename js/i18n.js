@@ -45,11 +45,17 @@ export const LANGS = {
       noCam: 'Kamera topilmadi.',
       failed: 'Kamerani ochib bo\u02bblmadi:',
       mirror: 'Oyna effekti',
-      hands: 'Topilgan qo\u02bbl:',
+      hands: 'qo\u02bbl',
+      mode: 'Kirish rejimi',
+      modeVocab: 'So\u02bbz va iboralar',
+      modeAlpha: 'Harflab yozish',
+      modeAll: 'Hammasi',
     },
 
     rec: {
       waiting: 'Kutilmoqda',
+      holding: 'Ushlab turing\u2026',
+      accepted: 'Qabul qilindi',
       detected: 'Tanildi',
       unknown: 'Noma\u02bclum ishora',
       confidence: 'Ishonch',
@@ -188,6 +194,12 @@ export const LANGS = {
       qualityFull: 'To\u02bbliq (aniqroq)',
 
       access: 'Qulaylik',
+      effects: 'Vizual effektlar',
+      effectsHint:
+        'Animatsiya va yorqin effektlar. Sekin telefonda yoki chalg\u02bbitsa o\u02bbchiring \u2014 ilovaning ishlashiga ta\u02bcsir qilmaydi.',
+      effectsOn: 'Yoqilgan',
+      effectsOff: 'O\u02bbchirilgan',
+      effectsAuto: 'Sekin qurilma aniqlandi \u2014 effektlar o\u02bbchirildi',
       fontSize: 'Matn kattaligi',
       contrast: 'Yuqori kontrast',
       bigButtons: 'Katta tugmalar',

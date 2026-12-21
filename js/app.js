@@ -37,8 +37,9 @@ const S = {
 const $ = (id) => document.getElementById(id);
 const el = {};
 [
-  'profileSelect', 'langSelect', 'stage', 'video', 'overlay', 'stageEmpty', 'stageMsg',
-  'statusDot', 'detectLabel', 'confBar', 'camToggle', 'mirrorView', 'fpsLabel',
+  'profileSelect', 'langSelect', 'stage', 'stageWrap', 'video', 'overlay', 'stageEmpty', 'stageMsg',
+  'statusDot', 'detectLabel', 'detectSub', 'ringBar', 'ringIcon', 'confRing',
+  'camToggle', 'mirrorView', 'fpsLabel', 'tabPill', 'vocabFill',
   'outText', 'btnSpeak', 'btnCopy', 'btnSpace', 'btnBack', 'btnClear', 'emptyHint',
   'tabs', 'vocabList', 'vocabProgress', 'newPhrase', 'btnAddPhrase', 'quickGrid',
   'alphaGrid', 'scriptSelect', 'trainSteps', 'trainBody', 'setBody', 'helpBody', 'kbBody',
@@ -144,16 +145,41 @@ function speak(text) {
    MATN BUFERI
    ------------------------------------------------------------ */
 
-function renderText() {
-  el.outText.textContent = S.text;
+/* Matn so'zlarga bo'lib chiziladi: shu bilan yangi kelgan so'zni
+   alohida jonlantirish mumkin bo'ladi. landFrom — shu indeksdan
+   keyingi so'zlar "kelib tushadi". */
+function renderText(landFrom) {
   el.outText.dataset.ph = t('text.placeholder');
+  const words = S.text.split(/(\s+)/);
+  el.outText.innerHTML = '';
+  let wi = 0;
+  for (const part of words) {
+    if (!part) continue;
+    if (/^\s+$/.test(part)) {
+      el.outText.appendChild(document.createTextNode(part));
+      continue;
+    }
+    const sp = document.createElement('span');
+    sp.className = 'w';
+    sp.textContent = part;
+    if (landFrom != null && wi >= landFrom && S.settings.effects !== 'off') {
+      sp.classList.add('land');
+    }
+    el.outText.appendChild(sp);
+    wi++;
+  }
   el.outText.scrollTop = el.outText.scrollHeight;
 }
 
+function wordCount(str) {
+  return str.split(/\s+/).filter(Boolean).length;
+}
+
 function appendPhrase(text) {
+  const before = wordCount(S.text);
   const sep = S.text && !/[\s\n]$/.test(S.text) ? ' ' : '';
   S.text += sep + text + ' ';
-  renderText();
+  renderText(before);
 }
 
 function appendLetter(ch) {
@@ -280,6 +306,8 @@ async function startCamera() {
     el.overlay.height = el.video.videoHeight || 720;
 
     S.camera.on = true;
+    document.body.classList.add('listening');
+    el.stageWrap.classList.add('live');
     el.stageEmpty.style.display = 'none';
     el.camToggle.textContent = t('cam.stop');
     setStatus('ready');
@@ -304,6 +332,8 @@ async function startCamera() {
 
 function stopCamera() {
   S.camera.on = false;
+  document.body.classList.remove('listening');
+  el.stageWrap.classList.remove('live');
   if (S.camera.stream) {
     S.camera.stream.getTracks().forEach((tr) => tr.stop());
     S.camera.stream = null;
@@ -315,7 +345,8 @@ function stopCamera() {
   setStatus('off', t('cam.start'));
   el.detectLabel.textContent = t('rec.waiting');
   el.detectLabel.classList.add('dim');
-  el.confBar.style.width = '0';
+  el.detectSub.textContent = '';
+  setRing(0);
   S.recognizer.reset();
 }
 
@@ -363,7 +394,10 @@ function onResults(res) {
 
   if (fpsAcc.length > 4) {
     const avg = fpsAcc.reduce((a, b) => a + b, 0) / fpsAcc.length;
-    el.fpsLabel.textContent = Math.round(1000 / Math.max(avg, 1)) + ' fps · ' + t('cam.hands') + ' ' + hands.length;
+    const fps = Math.round(1000 / Math.max(avg, 1));
+    S.fps = fps;
+    el.fpsLabel.textContent = fps + ' fps · ' + hands.length + ' ' + t('cam.hands');
+    maybeAutoReduce(fps);
   }
 
   const now = performance.now();
@@ -402,40 +436,67 @@ function onResults(res) {
   }
 }
 
+const RING_LEN = 201; // 2*PI*32
+
+/** Halqani to'ldirish: 0..1. Bu bezak emas — foydalanuvchiga
+    ishorani yana qancha ushlab turish kerakligini ko'rsatadi. */
+function setRing(p, full) {
+  el.ringBar.style.strokeDashoffset = String(RING_LEN * (1 - Math.max(0, Math.min(1, p))));
+  el.confRing.classList.toggle('full', !!full);
+}
+
 function updateDetect(r) {
   const lab = el.detectLabel;
+  const sub = el.detectSub;
+  const dim = (on) => lab.classList.toggle('dim', on);
+
   switch (r.state) {
     case 'nohand':
       lab.textContent = t('cam.noHand');
-      lab.classList.add('dim');
-      el.confBar.style.width = '0';
+      dim(true);
+      sub.textContent = '';
+      el.ringIcon.textContent = '\u{1F440}';
+      setRing(0);
       break;
     case 'moving':
       lab.textContent = t('rec.moving');
-      lab.classList.add('dim');
+      dim(true);
+      sub.textContent = '';
+      el.ringIcon.textContent = '\u{1F4AB}';
+      setRing(0);
       break;
     case 'unknown':
       lab.textContent = t('rec.unknown');
-      lab.classList.add('dim');
-      el.confBar.style.width = '0';
+      dim(true);
+      sub.textContent = '';
+      el.ringIcon.textContent = '\u{1F590}\uFE0F';
+      setRing(0);
       break;
     case 'candidate':
       lab.textContent = r.gesture.text;
-      lab.classList.remove('dim');
-      el.confBar.style.width = Math.round((r.progress || 0) * 100) + '%';
+      dim(false);
+      sub.textContent = t('rec.holding');
+      el.ringIcon.textContent = '\u270B';
+      setRing(r.progress || 0);
       break;
     case 'cooldown':
       lab.textContent = r.gesture.text;
-      lab.classList.remove('dim');
+      dim(false);
+      sub.textContent = '';
+      setRing(1, true);
       break;
     case 'emit':
       lab.textContent = r.gesture.text;
-      lab.classList.remove('dim');
-      el.confBar.style.width = '100%';
+      dim(false);
+      sub.textContent = t('rec.accepted');
+      el.ringIcon.textContent = '\u2713';
+      setRing(1, true);
       break;
     default:
       lab.textContent = t('rec.waiting');
-      lab.classList.add('dim');
+      dim(true);
+      sub.textContent = '';
+      setRing(0);
   }
 }
 
@@ -456,6 +517,12 @@ function onGestureEmitted(g) {
       /* e'tiborsiz */
     }
   }
+  if (S.settings.effects !== 'off') {
+    el.stageWrap.classList.remove('hit');
+    void el.stageWrap.offsetWidth; // animatsiyani qayta ishga tushirish
+    el.stageWrap.classList.add('hit');
+    setTimeout(() => el.stageWrap.classList.remove('hit'), 600);
+  }
 }
 
 /* ------------------------------------------------------------
@@ -469,30 +536,58 @@ function draw(hands) {
   if (!hands.length) return;
 
   const contrast = S.settings.contrast;
+  const fx = S.settings.effects !== 'off' && !contrast;
+  const unit = w / 400;
+
   hands.forEach((hand, hi) => {
     const lm = hand.landmarks;
-    const color = hi === 0 ? (contrast ? '#00e5ff' : '#38bdf8') : contrast ? '#ffd400' : '#a78bfa';
 
-    ctx.lineWidth = Math.max(2, w / 260);
-    ctx.strokeStyle = color;
-    ctx.globalAlpha = 0.9;
+    /* Har bir qo'l o'z rangida: birinchisi kahrabo, ikkinchisi jade.
+       Ikki qo'lli ishorada qaysi qo'l qayerda ekani darhol ko'rinadi. */
+    const c1 = contrast ? '#ffffff' : hi === 0 ? '#ffb454' : '#5fd6a4';
+    const c2 = contrast ? '#ffffff' : hi === 0 ? '#ff8a3d' : '#3fb98a';
+
+    const grad = ctx.createLinearGradient(
+      lm[0].x * w,
+      lm[0].y * h,
+      lm[12].x * w,
+      lm[12].y * h
+    );
+    grad.addColorStop(0, c2);
+    grad.addColorStop(1, c1);
+
+    if (fx) {
+      ctx.shadowColor = c1;
+      ctx.shadowBlur = 14 * unit;
+    }
+    ctx.lineWidth = 3.2 * unit;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.strokeStyle = grad;
     ctx.beginPath();
     for (const [a, b] of CONNECTIONS) {
       ctx.moveTo(lm[a].x * w, lm[a].y * h);
       ctx.lineTo(lm[b].x * w, lm[b].y * h);
     }
     ctx.stroke();
+    ctx.shadowBlur = 0;
 
-    ctx.globalAlpha = 1;
-    ctx.fillStyle = contrast ? '#ffffff' : '#e8eef7';
+    /* bo'g'imlar */
     for (let i = 0; i < lm.length; i++) {
-      const r = i === 0 || i % 4 === 0 ? w / 110 : w / 170;
+      const tip = i === 4 || i === 8 || i === 12 || i === 16 || i === 20;
+      const r = (tip ? 5.2 : i === 0 ? 6 : 3.2) * unit;
+      if (fx && tip) {
+        ctx.fillStyle = c1 + '33';
+        ctx.beginPath();
+        ctx.arc(lm[i].x * w, lm[i].y * h, r * 2.3, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.fillStyle = tip ? c1 : contrast ? '#ffffff' : '#f3eefb';
       ctx.beginPath();
       ctx.arc(lm[i].x * w, lm[i].y * h, r, 0, Math.PI * 2);
       ctx.fill();
     }
   });
-  ctx.globalAlpha = 1;
 }
 
 /* ------------------------------------------------------------
@@ -583,6 +678,9 @@ function renderVocab() {
 
   el.vocabList.innerHTML = html;
   el.vocabProgress.textContent = t('vocab.progress', { done, total });
+  if (el.vocabFill) {
+    el.vocabFill.style.width = total ? Math.round((done / total) * 100) + '%' : '0';
+  }
 
   el.vocabList.querySelectorAll('[data-rec]').forEach((b) =>
     b.addEventListener('click', () => startTraining({ phraseId: b.dataset.rec }))
@@ -641,6 +739,10 @@ function renderQuick() {
     b.addEventListener('click', () => {
       appendPhrase(b.dataset.say);
       speak(b.dataset.say);
+      b.classList.remove('sent');
+      void b.offsetWidth;
+      b.classList.add('sent');
+      setTimeout(() => b.classList.remove('sent'), 600);
     })
   );
 }
@@ -791,6 +893,26 @@ function skipInSeries() {
   nextInSeries();
 }
 
+/** Yozib olishdan oldingi sanoq halqasi */
+function countRingHtml() {
+  return `<div class="count-ring" id="countRing">
+      <svg viewBox="0 0 128 128" aria-hidden="true">
+        <circle class="track" cx="64" cy="64" r="56"></circle>
+        <circle class="bar" id="countBar" cx="64" cy="64" r="56"></circle>
+      </svg>
+      <span class="count-num" id="trCount"></span>
+    </div>`;
+}
+
+const COUNT_LEN = 352; // 2*PI*56
+
+function setCountRing(p, go) {
+  const bar = $('countBar');
+  const ring = $('countRing');
+  if (bar) bar.style.strokeDashoffset = String(COUNT_LEN * (1 - Math.max(0, Math.min(1, p))));
+  if (ring) ring.classList.toggle('go', !!go);
+}
+
 function setSteps(n) {
   [...el.trainSteps.children].forEach((d, i) => d.classList.toggle('on', i === n));
 }
@@ -889,7 +1011,7 @@ function renderTrain() {
           <span class="big">${esc(name)}</span>
           <span class="of">${esc(t('train.seriesOf', { i: se.index + 1, n: se.queue.length }))}</span>
         </div>
-        <div class="countdown" id="trCount"></div>
+        ${countRingHtml()}
         <div class="capture-bar"><i id="trBar"></i></div>
         <p class="hint" id="trMsg"></p>
         <div class="row">
@@ -903,7 +1025,7 @@ function renderTrain() {
     }
     el.trainBody.innerHTML = `
       <p class="notice"><b>${esc(name)}</b>${reps}</p>
-      <div class="countdown" id="trCount"></div>
+      ${countRingHtml()}
       <div class="capture-bar"><i id="trBar"></i></div>
       <p class="hint" id="trMsg"></p>
       <div class="row"><button class="btn btn-ghost" id="trCancel2">${esc(t('train.cancel'))}</button></div>`;
@@ -961,9 +1083,11 @@ function beginCapture() {
 function tickCountdown() {
   const tr = S.training;
   if (!tr || tr.phase !== 'countdown') return;
-  const left = 3 - Math.floor((performance.now() - tr.countAt) / 700);
+  const elapsed = performance.now() - tr.countAt;
+  const left = 3 - Math.floor(elapsed / 700);
   const cEl = $('trCount');
-  if (cEl) cEl.textContent = left > 0 ? String(left) : '●';
+  if (cEl) cEl.textContent = left > 0 ? String(left) : '\u25CF';
+  setCountRing(Math.min(1, elapsed / 2100));
   if (left > 0) {
     requestAnimationFrame(tickCountdown);
   } else {
@@ -990,6 +1114,7 @@ function handleTrainingFrame(hands, now) {
   if (tr.kind === 'static') {
     col.addStatic(hands, now, S.settings.mirrorSingle);
     if (bar) bar.style.width = Math.round(col.progress * 100) + '%';
+    setCountRing(col.progress, true);
     if (cEl) cEl.textContent = col.samples.length + '/' + col.target;
     if (msg) msg.textContent = t('train.holdNow');
     if (col.done) finishCapture();
@@ -999,7 +1124,9 @@ function handleTrainingFrame(hands, now) {
   // harakatli: ~1.8 soniya yozamiz, keyin keyingi takror
   col.addFrame(hands, S.settings.mirrorSingle);
   const dur = now - tr.captureStart;
-  if (bar) bar.style.width = Math.round(Math.min(1, dur / 1800) * 100) + '%';
+  const pr = Math.min(1, dur / 1800);
+  if (bar) bar.style.width = Math.round(pr * 100) + '%';
+  setCountRing(pr, true);
   if (cEl) cEl.textContent = tr.repIndex + 1 + '/3';
   if (msg) msg.textContent = t('train.doNow');
 
@@ -1213,6 +1340,8 @@ function renderSettings() {
     <label class="switch"><input type="checkbox" id="setContrast" ${s.contrast ? 'checked' : ''} /><span>${esc(t('set.contrast'))}</span></label>
     <label class="switch"><input type="checkbox" id="setBig" ${s.bigButtons ? 'checked' : ''} /><span>${esc(t('set.bigButtons'))}</span></label>
     <label class="switch"><input type="checkbox" id="setRm" ${s.reduceMotion ? 'checked' : ''} /><span>${esc(t('set.reduceMotion'))}</span></label>
+    <label class="switch"><input type="checkbox" id="setFx" ${s.effects !== 'off' ? 'checked' : ''} /><span>${esc(t('set.effects'))}</span></label>
+    <p class="hint" style="margin:-6px 0 8px">${esc(t('set.effectsHint'))}</p>
     <label class="switch"><input type="checkbox" id="setSpeak" ${s.speakOnDetect ? 'checked' : ''} /><span>${esc(t('vocab.speakOnDetect'))}</span></label>
     <label class="field" style="margin-top:14px"><span class="lbl">${esc(t('set.voice'))}</span>
       <select id="setVoice"></select>
@@ -1283,6 +1412,11 @@ function renderSettings() {
   toggle('setContrast', 'contrast', applyAccessibility);
   toggle('setBig', 'bigButtons', applyAccessibility);
   toggle('setRm', 'reduceMotion', applyAccessibility);
+  $('setFx').addEventListener('change', (e) => {
+    S.autoReduced = false;
+    S.settings.effects = store.setSetting('effects', e.target.checked ? 'on' : 'off');
+    applyAccessibility();
+  });
   toggle('setSpeak', 'speakOnDetect');
 
   vs.addEventListener('change', (e) => {
@@ -1373,6 +1507,28 @@ function applyAccessibility() {
   r.dataset.contrast = s.contrast ? '1' : '0';
   r.dataset.big = s.bigButtons ? '1' : '0';
   r.dataset.reduceMotion = s.reduceMotion ? '1' : '0';
+  r.dataset.fx = s.effects === 'off' ? 'off' : 'on';
+}
+
+/* Sekin qurilmada effektlar kameradan resurs tortib oladi.
+   Tanish aniqligi bezakdan muhimroq, shuning uchun fps uzoq vaqt
+   past qolsa effektlarni o'zimiz o'chiramiz va buni aytamiz. */
+let lowFpsSince = 0;
+function maybeAutoReduce(fps) {
+  if (S.settings.effects === 'off' || S.autoReduced) return;
+  const now = performance.now();
+  if (fps < 8) {
+    if (!lowFpsSince) lowFpsSince = now;
+    else if (now - lowFpsSince > 9000) {
+      S.autoReduced = true;
+      S.settings.effects = store.setSetting('effects', 'off');
+      applyAccessibility();
+      toast(t('set.effectsAuto'));
+      if (S.tab === 'set') renderSettings();
+    }
+  } else {
+    lowFpsSince = 0;
+  }
 }
 
 /* ------------------------------------------------------------
@@ -1399,11 +1555,21 @@ function renderHelp() {
    BO'LIMLAR
    ------------------------------------------------------------ */
 
+/** Tanlangan bo'lim ostidagi "tabletka"ni siljitadi */
+function moveTabPill() {
+  const active = el.tabs.querySelector('[aria-selected="true"]');
+  if (!active || !el.tabPill) return;
+  el.tabPill.style.width = active.offsetWidth + 'px';
+  el.tabPill.style.transform = 'translateX(' + active.offsetLeft + 'px)';
+}
+window.addEventListener('resize', moveTabPill);
+
 function switchTab(name) {
   S.tab = name;
   el.tabs.querySelectorAll('[data-tab]').forEach((b) =>
     b.setAttribute('aria-selected', String(b.dataset.tab === name))
   );
+  moveTabPill();
   ['vocab', 'quick', 'kb', 'alpha', 'train', 'set', 'help'].forEach((n) => {
     const p = $('panel-' + n);
     if (p) p.hidden = n !== name;
@@ -1511,6 +1677,7 @@ async function init() {
 
   renderProfiles();
   renderAll();
+  moveTabPill();
   setStatus('off', t('cam.start'));
 
   /* Birinchi ochilish: ishora umuman bo'lmasa, standart bazani

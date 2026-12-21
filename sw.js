@@ -7,7 +7,7 @@
    oshiring, aks holda brauzer eski nusxani ko'rsatadi.
    ============================================================ */
 
-const CACHE = 'ishora-v2';
+const CACHE = 'ishora-v3';
 
 const CORE = [
   './',
@@ -21,6 +21,8 @@ const CORE = [
   './js/storage.js',
   './js/keyboard.js',
   './icons/icon.svg',
+  './fonts/bricolage-grotesque-latin-wght-normal.woff2',
+  './fonts/bricolage-grotesque-latin-ext-wght-normal.woff2',
   './icons/icon-192.png',
   './icons/icon-512.png',
   './vendor/mediapipe/hands.js',

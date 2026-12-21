@@ -214,6 +214,7 @@ const DEFAULTS = {
   contrast: false,
   bigButtons: false,
   reduceMotion: false,
+  effects: 'on', // 'on' | 'off' — vizual effektlar
   autoSpaceMs: 2500,
 };
 
