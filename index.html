@@ -97,6 +97,7 @@
         <div class="tabs" role="tablist" id="tabs">
           <button class="btn btn-sm" role="tab" data-tab="vocab" aria-selected="true" data-i18n="nav.vocab"></button>
           <button class="btn btn-sm" role="tab" data-tab="quick" aria-selected="false" data-i18n="nav.quick"></button>
+          <button class="btn btn-sm" role="tab" data-tab="kb" aria-selected="false" data-i18n="nav.keyboard"></button>
           <button class="btn btn-sm" role="tab" data-tab="alpha" aria-selected="false" data-i18n="nav.alphabet"></button>
           <button class="btn btn-sm" role="tab" data-tab="train" aria-selected="false" data-i18n="nav.train"></button>
           <button class="btn btn-sm" role="tab" data-tab="set" aria-selected="false" data-i18n="nav.settings"></button>
@@ -120,6 +121,13 @@
           <h3 data-i18n="quick.title"></h3>
           <p class="hint" data-i18n="quick.intro"></p>
           <div class="quick-grid" id="quickGrid"></div>
+        </div>
+
+        <!-- ---- KLAVIATURA ---- -->
+        <div class="panel" id="panel-kb" role="tabpanel" hidden style="margin-top: 14px">
+          <h3 data-i18n="kb.title"></h3>
+          <p class="hint" data-i18n="kb.intro"></p>
+          <div id="kbBody"></div>
         </div>
 
         <!-- ---- ALIFBO ---- -->

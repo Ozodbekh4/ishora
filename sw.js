@@ -7,7 +7,7 @@
    oshiring, aks holda brauzer eski nusxani ko'rsatadi.
    ============================================================ */
 
-const CACHE = 'ishora-v1';
+const CACHE = 'ishora-v2';
 
 const CORE = [
   './',
@@ -19,6 +19,7 @@ const CORE = [
   './js/vocabulary.js',
   './js/recognizer.js',
   './js/storage.js',
+  './js/keyboard.js',
   './icons/icon.svg',
   './icons/icon-192.png',
   './icons/icon-512.png',

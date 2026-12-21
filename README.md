@@ -4,6 +4,7 @@ Qo'l ishoralarini **matnga va ovozga** aylantiruvchi veb-ilova. Gapirish imkoniy
 
 - Kameradan boshqa hech narsa kerak emas — server, hisob, internet talab qilinmaydi
 - **Oflayn ishlaydi** (PWA — telefonga ilova sifatida o'rnatiladi)
+- **216 ta tayyor ibora** 13 guruhda + ekran klaviaturasi (istalgan so'zni yozish)
 - Ishoralar **foydalanuvchining o'ziga o'rgatiladi** — standart imo-ishora bilish shart emas
 - Bir va **ikki qo'lli** ishoralar, qimirlamaydigan va harakatli ishoralar
 - Barcha ma'lumotlar **faqat qurilmada** saqlanadi
@@ -51,6 +52,12 @@ Shundan keyin ilova oflayn ham ishlaydi.
 
 **10–15 ta ibora o'rgatilgandan keyin** ilova amalda foydali bo'ladi.
 
+### Ketma-ket o'rgatish (tezroq yo'l)
+
+**O'rgatish** bo'limining yuqorisida "Ketma-ket o'rgatish" bor. Guruhni tanlaysiz → ilova ro'yxat bo'ylab o'zi yuradi: iborani ko'rsatadi, sanaydi, yozib oladi, saqlaydi va keyingisiga o'tadi. Har bir ishora uchun alohida tugma bosish shart emas — bitta ishora ~12 soniya.
+
+Yoqmagan ishorani **O'tkazib yuborish** bilan tashlab ketasiz, istalgan paytda **To'xtatish** bosasiz.
+
 ### Maslahatlar
 
 - Qo'l **to'liq kadrda** bo'lsin
@@ -65,11 +72,24 @@ Shundan keyin ilova oflayn ham ishlaydi.
 
 | Bo'lim | Vazifasi |
 |---|---|
-| **Lug'at** | 45 ta tayyor ibora. Har biriga ishora biriktiriladi. Yangi ibora ham qo'shsa bo'ladi |
+| **Lug'at** | 216 ta tayyor ibora 13 guruhda. Har biriga ishora biriktiriladi. Yangi ibora ham qo'shsa bo'ladi |
 | **Tezkor** | Katta tugmalar — kamera ishlamasa yoki shoshilinch holatda bir teginishda ishlaydi |
-| **Alifbo** | Daktil (harflab yozish). Ism va lug'atda yo'q so'zlar uchun |
-| **O'rgatish** | Ishora yozib olish ustasi |
-| **Sozlamalar** | Aniqlik, qulaylik, ovoz, foydalanuvchilar, zaxira nusxa |
+| **Klaviatura** | **Istalgan so'zni yozish** — so'z bashorati bilan. Lug'atda yo'q so'z, ism, joy nomi uchun |
+| **Alifbo** | Daktil (harflab yozish) — qo'l bilan harflash |
+| **O'rgatish** | Ishora yozib olish ustasi va **ketma-ket rejim** |
+| **Sozlamalar** | Aniqlik, qulaylik, ovoz, foydalanuvchilar, standart baza, zaxira nusxa |
+
+### Uch qatlamli qamrov
+
+Loyiha "hamma so'zga ishora" tamoyilida qurilmagan — bu na texnik, na insoniy jihatdan imkonsiz. Buning o'rniga:
+
+| Qatlam | Nima qoplaydi | Tezligi |
+|---|---|---|
+| **Ishoralar** | eng ko'p ishlatiladigan iboralar (216 tagacha) | 1 ishora = 1 ibora |
+| **Klaviatura** | **qolgan hamma so'z** | so'z bashorati bilan tez |
+| **Daktil** | ism, qisqa so'z | sekin, zaxira usul |
+
+Muloqot vositalari sohasida ma'lum: 200–300 ta asosiy ibora kundalik muloqotning 80%dan ortig'ini qoplaydi. Qolgani — ismlar, aniq narsalar — klaviatura orqali beriladi.
 
 Kamera ostidagi ro'yxatdan **kirish rejimi** tanlanadi: *So'z va iboralar*, *Harflab yozish* yoki *Hammasi*. Bu ishoralar bir-biriga xalaqit bermasligi uchun kerak.
 
@@ -109,6 +129,23 @@ Ishorani umuman tanimayotgan bo'lsa → **ko'taring**.
 
 ---
 
+## 5a. Standart baza — yangi foydalanuvchi uchun
+
+Yangi odam saytni ochganda ilova bo'sh bo'lsa, u 216 ta ishorani o'zi yozib olishi kerak — bu jiddiy to'siq. Shuni hal qilish uchun loyihaga **tayyor ishoralar to'plami** qo'shish mumkin.
+
+**Qanday yaratiladi:**
+
+1. Siz (yoki imo-ishora tili mutaxassisi) ishoralarni ketma-ket rejimda yozib oladi
+2. Sozlamalar → **"Joriy ishoralardan standart baza yasash"** → `base-model.json` yuklab olinadi
+3. Shu faylni loyihaning **ildiziga** (index.html yonига) qo'yasiz va GitHub'ga yuklaysiz
+4. Shundan keyin saytni ochgan **har bir yangi odamda** bu ishoralar tayyor turadi
+
+Foydalanuvchining o'z ishorasi ustidan **hech qachon yozilmaydi** — standart baza faqat bo'sh joylarni to'ldiradi. O'ziga to'g'ri kelmaganini qayta yozib oladi.
+
+**Muhim:** bazani **3–5 kishidan** yig'ish kerak. Bitta odamning qo'liga o'rgatilgan model boshqalarda sezilarli yomonroq ishlaydi. Har bir ishtirokchi o'z zaxirasini yuboradi, siz Sozlamalardan ularni ketma-ket **import** qilib, keyin bitta umumiy baza yasaysiz.
+
+---
+
 ## 6. Loyiha tuzilishi
 
 ```
@@ -117,10 +154,12 @@ ishora/
 ├── manifest.webmanifest       PWA ta'rifi
 ├── sw.js                      Service Worker (oflayn ishlash)
 ├── css/style.css              ko'rinish, qulaylik rejimlari
+├── base-model.json            ixtiyoriy: tayyor ishoralar to'plami
 ├── js/
 │   ├── app.js                 interfeys va umumiy mantiq
 │   ├── recognizer.js          tanib olish yadrosi (KNN + DTW)
-│   ├── vocabulary.js          lug'at va alifbo
+│   ├── keyboard.js            ekran klaviaturasi va so'z bashorati
+│   ├── vocabulary.js          lug'at, alifbo, bashorat so'zlari
 │   ├── storage.js             IndexedDB, sozlamalar, zaxira
 │   └── i18n.js                tillar
 ├── icons/                     ilova belgilari
@@ -161,7 +200,8 @@ Qo'l bir-ikki kadrga yo'qolsa yoki noaniq tanilsa, yig'ilgan ishonch **butunlay 
 - Xato tanish bo'ladi. Matn avtomatik yuborilmaydi — odam ko'rib, keyin ovoz chiqaradi
 - Yomon yorug'likda va qo'l qisman to'silganda aniqlik keskin pasayadi
 - Bu **imo-ishora tilini tarjima qilmaydi**. Ishora → so'z/ibora darajasida ishlaydi; imo-ishora tilining grammatikasi alohida masala
-- Harflab yozish sekin (daqiqasiga ~15–25 harf) — asosiy ish lug'at bilan bajarilishi kerak
+- Harflab yozish sekin (daqiqasiga ~15–25 harf) — asosiy ish lug'at va klaviatura bilan bajarilishi kerak
+- Juda ko'p o'xshash ishora o'rgatilsa aniqlik tushadi. Amalda 100–200 ta aniq farq qiladigan ishora chegara — undan ortig'ini inson ham eslab qola olmaydi
 - Model har bir foydalanuvchiga alohida o'rgatiladi; boshqa odam uchun ishlamasligi mumkin
 
 **Eng muhimi:** loyihani foydalanuvchining **o'zi bilan birga** sinang. Qulaylik haqidagi qarorni faqat u aytadi.

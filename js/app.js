@@ -5,6 +5,7 @@
 import { LANGS, t, initLang, setLang, getLang, applyI18n, speechLangs } from './i18n.js';
 import { CATEGORIES, ALPHABET, allPhrases } from './vocabulary.js';
 import { Recognizer, SampleCollector, packVec, unpackVec } from './recognizer.js';
+import { Keyboard } from './keyboard.js';
 import * as store from './storage.js';
 
 /* ------------------------------------------------------------
@@ -25,6 +26,8 @@ const S = {
   text: '',
   lastHandSeen: 0,
   training: null, // o'rgatish ustasi holati
+  series: null, // ketma-ket o'rgatish holati
+  keyboard: null,
   recognizer: new Recognizer(),
 };
 
@@ -38,7 +41,7 @@ const el = {};
   'statusDot', 'detectLabel', 'confBar', 'camToggle', 'mirrorView', 'fpsLabel',
   'outText', 'btnSpeak', 'btnCopy', 'btnSpace', 'btnBack', 'btnClear', 'emptyHint',
   'tabs', 'vocabList', 'vocabProgress', 'newPhrase', 'btnAddPhrase', 'quickGrid',
-  'alphaGrid', 'scriptSelect', 'trainSteps', 'trainBody', 'setBody', 'helpBody',
+  'alphaGrid', 'scriptSelect', 'trainSteps', 'trainBody', 'setBody', 'helpBody', 'kbBody',
   'toasts', 'confirmModal', 'confirmText', 'confirmYes', 'confirmNo', 'modeSelect',
 ].forEach((k) => (el[k] = $(k)));
 
@@ -366,9 +369,12 @@ function onResults(res) {
   const now = performance.now();
   if (hands.length) S.lastHandSeen = now;
 
-  /* --- o'rgatish rejimi kadrni o'zi oladi --- */
-  if (S.training && S.training.phase === 'capture') {
-    handleTrainingFrame(hands, now);
+  /* --- o'rgatish rejimi kadrni o'zi oladi ---
+     O'rgatish davom etayotganda tanish butunlay o'chadi: aks holda
+     ikki yozuv orasidagi sanoq paytida tanilgan ishoralar matn
+     maydoniga yozilib ketadi. */
+  if (S.training) {
+    if (S.training.phase === 'capture') handleTrainingFrame(hands, now);
     return;
   }
 
@@ -667,6 +673,26 @@ el.scriptSelect.addEventListener('change', () => {
 });
 
 /* ------------------------------------------------------------
+   EKRAN KLAVIATURASI
+   ------------------------------------------------------------ */
+
+function renderKeyboard() {
+  if (!S.keyboard) {
+    S.keyboard = new Keyboard({
+      getText: () => S.text,
+      setText: (v) => {
+        S.text = v;
+        renderText();
+      },
+      onSpeak: () => speak(S.text.trim()),
+      getScript: () => S.settings.script,
+      t,
+    });
+  }
+  S.keyboard.render(el.kbBody);
+}
+
+/* ------------------------------------------------------------
    O'RGATISH USTASI
    ------------------------------------------------------------ */
 
@@ -695,21 +721,118 @@ function startTraining(target) {
   renderTrain();
 }
 
+/* ============ KETMA-KET O'RGATISH ============
+   Ro'yxat bo'ylab o'zi yuradi: iborani ko'rsat -> sanoq -> yozib ol
+   -> saqla -> keyingisi. Har bir ishora uchun alohida tugma bosish
+   shart emas, shuning uchun 45 ta iborani o'rgatish ~25 daqiqa
+   o'rniga ~8 daqiqa oladi. */
+
+function seriesTargets(catId, onlyEmpty) {
+  const cats = [...CATEGORIES, ...customCats()];
+  const picked = catId === 'all' ? cats : cats.filter((c) => c.id === catId);
+  const out = [];
+  for (const c of picked) {
+    for (const it of c.items) {
+      if (onlyEmpty && gestureFor(it.id)) continue;
+      out.push({ phraseId: it.id });
+    }
+  }
+  return out;
+}
+
+function startSeries(catId, onlyEmpty) {
+  const queue = seriesTargets(catId, onlyEmpty);
+  if (!queue.length) {
+    toast(t('train.seriesNothing'), 'err');
+    return;
+  }
+  if (!S.camera.on) {
+    toast(t('train.needCam'), 'err');
+    return;
+  }
+  S.series = { queue, index: 0, saved: 0, kind: 'static' };
+  nextInSeries();
+}
+
+function nextInSeries() {
+  const se = S.series;
+  if (!se) return;
+  if (se.index >= se.queue.length) {
+    const n = se.saved;
+    S.series = null;
+    S.training = null;
+    renderAll();
+    toast(t('train.seriesDone', { n }), 'ok');
+    return;
+  }
+  S.training = {
+    target: se.queue[se.index],
+    kind: se.kind,
+    phase: 'setup',
+    collector: null,
+    repIndex: 0,
+    conflict: null,
+    series: true,
+  };
+  beginCapture();
+}
+
+function stopSeries() {
+  const n = S.series ? S.series.saved : 0;
+  S.series = null;
+  S.training = null;
+  renderAll();
+  toast(t('train.seriesDone', { n }), 'ok');
+}
+
+function skipInSeries() {
+  if (!S.series) return;
+  S.series.index++;
+  nextInSeries();
+}
+
 function setSteps(n) {
   [...el.trainSteps.children].forEach((d, i) => d.classList.toggle('on', i === n));
+}
+
+function seriesPanelHtml() {
+  const cats = [...CATEGORIES, ...customCats()];
+  const opts = [`<option value="all">${esc(t('common.all'))}</option>`]
+    .concat(cats.map((c) => `<option value="${esc(c.id)}">${esc(c.icon)} ${esc(c.title)}</option>`))
+    .join('');
+  return `<div class="notice" style="margin-bottom:18px">
+    <h3 style="margin-bottom:4px">${esc(t('train.seriesTitle'))}</h3>
+    <p class="hint">${esc(t('train.seriesIntro'))}</p>
+    <label class="field" style="margin-top:10px">
+      <span class="lbl">${esc(t('train.seriesPick'))}</span>
+      <select id="seriesCat">${opts}</select>
+    </label>
+    <label class="switch"><input type="checkbox" id="seriesEmpty" checked />
+      <span>${esc(t('train.seriesOnlyEmpty'))}</span></label>
+    <button class="btn btn-primary btn-block" id="seriesStart" style="margin-top:10px">${esc(
+      t('train.seriesStart')
+    )}</button>
+  </div>`;
+}
+
+function bindSeriesPanel() {
+  const b = $('seriesStart');
+  if (!b) return;
+  b.addEventListener('click', () => startSeries($('seriesCat').value, $('seriesEmpty').checked));
 }
 
 function renderTrain() {
   const tr = S.training;
   if (!tr) {
     setSteps(0);
-    el.trainBody.innerHTML = `<p class="hint">${esc(t('train.pick'))}</p>
+    el.trainBody.innerHTML = seriesPanelHtml() + `<p class="hint">${esc(t('train.pick'))}</p>
       <div class="row">
         <input type="text" id="freeName" data-i18n-placeholder="train.namePh" style="flex:1;min-width:180px" />
         <button class="btn btn-primary" id="freeStart">${esc(t('train.startRec'))}</button>
       </div>
       <p class="hint" style="margin-top:14px">• ${esc(t('train.tip1'))}<br>• ${esc(t('train.tip2'))}<br>• ${esc(t('train.tip3'))}</p>`;
     applyI18n(el.trainBody);
+    bindSeriesPanel();
     $('freeStart').addEventListener('click', () => {
       const v = $('freeName').value.trim();
       if (!v) return;
@@ -757,6 +880,27 @@ function renderTrain() {
   if (tr.phase === 'countdown' || tr.phase === 'capture') {
     setSteps(1);
     const reps = tr.kind === 'dynamic' ? ` (${tr.repIndex + 1}/3)` : '';
+    const se = S.series;
+    if (se) {
+      const nx = se.queue[se.index + 1];
+      const nxName = nx ? targetLabel(nx) : '\u2014';
+      el.trainBody.innerHTML = `
+        <div class="series-head">
+          <span class="big">${esc(name)}</span>
+          <span class="of">${esc(t('train.seriesOf', { i: se.index + 1, n: se.queue.length }))}</span>
+        </div>
+        <div class="countdown" id="trCount"></div>
+        <div class="capture-bar"><i id="trBar"></i></div>
+        <p class="hint" id="trMsg"></p>
+        <div class="row">
+          <button class="btn" id="trSkip">${esc(t('train.seriesSkip'))}</button>
+          <button class="btn btn-danger" id="trStop">${esc(t('train.seriesStop'))}</button>
+        </div>
+        <p class="series-next">${esc(t('train.seriesNext'))} ${esc(nxName)}</p>`;
+      $('trSkip').addEventListener('click', skipInSeries);
+      $('trStop').addEventListener('click', stopSeries);
+      return;
+    }
     el.trainBody.innerHTML = `
       <p class="notice"><b>${esc(name)}</b>${reps}</p>
       <div class="countdown" id="trCount"></div>
@@ -889,6 +1033,27 @@ function finishCapture() {
   tr.conflict = tr.tooFew
     ? null
     : S.recognizer.findConflict(tr.collector.samples, kind, handCount, null);
+
+  // Ketma-ket rejimda to'xtamaymiz: o'zi saqlab, keyingisiga o'tadi
+  if (tr.series && S.series) {
+    if (tr.tooFew) {
+      toast(t('train.tooFew'), 'err');
+      S.series.index++;
+      nextInSeries();
+      return;
+    }
+    if (tr.conflict) {
+      toast(t('train.conflict', { other: tr.conflict.gesture.text }), 'err');
+    }
+    saveTraining().then(() => {
+      if (!S.series) return;
+      S.series.saved++;
+      S.series.index++;
+      nextInSeries();
+    });
+    return;
+  }
+
   renderTrain();
 }
 
@@ -911,11 +1076,99 @@ async function saveTraining() {
     samples: tr.kind === 'static' ? tr.collector.samples.map(packVec) : [],
     seqs: tr.kind === 'dynamic' ? tr.collector.samples.map(packVec) : [],
   };
+  const wasSeries = !!tr.series;
   await store.saveGesture(rec);
   await loadGestures();
   S.training = null;
-  renderAll();
-  toast(t('train.saved') + ': ' + name, 'ok');
+  if (!wasSeries) {
+    renderAll();
+    toast(t('train.saved') + ': ' + name, 'ok');
+  }
+}
+
+/* ------------------------------------------------------------
+   STANDART BAZA (base-model.json)
+   ------------------------------------------------------------
+   Loyiha bilan birga keladigan tayyor ishoralar. Yangi foydalanuvchi
+   saytni ochganda ilova bo'sh emas, ishlaydigan holda ochiladi.
+   Fayl ixtiyoriy: bo'lmasa ilova oddiygina bo'sh boshlanadi.
+
+   Formati:
+   { "format":"ishora-base", "version":1,
+     "gestures":[ {phraseId|letterId, text, kind, handCount, samples, seqs} ] }
+   ------------------------------------------------------------ */
+
+async function fetchBaseModel() {
+  try {
+    const res = await fetch('base-model.json', { cache: 'no-cache' });
+    if (!res.ok) return null;
+    const data = await res.json();
+    if (!data || data.format !== 'ishora-base' || !Array.isArray(data.gestures)) return null;
+    return data;
+  } catch (e) {
+    return null;
+  }
+}
+
+/** Bazani joriy profilga qo'shadi. Mavjud ishora ustidan yozilmaydi. */
+async function importBaseModel(data, { silent = false } = {}) {
+  if (!data) {
+    if (!silent) toast(t('set.baseNone'), 'err');
+    return 0;
+  }
+  let n = 0;
+  for (const g of data.gestures) {
+    const key = g.phraseId || g.letterId;
+    if (!key || gestureFor(key)) continue; // o'z ishorasi ustidan yozilmasin
+    await store.saveGesture({
+      profileId: S.profileId,
+      phraseId: g.phraseId || null,
+      letterId: g.letterId || null,
+      text: g.text || key,
+      kind: g.kind === 'dynamic' ? 'dynamic' : 'static',
+      handCount: g.handCount || 1,
+      samples: g.samples || [],
+      seqs: g.seqs || [],
+      fromBase: true,
+    });
+    n++;
+  }
+  if (n) {
+    await loadGestures();
+    renderAll();
+    if (!silent) toast(t('set.baseLoaded', { n }), 'ok');
+  } else if (!silent) {
+    toast(t('set.baseNone'), 'err');
+  }
+  return n;
+}
+
+/** Joriy ishoralardan tarqatish uchun base-model.json yasaydi */
+function downloadBaseModel() {
+  const data = {
+    format: 'ishora-base',
+    version: 1,
+    createdAt: new Date().toISOString(),
+    gestures: S.gestures.map((g) => ({
+      phraseId: g.phraseId || null,
+      letterId: g.letterId || null,
+      text: g.text,
+      kind: g.kind,
+      handCount: g.handCount,
+      samples: (g.samples || []).map(packVec),
+      seqs: (g.seqs || []).map(packVec),
+    })),
+  };
+  const blob = new Blob([JSON.stringify(data)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'base-model.json';
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(() => {
+    URL.revokeObjectURL(a.href);
+    a.remove();
+  }, 1000);
 }
 
 /* ------------------------------------------------------------
@@ -968,6 +1221,14 @@ function renderSettings() {
       <input type="range" id="setRate" min="0.5" max="1.6" step="0.1" value="${s.rate}" />
     </label>
     <button class="btn" id="btnVoiceTest" style="margin-bottom:18px">${esc(t('set.voiceTest'))}</button>
+
+    <h3>${esc(t('set.base'))}</h3>
+    <p class="hint">${esc(t('set.baseHint'))}</p>
+    <div class="row" style="margin-bottom:6px">
+      <button class="btn" id="btnBaseLoad">${esc(t('set.baseLoad'))}</button>
+      <button class="btn" id="btnBaseMake">${esc(t('set.baseMake'))}</button>
+    </div>
+    <p class="hint" style="margin-bottom:18px">${esc(t('set.baseMakeHint'))}</p>
 
     <h3>${esc(t('set.data'))}</h3>
     <p class="hint">${esc(t('set.dataHint'))}</p>
@@ -1046,6 +1307,19 @@ function renderSettings() {
       S.profiles = profiles;
       await switchProfile(activeId);
     }
+  });
+
+  /* standart baza */
+  $('btnBaseLoad').addEventListener('click', async () => {
+    const data = await fetchBaseModel();
+    await importBaseModel(data);
+  });
+  $('btnBaseMake').addEventListener('click', () => {
+    if (!S.gestures.length) {
+      toast(t('rec.emptyShort'), 'err');
+      return;
+    }
+    downloadBaseModel();
   });
 
   /* zaxira */
@@ -1130,13 +1404,14 @@ function switchTab(name) {
   el.tabs.querySelectorAll('[data-tab]').forEach((b) =>
     b.setAttribute('aria-selected', String(b.dataset.tab === name))
   );
-  ['vocab', 'quick', 'alpha', 'train', 'set', 'help'].forEach((n) => {
+  ['vocab', 'quick', 'kb', 'alpha', 'train', 'set', 'help'].forEach((n) => {
     const p = $('panel-' + n);
     if (p) p.hidden = n !== name;
   });
   if (name === 'set') renderSettings();
   if (name === 'help') renderHelp();
   if (name === 'train') renderTrain();
+  if (name === 'kb') renderKeyboard();
 }
 
 el.tabs.querySelectorAll('[data-tab]').forEach((b) =>
@@ -1237,6 +1512,16 @@ async function init() {
   renderProfiles();
   renderAll();
   setStatus('off', t('cam.start'));
+
+  /* Birinchi ochilish: ishora umuman bo'lmasa, standart bazani
+     jimgina yuklaymiz — ilova bo'sh emas, ishlaydigan holda ochiladi. */
+  if (S.gestures.length === 0) {
+    const base = await fetchBaseModel();
+    if (base) {
+      const n = await importBaseModel(base, { silent: true });
+      if (n) toast(t('set.baseLoaded', { n }), 'ok');
+    }
+  }
 
   /* oflayn ishlash */
   if ('serviceWorker' in navigator && location.protocol !== 'file:') {

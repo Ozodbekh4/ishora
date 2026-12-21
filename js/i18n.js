@@ -26,6 +26,7 @@ export const LANGS = {
       vocab: 'Lug\u02bbat',
       alphabet: 'Alifbo',
       quick: 'Tezkor',
+      keyboard: 'Klaviatura',
       train: 'O\u02bbrgatish',
       settings: 'Sozlamalar',
       help: 'Yordam',
@@ -105,6 +106,15 @@ export const LANGS = {
       hint: 'Tugmani bosing \u2014 matnga qo\u02bbshiladi va ovoz chiqadi.',
     },
 
+    kb: {
+      title: 'Klaviatura',
+      intro:
+        'Lug\u02bbatda yo\u02bbq istalgan so\u02bbzni shu yerda yozib, ovozga chiqarishingiz mumkin \u2014 ism, joy nomi, kutilmagan so\u02bbz uchun.',
+      suggest: 'Taklif qilingan so\u02bbzlar',
+      typeHint: 'Yozishni boshlang \u2014 so\u02bbz takliflari shu yerda chiqadi',
+      hint: 'Yozgan so\u02bbzlaringiz eslab qolinadi va keyingi safar birinchi bo\u02bblib taklif qilinadi.',
+    },
+
     train: {
       title: 'Ishora yozib olish',
       step1: 'Qaysi ibora uchun?',
@@ -129,11 +139,25 @@ export const LANGS = {
       save: 'Saqlash',
       saved: 'Saqlandi',
       cancel: 'Bekor qilish',
-      testHint: 'Endi shu ishorani ko\u02bbrsating \u2014 to\u02bbg\u02bbri tanilayotganini tekshiring.',
+      testHint: 'Saqlagandan keyin shu ishorani ko\u02bbrsatib, to\u02bbg\u02bbri tanilayotganini tekshiring.',
       tip1: 'Qo\u02bblingiz to\u02bbliq kadrda bo\u02bblsin.',
       tip2: 'Yorug\u02bblik yuzingizga emas, qo\u02bblingizga tushsin.',
       tip3: 'Har safar biroz boshqacha burchakda ko\u02bbrsating \u2014 shunda aniqroq taniydi.',
       needCam: 'Avval kamerani yoqing.',
+
+      seriesTitle: 'Ketma-ket o\u02bbrgatish',
+      seriesIntro:
+        'Guruhni tanlang \u2014 ilova ro\u02bbyxat bo\u02bbylab o\u02bbzi yuradi: iborani ko\u02bbrsatadi, sanaydi, yozib oladi va keyingisiga o\u02bbtadi. Bitta ishora ~12 soniya.',
+      seriesPick: 'Qaysi guruh?',
+      seriesOnlyEmpty: 'Faqat hali o\u02bbrgatilmaganlari',
+      seriesStart: 'Boshlash',
+      seriesStop: 'To\u02bbxtatish',
+      seriesSkip: 'O\u02bbtkazib yuborish',
+      seriesOf: '{i} / {n}',
+      seriesNext: 'Keyingisi:',
+      seriesDone: 'Tugadi! {n} ta ishora yozib olindi.',
+      seriesNothing: 'Bu guruhda yozib olinadigan ibora qolmadi.',
+      seriesPause: 'Tayyorlaning\u2026',
       tooFew:
         'Yetarli namuna yig\u02bbilmadi \u2014 ishora saqlanmadi. Qo\u02bblingiz kamerada to\u02bbliq ko\u02bbringanini tekshirib, qaytadan urinib ko\u02bbring.',
       tooFewHint:
@@ -177,6 +201,15 @@ export const LANGS = {
       data: 'Ma\u02bclumotlar',
       dataHint:
         'Barcha ishoralar faqat shu qurilmada saqlanadi \u2014 internetga hech narsa yuborilmaydi.',
+      base: 'Standart baza',
+      baseHint:
+        'Loyiha bilan birga keladigan tayyor ishoralar to\u02bbplami. Yangi foydalanuvchi uchun ilova bo\u02bbsh emas, ishlaydigan holda ochiladi. O\u02bbz ishorangiz ustidan yozilmaydi.',
+      baseLoad: 'Standart bazani yuklash',
+      baseLoaded: '{n} ta tayyor ishora qo\u02bbshildi',
+      baseNone: 'Bu loyihada standart baza yo\u02bbq (base-model.json fayli topilmadi)',
+      baseMake: 'Joriy ishoralardan standart baza yasash',
+      baseMakeHint:
+        'Yuklab olingan faylni loyihaning ildiziga base-model.json nomi bilan qo\u02bbying \u2014 shundan keyin saytni ochgan har bir yangi odamda shu ishoralar tayyor turadi.',
       export: 'Zaxira nusxa (JSON)',
       import: 'Zaxiradan tiklash',
       imported: '{n} ta ishora tiklandi',
