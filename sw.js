@@ -1,0 +1,84 @@
+/* ============================================================
+   sw.js — Service Worker
+   Loyiha fayllarini keshlaydi -> birinchi ochilishdan keyin
+   internetsiz ham to'liq ishlaydi.
+
+   MUHIM: fayllarni o'zgartirgandan keyin CACHE nomidagi raqamni
+   oshiring, aks holda brauzer eski nusxani ko'rsatadi.
+   ============================================================ */
+
+const CACHE = 'ishora-v1';
+
+const CORE = [
+  './',
+  './index.html',
+  './manifest.webmanifest',
+  './css/style.css',
+  './js/app.js',
+  './js/i18n.js',
+  './js/vocabulary.js',
+  './js/recognizer.js',
+  './js/storage.js',
+  './icons/icon.svg',
+  './icons/icon-192.png',
+  './icons/icon-512.png',
+  './vendor/mediapipe/hands.js',
+  './vendor/mediapipe/hands.binarypb',
+  './vendor/mediapipe/hands_solution_packed_assets.data',
+  './vendor/mediapipe/hands_solution_packed_assets_loader.js',
+  './vendor/mediapipe/hands_solution_simd_wasm_bin.js',
+  './vendor/mediapipe/hands_solution_simd_wasm_bin.wasm',
+  './vendor/mediapipe/hands_solution_simd_wasm_bin.data',
+  './vendor/mediapipe/hands_solution_wasm_bin.js',
+  './vendor/mediapipe/hands_solution_wasm_bin.wasm',
+  './vendor/mediapipe/hand_landmark_full.tflite',
+  './vendor/mediapipe/hand_landmark_lite.tflite',
+];
+
+self.addEventListener('install', (e) => {
+  e.waitUntil(
+    caches.open(CACHE).then(async (cache) => {
+      // Bitta fayl yuklanmasa ham o'rnatish to'xtab qolmasin
+      await Promise.all(
+        CORE.map((url) =>
+          cache.add(new Request(url, { cache: 'reload' })).catch(() => {
+            /* o'tkazib yuboriladi */
+          })
+        )
+      );
+      self.skipWaiting();
+    })
+  );
+});
+
+self.addEventListener('activate', (e) => {
+  e.waitUntil(
+    caches
+      .keys()
+      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
+      .then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener('fetch', (e) => {
+  const req = e.request;
+  if (req.method !== 'GET') return;
+  const url = new URL(req.url);
+  if (url.origin !== location.origin) return;
+
+  // Avval keshdan, bo'lmasa tarmoqdan (va keshga yozib qo'yamiz)
+  e.respondWith(
+    caches.match(req).then((hit) => {
+      if (hit) return hit;
+      return fetch(req)
+        .then((res) => {
+          if (res && res.status === 200 && res.type === 'basic') {
+            const copy = res.clone();
+            caches.open(CACHE).then((c) => c.put(req, copy));
+          }
+          return res;
+        })
+        .catch(() => caches.match('./index.html'));
+    })
+  );
+});

@@ -1,0 +1,187 @@
+# Ishora → Matn
+
+Qo'l ishoralarini **matnga va ovozga** aylantiruvchi veb-ilova. Gapirish imkoniyati cheklangan odamlar uchun muloqot vositasi.
+
+- Kameradan boshqa hech narsa kerak emas — server, hisob, internet talab qilinmaydi
+- **Oflayn ishlaydi** (PWA — telefonga ilova sifatida o'rnatiladi)
+- Ishoralar **foydalanuvchining o'ziga o'rgatiladi** — standart imo-ishora bilish shart emas
+- Bir va **ikki qo'lli** ishoralar, qimirlamaydigan va harakatli ishoralar
+- Barcha ma'lumotlar **faqat qurilmada** saqlanadi
+
+---
+
+## 1. Tez ishga tushirish
+
+Kamera xavfsizlik sababli faqat `https://` yoki `localhost` manzilida ochiladi. Faylni to'g'ridan-to'g'ri ikki marta bosib ochsangiz (`file://`), kamera **ishlamaydi**.
+
+### Kompyuterda
+
+```bash
+cd ishora
+python3 -m http.server 8000
+```
+
+Brauzerda oching: **http://localhost:8000**
+
+Windows'da `ishga-tushirish.bat`, Linux/macOS'da `./ishga-tushirish.sh` faylini ishlatsangiz ham bo'ladi.
+
+### Telefonda
+
+Telefon uchun loyihani `https` manzilga qo'yish kerak. Eng oson yo'l — GitHub Pages (bepul):
+
+1. GitHub'da yangi ombor (repository) oching
+2. Loyihadagi barcha fayllarni yuklang
+3. `Settings → Pages → Branch: main / root → Save`
+4. 1–2 daqiqadan keyin `https://foydalanuvchi.github.io/ombor-nomi/` manzili tayyor bo'ladi
+5. Telefonda shu manzilni oching → brauzer menyusidan **"Bosh ekranga qo'shish"**
+
+Shundan keyin ilova oflayn ham ishlaydi.
+
+---
+
+## 2. Birinchi qadamlar
+
+1. **Kamerani yoqing** va ruxsat bering
+2. **O'rgatish** bo'limiga o'ting (yoki Lug'atdagi ibora yonidagi "Yozib olish" tugmasini bosing)
+3. Ishora turini tanlang:
+   - **Qimirlamaydigan** — qo'l bir holatda turadi (ko'pchilik ishoralar shunday)
+   - **Harakatli** — qo'l harakat qiladi (masalan "xayr" — silkitish)
+4. Sanoqdan keyin ishorani ko'rsating. Qimirlamaydigan uchun 18 ta namuna, harakatli uchun 3 ta takror olinadi
+5. Saqlang va darhol sinab ko'ring
+
+**10–15 ta ibora o'rgatilgandan keyin** ilova amalda foydali bo'ladi.
+
+### Maslahatlar
+
+- Qo'l **to'liq kadrda** bo'lsin
+- Yorug'lik yuzga emas, **qo'lga** tushsin; orqa fon sodda bo'lsa yaxshi
+- Har bir namunani **biroz boshqacha burchakda** ko'rsating — shunda model moslashuvchan bo'ladi
+- Ishoralar **bir-biridan sezilarli farq qilsin**. O'xshash bo'lsa, ilova ogohlantiradi
+- Foydalanuvchi bajara oladigan harakatni tanlang — standart imo-ishora shart emas
+
+---
+
+## 3. Bo'limlar
+
+| Bo'lim | Vazifasi |
+|---|---|
+| **Lug'at** | 45 ta tayyor ibora. Har biriga ishora biriktiriladi. Yangi ibora ham qo'shsa bo'ladi |
+| **Tezkor** | Katta tugmalar — kamera ishlamasa yoki shoshilinch holatda bir teginishda ishlaydi |
+| **Alifbo** | Daktil (harflab yozish). Ism va lug'atda yo'q so'zlar uchun |
+| **O'rgatish** | Ishora yozib olish ustasi |
+| **Sozlamalar** | Aniqlik, qulaylik, ovoz, foydalanuvchilar, zaxira nusxa |
+
+Kamera ostidagi ro'yxatdan **kirish rejimi** tanlanadi: *So'z va iboralar*, *Harflab yozish* yoki *Hammasi*. Bu ishoralar bir-biriga xalaqit bermasligi uchun kerak.
+
+---
+
+## 4. Alifbo haqida
+
+Ilova **yangi o'zbek lotin alifbosi** bilan ishlaydi — 28 harf va tutuq belgisi (OʻRQ-1184-son qonun, 2026-yil 21-oktyabr; 2027-yil 22-apreldan kuchga kiradi):
+
+```
+a b ç d e f g ğ h i j k l m n o ö p q r s ş t u v x y z  ʼ
+```
+
+`oʻ → ö`, `gʻ → ğ`, `sh → ş`, `ch → ç`, `ng` alohida harf emas.
+
+Alifbo bo'limida **matnni amaldagi yozuvda chiqarish** tugmasi bor — hozirgi hujjatlarga mos kelishi uchun (`ö → oʻ`, `ç → ch` va h.k.).
+
+**Ovoz haqida foydali jihat:** `ö ğ ş ç` harflari turk alifbosi bilan bir xil. Qurilmada o'zbek ovozi bo'lmasa, ilova turk ovozini tanlaydi — u o'zbek matnini ancha to'g'ri o'qiydi.
+
+---
+
+## 5. Sozlamalar
+
+**Qat'iylik** — ishorani qabul qilish chegarasi.
+Noto'g'ri so'zlar chiqayotgan bo'lsa → **pasaytiring**.
+Ishorani umuman tanimayotgan bo'lsa → **ko'taring**.
+
+**Tasdiqlash uchun kadrlar soni** — ishora necha kadr barqaror tursa qabul qilinadi. Qo'l titrasa, bu sonni **oshiring**.
+
+**Model sifati** — sekin telefonlarda "Yengil"ni tanlang.
+
+**Qulaylik** — matn kattaligi, yuqori kontrast, katta tugmalar, animatsiyani kamaytirish.
+
+**Foydalanuvchilar** — bitta qurilmada bir necha kishi ishlatishi mumkin, har birining o'z ishoralari bo'ladi.
+
+**Zaxira nusxa** — barcha ishoralarni JSON faylga saqlab, boshqa qurilmaga ko'chirish mumkin. Bu muhim: brauzer xotirasi tozalansa ishoralar yo'qoladi, shuning uchun **vaqti-vaqti bilan zaxira oling**.
+
+---
+
+## 6. Loyiha tuzilishi
+
+```
+ishora/
+├── index.html                 interfeys tuzilishi
+├── manifest.webmanifest       PWA ta'rifi
+├── sw.js                      Service Worker (oflayn ishlash)
+├── css/style.css              ko'rinish, qulaylik rejimlari
+├── js/
+│   ├── app.js                 interfeys va umumiy mantiq
+│   ├── recognizer.js          tanib olish yadrosi (KNN + DTW)
+│   ├── vocabulary.js          lug'at va alifbo
+│   ├── storage.js             IndexedDB, sozlamalar, zaxira
+│   └── i18n.js                tillar
+├── icons/                     ilova belgilari
+└── vendor/mediapipe/          qo'l nuqtalarini topuvchi model (oflayn uchun)
+```
+
+### Tanib olish qanday ishlaydi
+
+1. **MediaPipe Hands** har qo'ldan 21 ta nuqta (bo'g'im) koordinatasini beradi
+2. Har bir qo'l uchun mahalliy koordinata tizimi quriladi: markaz — bilak, o'lcham — bilakdan o'rta barmoq asosigacha, o'qlar — kaft yo'nalishi bo'yicha. Natijada **qo'l kattaligi, kameragacha masofa va burilish** natijaga ta'sir qilmaydi
+3. Burilish ma'nosi yo'qolmasligi uchun kaft yo'nalishi alohida saqlanadi (*bosh barmoq yuqoriga* va *pastga* — shakli bir xil, ma'nosi har xil)
+4. Ikki qo'l uchun **qo'llar orasidagi nisbiy joylashuv** ham hisobga olinadi
+5. Tasniflash:
+   - qimirlamaydigan ishora → **KNN** (eng yaqin namuna), 143 o'lchovli vektor
+   - harakatli ishora → **DTW** (trayektoriyalarni vaqt bo'yicha moslash), 16 kadr × 34 o'lchov
+6. Ishora **bir necha kadr ketma-ket** barqaror tanilgandagina qabul qilinadi
+
+Qo'l bir-ikki kadrga yo'qolsa yoki noaniq tanilsa, yig'ilgan ishonch **butunlay yo'qolmaydi** — bu titroq qo'l va yomon yorug'lik uchun muhim.
+
+### Yangi til qo'shish
+
+`js/i18n.js` faylidagi `LANGS` obyektiga yangi kalit qo'shing va `uz` dagi barcha qatorlarni tarjima qiling. Til tanlash ro'yxatida avtomatik paydo bo'ladi.
+
+### Lug'atga ibora qo'shish
+
+`js/vocabulary.js` → `CATEGORIES` → tegishli guruhning `items` ro'yxatiga `{ id, text, icon }` qo'shing. (Interfeysdan ham qo'shsa bo'ladi, lekin kodga yozilgani barcha foydalanuvchilarga tegadi.)
+
+### Fayllarni o'zgartirgandan keyin
+
+`sw.js` ichidagi `CACHE = 'ishora-v1'` nomidagi raqamni oshiring, aks holda brauzer eski nusxani ko'rsatishda davom etadi.
+
+---
+
+## 7. Cheklovlar — buni bilish shart
+
+**Bu vosita shoshilinch va hayot uchun xavfli holatlarda yagona aloqa vositasi bo'lmasligi kerak.** Yorug'lik, kamera, quvvat yoki dastur muammosi bo'lishi mumkin. Yonida doim yozma usul va "Tezkor iboralar" paneli tursin.
+
+- Xato tanish bo'ladi. Matn avtomatik yuborilmaydi — odam ko'rib, keyin ovoz chiqaradi
+- Yomon yorug'likda va qo'l qisman to'silganda aniqlik keskin pasayadi
+- Bu **imo-ishora tilini tarjima qilmaydi**. Ishora → so'z/ibora darajasida ishlaydi; imo-ishora tilining grammatikasi alohida masala
+- Harflab yozish sekin (daqiqasiga ~15–25 harf) — asosiy ish lug'at bilan bajarilishi kerak
+- Model har bir foydalanuvchiga alohida o'rgatiladi; boshqa odam uchun ishlamasligi mumkin
+
+**Eng muhimi:** loyihani foydalanuvchining **o'zi bilan birga** sinang. Qulaylik haqidagi qarorni faqat u aytadi.
+
+---
+
+## 8. Maxfiylik
+
+- Kamera tasviri qurilmadan **chiqmaydi** — hech qayerga yuborilmaydi
+- Server, hisob qaydnomasi, ro'yxatdan o'tish yo'q
+- Ishoralar brauzerning IndexedDB xotirasida, sozlamalar localStorage'da saqlanadi
+- Zaxira nusxa faylini faqat foydalanuvchining o'zi yaratadi va ko'chiradi
+
+---
+
+## 9. Texnik talablar
+
+- Chrome, Edge, Firefox yoki Safari (so'nggi versiyalar)
+- Kamera
+- WebAssembly SIMD qo'llab-quvvatlanishi (2021-yildan keyingi barcha brauzerlarda bor)
+- `https://` yoki `localhost`
+
+Kutubxona: [MediaPipe Hands](https://github.com/google-ai-edge/mediapipe) (Apache 2.0), loyiha ichida `vendor/mediapipe/` papkasida.
