@@ -1490,6 +1490,10 @@ html[data-fx='off'] .stage-wrap.live::after {
   border-radius: var(--r-sm);
   padding: 4px;
 }
+.bsign-skel.big {
+  margin-top: 0;
+  padding: 8px;
+}
 .bsign-skel svg {
   width: 100%;
   height: auto;

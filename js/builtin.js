@@ -79,6 +79,7 @@ export function handMetrics(lm) {
   const side = sub(lm[5], lm[17]);
   const normal = unit(cross(up, side)); // kaft normali
   const thumbDir = unit(sub(lm[4], lm[2])); // bosh barmoq yo'nalishi
+  const indexDir = unit(sub(lm[8], lm[5])); // ko'rsatkich barmoq yo'nalishi
 
   // qo'shni barmoq uchlari orasidagi o'rtacha masofa (yoyilganmi)
   const spread = (d(8, 12) + d(12, 16) + d(16, 20)) / 3;
@@ -93,6 +94,7 @@ export function handMetrics(lm) {
     up,
     normal,
     thumbDir,
+    indexDir,
     spread,
     extCount: ext.filter(Boolean).length,
     fingersExt: ext.slice(1), // bosh barmoqsiz
@@ -118,8 +120,8 @@ export const BUILTINS = [
     hands: 1,
     test: (m) => {
       if (m.fingersExtCount < 4) return 0;
-      if (!m.ext[0]) return 0.55;
-      return m.spread > 0.3 ? 0.95 : 0.8;
+      if (!m.ext[0]) return 0; // bosh barmoq yopiq bo'lsa — "To'rt barmoq"
+      return 0.95;
     },
   },
   {
@@ -185,6 +187,8 @@ export const BUILTINS = [
     test: (m) => {
       if (!m.ext[1]) return 0;
       if (m.ext[2] || m.ext[3] || m.ext[4]) return 0;
+      if (m.ext[0]) return 0; // bosh barmoq ham ochiq bo'lsa — "L shakli"
+      if (m.indexDir.y > 0.35) return 0; // pastga qaragan bo'lsa — "Barmoq pastga"
       return 0.92;
     },
   },
@@ -245,6 +249,107 @@ export const BUILTINS = [
       if (m.ext[1] || m.ext[2] || m.ext[3]) return 0;
       if (m.curled[1] + m.curled[2] + m.curled[3] < 2) return 0;
       return 0.92;
+    },
+  },
+
+  {
+    id: 'four',
+    icon: '4\uFE0F\u20E3',
+    name: 'To\u02bbrt barmoq',
+    how: 'To\u02bbrt barmoq to\u02bbg\u02bbri, bosh barmoq kaftga bosilgan',
+    steps: ["To'rt barmoqni to'g'ri yozing", "Bosh barmoqni kaftingizga bosing", "Kameraga qarating"],
+    text: 'Dori bering',
+    hands: 1,
+    test: (m) => {
+      if (m.fingersExtCount < 4) return 0;
+      if (m.ext[0]) return 0;
+      return 0.9;
+    },
+  },
+  {
+    id: 'horns',
+    icon: '\u{1F918}',
+    name: 'Ko\u02bbrsatkich va jimjiloq',
+    how: 'Ko\u02bbrsatkich bilan jimjiloq ochiq, o\u02bbrtadagilari yopiq',
+    steps: ["Ko'rsatkich va jimjiloqni chiqaring", "O'rta va nomsiz barmoqni yumib oling", "Bosh barmoqni kaftga bosing"],
+    text: 'Og\u02bbriyapti',
+    hands: 1,
+    test: (m) => {
+      if (!(m.ext[1] && m.ext[4])) return 0;
+      if (m.ext[2] || m.ext[3]) return 0;
+      if (m.ext[0]) return 0;
+      return 0.92;
+    },
+  },
+  {
+    id: 'l_shape',
+    icon: '',
+    name: 'L shakli',
+    how: 'Bosh barmoq va ko\u02bbrsatkich to\u02bbg\u02bbri burchak hosil qiladi',
+    steps: ["Ko'rsatkich barmoqni tepaga tuting", "Bosh barmoqni yonga chiqaring", "Qolgan uch barmoq yumuq tursin"],
+    text: 'Shifokor chaqiring',
+    hands: 1,
+    test: (m) => {
+      if (!(m.ext[0] && m.ext[1])) return 0;
+      if (m.ext[2] || m.ext[3] || m.ext[4]) return 0;
+      if (m.d(4, 8) < 0.75) return 0; // uchlari uzoq bo'lsin (halqa emas)
+      return 0.9;
+    },
+  },
+  {
+    id: 'pinky',
+    icon: '',
+    name: 'Faqat jimjiloq',
+    how: 'Faqat jimjiloq ochiq',
+    steps: ["Musht qiling", "Faqat jimjiloqni chiqaring", "Bosh barmoq yopiq tursin"],
+    text: 'Sovqotdim',
+    hands: 1,
+    test: (m) => {
+      if (!m.ext[4]) return 0;
+      if (m.ext[1] || m.ext[2] || m.ext[3] || m.ext[0]) return 0;
+      return 0.9;
+    },
+  },
+  {
+    id: 'point_down',
+    icon: '\u{1F447}',
+    name: 'Barmoq pastga',
+    how: 'Ko\u02bbrsatkich barmoq pastga qaragan',
+    steps: ["Qolgan barmoqlarni yumib oling", "Ko'rsatkich barmoqni chiqaring", "Uni PASTGA qarating"],
+    text: 'Shu yerim og\u02bbriyapti',
+    hands: 1,
+    test: (m) => {
+      if (!m.ext[1]) return 0;
+      if (m.ext[2] || m.ext[3] || m.ext[4]) return 0;
+      return m.indexDir.y > 0.5 ? 0.92 : 0;
+    },
+  },
+  {
+    id: 'two_fists',
+    icon: '\u{1F44A}',
+    name: 'Ikki musht',
+    how: 'Ikkala qo\u02bbl ham musht',
+    steps: ["Ikkala qo'lni ham musht qiling", "Ikkalasini kameraga ko'rsating"],
+    text: 'Charchadim',
+    hands: 2,
+    test: (m, ctx) => {
+      if (!ctx.second) return 0;
+      return m.fingersCurledCount >= 4 && ctx.second.fingersCurledCount >= 4 ? 0.93 : 0;
+    },
+  },
+  {
+    id: 'palm_fist',
+    icon: '\u{1F91D}',
+    name: 'Kaft va musht',
+    how: 'Bir qo\u02bbl ochiq, ikkinchisi musht',
+    steps: ["Bir qo'lni oching", "Ikkinchisini musht qiling", "Ikkalasini yonma-yon tuting"],
+    text: 'Yordam kerak',
+    hands: 2,
+    test: (m, ctx) => {
+      if (!ctx.second) return 0;
+      const a = m.fingersExtCount >= 4 && ctx.second.fingersCurledCount >= 4;
+      const b = ctx.second.fingersExtCount >= 4 && m.fingersCurledCount >= 4;
+      return a || b ? 0.92 : 0;
     },
   },
   {

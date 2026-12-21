@@ -15,6 +15,10 @@
    foydalanuvchilarda keshlangan nusxa qolib ketadi.
    ============================================================ */
 
+/* "Imo-ishora tili (UzSL)" guruhidagi so'zlar akkomron/uzslr-isolated-dynamic
+   loyihasining 50 ta ishorasiga mos keladi. Bu yerda faqat SO'ZLAR ro'yxati —
+   ishoralarning o'zi emas. Ularning to'g'ri bajarilishini rasmiy lug'atdan
+   ko'rish mumkin: https://imo-ishora.uz */
 export const CATEGORIES = [
   /* ---------------------------------------------------- */
   {
@@ -329,6 +333,63 @@ export const CATEGORIES = [
     ],
   },
 
+  {
+    id: 'uzsl50',
+    title: 'Imo-ishora tili (UzSL)',
+    icon: '\u{1F91F}',
+    items: [
+      { id: 'uz_assalomu_alaykum', text: 'Assalomu alaykum', icon: '👋' },
+      { id: 'uz_bahor', text: 'Bahor', icon: '🌼' },
+      { id: 'uz_birga', text: 'Birga', icon: '👫' },
+      { id: 'uz_bosh', text: 'Bo\'sh', icon: '🤟' },
+      { id: 'uz_bosh_kiyim', text: 'Bosh kiyim', icon: '🎩' },
+      { id: 'uz_boshlanishi', text: 'Boshlanishi', icon: '▶️' },
+      { id: 'uz_bozor', text: 'Bozor', icon: '🛒' },
+      { id: 'uz_eshik', text: 'Eshik', icon: '🚪' },
+      { id: 'uz_futbol', text: 'Futbol', icon: '⚽' },
+      { id: 'uz_iltimos', text: 'Iltimos', icon: '🤝' },
+      { id: 'uz_internet', text: 'Internet', icon: '📶' },
+      { id: 'uz_javob', text: 'Javob', icon: '💬' },
+      { id: 'uz_jismoniy_tarbiya', text: 'Jismoniy tarbiya', icon: '🏃' },
+      { id: 'uz_karam', text: 'Karam', icon: '🥬' },
+      { id: 'uz_kartoshka', text: 'Kartoshka', icon: '🥔' },
+      { id: 'uz_kichik', text: 'Kichik', icon: '🤏' },
+      { id: 'uz_kitob', text: 'Kitob', icon: '📖' },
+      { id: 'uz_koprik', text: 'Ko\'prik', icon: '🤟' },
+      { id: 'uz_likopcha', text: 'Likopcha', icon: '🍽️' },
+      { id: 'uz_maktab', text: 'Maktab', icon: '🏫' },
+      { id: 'uz_mehmonxona', text: 'Mehmonxona', icon: '🏨' },
+      { id: 'uz_mehribon', text: 'Mehribon', icon: '💝' },
+      { id: 'uz_metro', text: 'Metro', icon: '🚇' },
+      { id: 'uz_musiqa', text: 'Musiqa', icon: '🎵' },
+      { id: 'uz_osimlik_yogi', text: 'O\'simlik yog\'i', icon: '🤟' },
+      { id: 'uz_oynash', text: 'O\'ynash', icon: '🤟' },
+      { id: 'uz_ochish', text: 'Ochish', icon: '🔓' },
+      { id: 'uz_ot', text: 'Ot', icon: '🐎' },
+      { id: 'uz_ovqat_tayyorlash', text: 'Ovqat tayyorlash', icon: '🍳' },
+      { id: 'uz_oxiri', text: 'Oxiri', icon: '🏁' },
+      { id: 'uz_poezd', text: 'Poezd', icon: '🚆' },
+      { id: 'uz_pomidor', text: 'Pomidor', icon: '🍅' },
+      { id: 'uz_qidirish', text: 'Qidirish', icon: '🔍' },
+      { id: 'uz_qish', text: 'Qish', icon: '❄️' },
+      { id: 'uz_qoziqorin', text: 'Qo\'ziqorin', icon: '🤟' },
+      { id: 'uz_qor', text: 'Qor', icon: '☃️' },
+      { id: 'uz_qorongi', text: 'Qorong\'i', icon: '🤟' },
+      { id: 'uz_quyon', text: 'Quyon', icon: '🐰' },
+      { id: 'uz_restoran', text: 'Restoran', icon: '🍽️' },
+      { id: 'uz_sariyog', text: 'Sariyog\'', icon: '🤟' },
+      { id: 'uz_shokolad', text: 'Shokolad', icon: '🍫' },
+      { id: 'uz_sovun', text: 'Sovun', icon: '🧼' },
+      { id: 'uz_stakan', text: 'Stakan', icon: '🥛' },
+      { id: 'uz_televizor', text: 'Televizor', icon: '📺' },
+      { id: 'uz_tosh', text: 'Tosh', icon: '🪨' },
+      { id: 'uz_toza', text: 'Toza', icon: '✨' },
+      { id: 'uz_turish', text: 'Turish', icon: '🧍' },
+      { id: 'uz_yomgir', text: 'Yomg\'ir', icon: '🤟' },
+      { id: 'uz_yopish', text: 'Yopish', icon: '🔒' },
+      { id: 'uz_yordam_berish', text: 'Yordam berish', icon: '🙋' },
+    ],
+  },
   /* ---------------------------------------------------- */
   {
     id: 'work',

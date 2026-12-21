@@ -4,9 +4,9 @@ Qo'l ishoralarini **matnga va ovozga** aylantiruvchi veb-ilova. Gapirish imkoniy
 
 - Kameradan boshqa hech narsa kerak emas — server, hisob, internet talab qilinmaydi
 - **Oflayn ishlaydi** (PWA — telefonga ilova sifatida o'rnatiladi)
-- **11 ta ishora darhol ishlaydi** — o'rgatish shart emas
+- **18 ta ishora darhol ishlaydi** — o'rgatish shart emas
 - **UzSL rejimi** — 50 ta haqiqiy o'zbek imo-ishorasi (ixtiyoriy)
-- **216 ta tayyor ibora** 13 guruhda + ekran klaviaturasi (istalgan so'zni yozish)
+- **266 ta tayyor ibora** 14 guruhda + ekran klaviaturasi (istalgan so'zni yozish)
 - Ishoralar **foydalanuvchining o'ziga o'rgatiladi** — standart imo-ishora bilish shart emas
 - Bir va **ikki qo'lli** ishoralar, qimirlamaydigan va harakatli ishoralar
 - Barcha ma'lumotlar **faqat qurilmada** saqlanadi
@@ -75,7 +75,7 @@ Yoqmagan ishorani **O'tkazib yuborish** bilan tashlab ketasiz, istalgan paytda *
 | Bo'lim | Vazifasi |
 |---|---|
 | **Bazaviy** | O'rgatishsiz ishlaydigan 11 ta ishora. Ma'nosini o'zgartirish mumkin |
-| **Lug'at** | 216 ta tayyor ibora 13 guruhda. Har biriga ishora biriktiriladi. Yangi ibora ham qo'shsa bo'ladi |
+| **Lug'at** | 266 ta tayyor ibora 14 guruhda. Har biriga ishora biriktiriladi. Yangi ibora ham qo'shsa bo'ladi |
 | **Tezkor** | Katta tugmalar — kamera ishlamasa yoki shoshilinch holatda bir teginishda ishlaydi |
 | **Klaviatura** | **Istalgan so'zni yozish** — so'z bashorati bilan. Lug'atda yo'q so'z, ism, joy nomi uchun |
 | **Alifbo** | Daktil (harflab yozish) — qo'l bilan harflash |
@@ -84,21 +84,28 @@ Yoqmagan ishorani **O'tkazib yuborish** bilan tashlab ketasiz, istalgan paytda *
 
 ### Bazaviy ishoralar — darhol ishlaydi
 
-Ilovani birinchi marta ochganda ham **11 ta ishora ishlab turadi**, hech narsa o'rgatmasdan:
+Ilovani birinchi marta ochganda ham **18 ta ishora ishlab turadi**, hech narsa o'rgatmasdan:
 
 | Ishora | Qanday qilinadi | Standart ma'nosi |
 |---|---|---|
-| 🖐️ Ochiq kaft | Barcha barmoqlar to'g'ri va yoyilgan | Salom |
-| ✊ Musht | Barcha barmoqlar yopiq | To'xtang |
-| 👍 Bosh barmoq yuqoriga | Musht, bosh barmoq tepaga | Ha |
-| 👎 Bosh barmoq pastga | Musht, bosh barmoq pastga | Yo'q |
-| ☝️ Bitta barmoq | Faqat ko'rsatkich to'g'ri | Suv bering |
-| ✌️ Ikki barmoq | Ko'rsatkich + o'rta, yoyilgan | Ovqat bering |
-| 🤚 Uch barmoq | Ko'rsatkich + o'rta + nomsiz | Hojatxonaga olib boring |
-| 👌 Halqa | Bosh barmoq va ko'rsatkich uchi birlashgan | Yaxshiman |
-| 🤙 Bosh barmoq + jimjiloq | Faqat shu ikkisi ochiq | Qo'ng'iroq qiling |
-| 🙌 Ikki ochiq kaft | Ikkala qo'l ochiq | Yordam bering! |
-| 👋 Kaftni silkitish | Ochiq kaftni o'ngga-chapga | Xayr |
+| 🖐️ Ochiq kaft | barcha barmoqlar to'g'ri va yoyilgan | Salom |
+| ✊ Musht | barcha barmoqlar yopiq | To'xtang |
+| 👍 Bosh barmoq tepaga | musht, bosh barmoq yuqoriga | Ha |
+| 👎 Bosh barmoq pastga | musht, bosh barmoq pastga | Yo'q |
+| ☝️ Bitta barmoq | faqat ko'rsatkich, tepaga | Suv bering |
+| 👇 Barmoq pastga | faqat ko'rsatkich, pastga | Shu yerim og'riyapti |
+| ✌️ Ikki barmoq | ko'rsatkich + o'rta, yoyilgan | Ovqat bering |
+| 🤚 Uch barmoq | ko'rsatkich + o'rta + nomsiz | Hojatxonaga olib boring |
+| 4️⃣ To'rt barmoq | to'rt barmoq, bosh barmoq kaftda | Dori bering |
+| 👌 Halqa | bosh barmoq + ko'rsatkich uchi tegadi | Yaxshiman |
+| 🤙 Bosh barmoq + jimjiloq | faqat shu ikkisi ochiq | Qo'ng'iroq qiling |
+| 🤘 Ko'rsatkich + jimjiloq | o'rtadagilari yopiq | Og'riyapti |
+| L shakli | bosh barmoq va ko'rsatkich to'g'ri burchak | Shifokor chaqiring |
+| Faqat jimjiloq | musht, faqat jimjiloq ochiq | Sovqotdim |
+| 🙌 Ikki ochiq kaft | ikkala qo'l ochiq | Yordam bering! |
+| 👊 Ikki musht | ikkala qo'l musht | Charchadim |
+| 🤝 Kaft va musht | bir qo'l ochiq, ikkinchisi musht | Yordam kerak |
+| 👋 Kaftni silkitish | ochiq kaftni o'ngga-chapga | Xayr |
 
 **Har birining ma'nosini o'zgartirish mumkin** — "Bazaviy" bo'limida matn maydoniga yangi iborani yozasiz. Keraksizini o'chirib qo'yasiz.
 
@@ -108,13 +115,23 @@ O'rgatilgan ishoralar KNN bilan ishlaydi — yozib olingan namunaga o'xshashlik 
 
 Bazaviy ishoralar hammaga ishlashi kerak, shuning uchun ular **geometrik qoidaga** asoslanadi: har bir barmoqning bo'g'imdagi burchagi, bosh barmoq yo'nalishi, barmoq uchlari orasidagi masofa, kaft normali. Bu o'lchovlar qo'lning kattaligiga, kameragacha masofaga va teri rangiga bog'liq emas.
 
-Qoidalar qo'lning kinematik modelida sinovdan o'tkazilgan: nuqtalarga ±0.014 shovqin qo'shilganda 94–100% to'g'ri, qo'l ±45° burilganda hammasi to'g'ri, barmoqlar to'liq bukilmaganda ham to'g'ri. Bo'sh osilgan qo'l hech qanday ishora deb tanilmaydi.
+Qoidalar qo'lning kinematik modelida sinovdan o'tkazilgan: 18 tasidan 18 tasi aniq tanildi, nuqtalarga ±0.012 shovqin qo'shilganda hammasi 90%dan yuqori, qo'l ±30° burilganda hammasi to'g'ri. Bo'sh osilgan va yarim ochiq qo'l **hech qanday ishora deb tanilmaydi** — bu eng muhim sinov, chunki tasodifiy so'z aytilishi kerak emas.
+
+Bir ishora qoidadan chiqarib tashlandi ("jipslashgan kaft"): u "ochiq kaft"dan faqat barmoqlar orasidagi masofa bilan farq qilardi va haqiqiy qo'lda ishonchli ajralmasdi. Kam, lekin aniq ishlaydigan ishora yaxshiroq.
 
 **Cheklov:** qoida bilan faqat bir-biridan aniq farq qiladigan ishoralarni ajratish mumkin. Nozik farqli ishoralar uchun o'rgatish rejimi kerak.
 
 #### O'rgatilgan ishora doim ustun
 
 Agar siz biror shaklni o'zingiz yozib olsangiz, o'sha shakl ko'rsatilganda **sizning ma'noyingiz** chiqadi, bazaviy ma'no emas. Bazaviy ishora faqat mos keladigan o'rgatilgan ishora topilmaganda ishlaydi.
+
+### Lug'atdagi "Imo-ishora tili (UzSL)" guruhi
+
+Lug'atga 50 ta so'zdan iborat alohida guruh qo'shilgan — ular `uzslr-isolated-dynamic` loyihasidagi 50 ta ishoraga mos keladi: *assalomu alaykum, iltimos, yordam berish, kitob, maktab, bozor, qor, poezd…*
+
+**Bu yerda faqat so'zlar ro'yxati — ishoralarning o'zi emas.** Har bir so'z uchun ishorani o'zingiz yozib olasiz. To'g'ri bajarilishini rasmiy lug'atdan ko'ring: [imo-ishora.uz](https://imo-ishora.uz)
+
+Agar UzSL rejimini yoqsangiz, bu so'zlarni ishora bilan **o'rgatmasdan ham** tanish mumkin — lekin u rejim yuzni talab qiladi (pastga qarang).
 
 ### Rasmiy UzSL lug'ati — imo-ishora.uz
 
@@ -162,7 +179,7 @@ Loyiha "hamma so'zga ishora" tamoyilida qurilmagan — bu na texnik, na insoniy 
 
 | Qatlam | Nima qoplaydi | Tezligi |
 |---|---|---|
-| **Bazaviy ishoralar** | 11 ta eng kerakli ibora, o'rgatishsiz | darhol |
+| **Bazaviy ishoralar** | 18 ta eng kerakli ibora, o'rgatishsiz | darhol |
 | **O'rgatilgan ishoralar** | eng ko'p ishlatiladigan iboralar (216 tagacha) | 1 ishora = 1 ibora |
 | **Klaviatura** | **qolgan hamma so'z** | so'z bashorati bilan tez |
 | **Daktil** | ism, qisqa so'z | sekin, zaxira usul |

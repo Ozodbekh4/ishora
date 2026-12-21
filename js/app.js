@@ -761,8 +761,12 @@ function renderBase() {
       .join('');
     return `<div class="bsign">
       <div class="bsign-show">
-        <div class="bsign-emoji" aria-hidden="true">${b.icon}</div>
-        <div class="bsign-skel" title="${esc(t('base.asCamera'))}">${HAND_ICONS[b.id] || ''}</div>
+        ${
+          b.icon
+            ? `<div class="bsign-emoji" aria-hidden="true">${b.icon}</div>
+               <div class="bsign-skel">${HAND_ICONS[b.id] || ''}</div>`
+            : `<div class="bsign-skel big">${HAND_ICONS[b.id] || ''}</div>`
+        }
         <div class="bsign-cap">${esc(t('base.asCamera'))}</div>
       </div>
       <div class="bsign-body">
