@@ -113,6 +113,7 @@ export const BUILTINS = [
     icon: '\u{1F590}\uFE0F',
     name: 'Ochiq kaft',
     how: 'Barcha barmoqlar to\u02bbg\u02bbri va yoyilgan',
+    steps: ['Kaftingizni kameraga qarating', 'Besh barmoqni ham to\'g\'ri yozing', 'Barmoqlarni biroz yoying'],
     text: 'Salom',
     hands: 1,
     test: (m) => {
@@ -126,6 +127,7 @@ export const BUILTINS = [
     icon: '\u270A',
     name: 'Musht',
     how: 'Barcha barmoqlar yopiq',
+    steps: ['Barcha barmoqlarni yumib musht qiling', 'Bosh barmoqni barmoqlar ustiga qo\'ying', 'Mushtni kameraga qarating'],
     text: 'To\u02bbxtang',
     hands: 1,
     test: (m) => {
@@ -143,6 +145,7 @@ export const BUILTINS = [
     icon: '\u{1F44D}',
     name: 'Bosh barmoq yuqoriga',
     how: 'Musht, bosh barmoq tepaga qaragan',
+    steps: ['Musht qiling', 'Faqat bosh barmoqni chiqaring', 'Bosh barmoqni TEPAGA qarating'],
     text: 'Ha',
     hands: 1,
     test: (m) => {
@@ -161,6 +164,7 @@ export const BUILTINS = [
     icon: '\u{1F44E}',
     name: 'Bosh barmoq pastga',
     how: 'Musht, bosh barmoq pastga qaragan',
+    steps: ['Musht qiling', 'Faqat bosh barmoqni chiqaring', 'Bosh barmoqni PASTGA qarating'],
     text: 'Yo\u02bbq',
     hands: 1,
     test: (m) => {
@@ -175,6 +179,7 @@ export const BUILTINS = [
     icon: '\u261D\uFE0F',
     name: 'Bitta barmoq',
     how: 'Faqat ko\u02bbrsatkich barmoq to\u02bbg\u02bbri',
+    steps: ['Qolgan barmoqlarni yumib oling', 'Faqat ko\'rsatkich barmoqni to\'g\'ri tuting', 'Yuqoriga qarating'],
     text: 'Suv bering',
     hands: 1,
     test: (m) => {
@@ -188,6 +193,7 @@ export const BUILTINS = [
     icon: '\u270C\uFE0F',
     name: 'Ikki barmoq',
     how: 'Ko\u02bbrsatkich va o\u02bbrta barmoq to\u02bbg\u02bbri, yoyilgan',
+    steps: ['Ko\'rsatkich va o\'rta barmoqni to\'g\'ri tuting', 'Qolganini yumib oling', 'Ikki barmoqni V shaklida yoying'],
     text: 'Ovqat bering',
     hands: 1,
     test: (m) => {
@@ -201,6 +207,7 @@ export const BUILTINS = [
     icon: '\u{1F91A}',
     name: 'Uch barmoq',
     how: 'Ko\u02bbrsatkich, o\u02bbrta va nomsiz barmoq to\u02bbg\u02bbri',
+    steps: ['Ko\'rsatkich, o\'rta va nomsiz barmoqni to\'g\'ri tuting', 'Jimjiloqni yumib oling', 'Bosh barmoqni kaftga bosing'],
     text: 'Hojatxonaga olib boring',
     hands: 1,
     test: (m) => {
@@ -214,6 +221,7 @@ export const BUILTINS = [
     icon: '\u{1F44C}',
     name: 'Halqa',
     how: 'Bosh barmoq va ko\u02bbrsatkich uchi birlashgan, qolgani to\u02bbg\u02bbri',
+    steps: ['Bosh barmoq va ko\'rsatkich uchini tegizing — halqa hosil bo\'ladi', 'Qolgan uch barmoqni to\'g\'ri yozing', 'Halqani kameraga ko\'rsating'],
     text: 'Yaxshiman',
     hands: 1,
     test: (m) => {
@@ -227,6 +235,7 @@ export const BUILTINS = [
     icon: '\u{1F919}',
     name: 'Bosh barmoq + jimjiloq',
     how: 'Faqat bosh barmoq va jimjiloq ochiq',
+    steps: ['Musht qiling', 'Bosh barmoq va jimjiloqni chiqaring', 'Qolgan uch barmoq yumuq tursin'],
     text: 'Qo\u02bbng\u02bbiroq qiling',
     hands: 1,
     test: (m) => {
@@ -243,6 +252,7 @@ export const BUILTINS = [
     icon: '\u{1F64C}',
     name: 'Ikki ochiq kaft',
     how: 'Ikkala qo\u02bbl ochiq va kameraga qaragan',
+    steps: ['IKKALA qo\'lni ko\'taring', 'Ikkala kaftni ham oching', 'Ikkalasi kameraga ko\'rinib tursin'],
     text: 'Yordam bering!',
     hands: 2,
     test: (m, ctx) => {
@@ -257,6 +267,7 @@ export const BUILTINS = [
     icon: '\u{1F44B}',
     name: 'Kaftni silkitish',
     how: 'Ochiq kaftni o\u02bbngga-chapga silkitish',
+    steps: ['Kaftingizni oching', 'Kameraga qarating', 'O\'ngga-chapga silkiting — kamida ikki marta'],
     text: 'Xayr',
     hands: 1,
     dynamic: true,

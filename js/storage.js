@@ -215,7 +215,8 @@ const DEFAULTS = {
   bigButtons: false,
   reduceMotion: false,
   effects: 'on', // 'on' | 'off' — vizual effektlar
-  useBuiltin: true, // bazaviy (o'rgatilmagan) ishoralar
+  useBuiltin: true,
+  autoCamera: false, // ruxsat berilgan bo'lsa kamerani o'zi yoqadi // bazaviy (o'rgatilmagan) ishoralar
   autoSpaceMs: 2500,
 };
 

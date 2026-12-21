@@ -598,14 +598,86 @@ html[data-fx='off'] .say-text .w.land {
   }
 }
 
-/* Kamera o'chiq bo'lsa katta qora quti va bo'sh panel joy egallamasin —
-   tezkor tugmalar bilan ishlaydigan foydalanuvchiga ular kerak emas. */
+/* Kamera o'chiq bo'lsa butun panel o'rniga bitta taklif kartasi turadi:
+   sahifaning asosiy maqsadi — kamerani yoqib, ishorani matnga aylantirish. */
 .watch.cam-off {
-  grid-template-columns: 1fr;
-}
-.watch.cam-off .stage,
-.watch.cam-off .detect {
   display: none;
+}
+.camcall {
+  display: none;
+  align-items: center;
+  gap: 14px;
+  padding: 16px;
+  border-radius: var(--r-lg);
+  border: 1px solid rgba(255, 180, 84, 0.35);
+  background: linear-gradient(135deg, rgba(255, 180, 84, 0.08), var(--ink-2) 60%);
+}
+.camcall.on {
+  display: flex;
+}
+.camcall-ico {
+  font-size: 2.1rem;
+  flex: none;
+}
+.camcall-txt {
+  flex: 1;
+  min-width: 0;
+}
+.camcall-txt strong {
+  display: block;
+  font-family: 'Bricolage', system-ui, sans-serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+.camcall-txt span {
+  display: block;
+  font-size: 0.84rem;
+  color: var(--fg-mute);
+}
+@media (max-width: 560px) {
+  .camcall {
+    flex-wrap: wrap;
+  }
+  .camcall .btn {
+    width: 100%;
+  }
+}
+
+/* "Muloqot" ekranida Tezkor va Klaviatura yopiq turadi: asosiy
+   e'tibor kamerada. Tugma bosilsa shu yerning o'zida ochiladi. */
+.panels-closed .panel {
+  display: none;
+}
+/* Yopiq holatda ular tugmaga o'xshashi kerak, yorliqqa emas */
+.panels-closed .tabs {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  gap: 10px;
+}
+.panels-closed .tabs .tab {
+  flex: 1;
+  min-height: 60px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--fg);
+  font-size: 1rem;
+  font-weight: 550;
+}
+.panels-closed .tabs .tab:hover {
+  border-color: var(--amber);
+  background: var(--surface-2);
+}
+.panels-closed .tab-pill {
+  display: none;
+}
+@media (max-width: 480px) {
+  .panels-closed .tabs {
+    flex-wrap: wrap;
+  }
+  .panels-closed .tabs .tab {
+    flex: 1 1 100%;
+  }
 }
 
 .stage-wrap {
@@ -1385,4 +1457,77 @@ html[data-fx='off'] .stage-wrap.live::after {
   clip: rect(0 0 0 0);
   white-space: nowrap;
   border: 0;
+}
+
+/* ============ BAZAVIY ISHORALAR KARTOCHKASI ============ */
+
+.bsign-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+  gap: 12px;
+}
+.bsign {
+  display: flex;
+  gap: 14px;
+  padding: 14px;
+  border: 1px solid var(--line-soft);
+  border-radius: var(--r);
+  background: var(--surface);
+}
+.bsign-show {
+  flex: none;
+  width: 96px;
+  text-align: center;
+}
+.bsign-emoji {
+  font-size: 3.1rem;
+  line-height: 1.1;
+}
+.bsign-skel {
+  margin-top: 6px;
+  background: var(--ink-2);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--r-sm);
+  padding: 4px;
+}
+.bsign-skel svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.bsign-cap {
+  font-size: 0.62rem;
+  color: var(--fg-mute);
+  margin-top: 4px;
+  line-height: 1.2;
+}
+.bsign-body {
+  min-width: 0;
+  flex: 1;
+}
+.bsign-body h4 {
+  margin: 0 0 8px;
+  font-family: 'Bricolage', system-ui, sans-serif;
+  font-size: 1.02rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.bsign-tag {
+  font-size: 0.68rem;
+  font-weight: 400;
+  color: var(--amber);
+  border: 1px solid rgba(255, 180, 84, 0.45);
+  border-radius: 999px;
+  padding: 2px 7px;
+  white-space: nowrap;
+}
+.bsign-steps {
+  margin: 0;
+  padding-inline-start: 1.1em;
+  font-size: 0.86rem;
+  color: var(--fg-dim);
+  line-height: 1.5;
+}
+.bsign-steps li {
+  margin-bottom: 2px;
 }

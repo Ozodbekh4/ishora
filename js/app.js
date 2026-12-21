@@ -7,6 +7,7 @@ import { CATEGORIES, ALPHABET, allPhrases } from './vocabulary.js';
 import { Recognizer, SampleCollector, packVec, unpackVec } from './recognizer.js';
 import { Keyboard } from './keyboard.js';
 import { BuiltinRecognizer, BUILTINS, defaultMap } from './builtin.js';
+import { HAND_ICONS } from './handicons.js';
 import { UzslEngine, prettyLabel, UZSL_SIGNS } from './uzsl.js';
 import * as store from './storage.js';
 
@@ -24,6 +25,7 @@ const S = {
   lastHands: [],
   fps: 0,
   screen: 'say', // 'say' (kundalik) | 'setup' (sozlash)
+  panelsClosed: true,
   tab: 'quick',
   mode: 'vocab', // 'vocab' | 'alpha' | 'all'
   text: '',
@@ -50,7 +52,7 @@ const el = {};
   'tabs', 'vocabList', 'vocabProgress', 'newPhrase', 'btnAddPhrase', 'quickGrid',
   'alphaGrid', 'scriptSelect', 'trainSteps', 'trainBody', 'setBody', 'helpBody', 'kbBody',
   'toasts', 'confirmModal', 'confirmText', 'confirmYes', 'confirmNo', 'modeSelect', 'baseList',
-  'watchPanel',
+  'watchPanel', 'camCall', 'camCallBtn',
 ].forEach((k) => (el[k] = $(k)));
 
 const ctx = el.overlay.getContext('2d');
@@ -313,8 +315,10 @@ async function startCamera() {
     el.overlay.height = el.video.videoHeight || 720;
 
     S.camera.on = true;
+    if (!S.settings.autoCamera) S.settings.autoCamera = store.setSetting('autoCamera', true);
     document.body.classList.add('listening');
     el.watchPanel.classList.remove('cam-off');
+    el.camCall.classList.remove('on');
     el.stageWrap.classList.add('live');
     el.stageEmpty.style.display = 'none';
     el.camToggle.textContent = t('cam.stop');
@@ -343,6 +347,7 @@ function stopCamera() {
   S.camera.on = false;
   document.body.classList.remove('listening');
   el.watchPanel.classList.add('cam-off');
+  el.camCall.classList.add('on');
   el.stageWrap.classList.remove('live');
   if (S.camera.stream) {
     S.camera.stream.getTracks().forEach((tr) => tr.stop());
@@ -751,19 +756,30 @@ function renderBase() {
     const tags = [];
     if (b.hands === 2) tags.push(t('base.twoHands'));
     if (b.dynamic) tags.push(t('base.dynamic'));
-    return `<div class="item" style="align-items:flex-start">
-      <span class="ico" style="font-size:1.8rem" aria-hidden="true">${b.icon}</span>
-      <span class="txt">
-        <b>${esc(b.name)}${tags.length ? ` <small style="color:var(--fg-mute)">· ${esc(tags.join(' · '))}</small>` : ''}</b>
-        <small>${esc(b.how)}</small>
-        <input type="text" class="base-text" data-bid="${esc(b.id)}"
-          value="${esc(cur.text)}" placeholder="${esc(t('base.meaningPh'))}"
-          style="margin-top:8px;max-width:340px" />
-      </span>
-      <label class="switch" style="min-height:auto">
-        <input type="checkbox" data-bon="${esc(b.id)}" ${cur.enabled !== false ? 'checked' : ''} />
-        <span class="sr-only">${esc(t('base.on'))}</span>
-      </label>
+    const steps = (b.steps || [b.how])
+      .map((x) => `<li>${esc(x)}</li>`)
+      .join('');
+    return `<div class="bsign">
+      <div class="bsign-show">
+        <div class="bsign-emoji" aria-hidden="true">${b.icon}</div>
+        <div class="bsign-skel" title="${esc(t('base.asCamera'))}">${HAND_ICONS[b.id] || ''}</div>
+        <div class="bsign-cap">${esc(t('base.asCamera'))}</div>
+      </div>
+      <div class="bsign-body">
+        <h4>${esc(b.name)}${
+          tags.length ? ` <span class="bsign-tag">${esc(tags.join(' \u00b7 '))}</span>` : ''
+        }</h4>
+        <ol class="bsign-steps">${steps}</ol>
+        <label class="field" style="margin:10px 0 0">
+          <span class="lbl">${esc(t('base.meaning'))}</span>
+          <input type="text" data-bid="${esc(b.id)}" value="${esc(cur.text)}"
+                 placeholder="${esc(t('base.meaningPh'))}" />
+        </label>
+        <label class="switch">
+          <input type="checkbox" data-bon="${esc(b.id)}" ${cur.enabled !== false ? 'checked' : ''} />
+          <span>${esc(t('base.on'))}</span>
+        </label>
+      </div>
     </div>`;
   }).join('');
 
@@ -772,9 +788,9 @@ function renderBase() {
       <input type="checkbox" id="useBuiltin" ${S.settings.useBuiltin !== false ? 'checked' : ''} />
       <span>${esc(t('base.useBuiltin'))}</span>
     </label>
-    <p class="hint" style="margin:0 0 14px">${esc(t('base.useBuiltinHint'))}</p>
-    <div class="items">${rows}</div>
-    <button class="btn btn-sm" id="baseReset" style="margin-top:14px">${esc(t('base.reset'))}</button>`;
+    <p class="hint" style="margin:0 0 16px">${esc(t('base.useBuiltinHint'))}</p>
+    <div class="bsign-list">${rows}</div>
+    <button class="btn btn-sm" id="baseReset" style="margin-top:16px">${esc(t('base.reset'))}</button>`;
 
   $('useBuiltin').addEventListener('change', (e) => {
     S.settings.useBuiltin = store.setSetting('useBuiltin', e.target.checked);
@@ -1795,7 +1811,19 @@ function switchScreen(name) {
   // profil va til tanlovi faqat sozlash ekranida
   const cfg = $('topConfig');
   if (cfg) cfg.hidden = name !== 'setup';
-  switchTab(SCREEN_FIRST[name]);
+  const card = document.querySelector('.card');
+  if (name === 'say') {
+    S.panelsClosed = true;
+    card.classList.add('panels-closed');
+    el.tabs.querySelectorAll('[data-tab]').forEach((b) => b.setAttribute('aria-selected', 'false'));
+    el.tabPill.style.opacity = '0';
+    S.tab = 'quick';
+  } else {
+    S.panelsClosed = false;
+    card.classList.remove('panels-closed');
+    el.tabPill.style.opacity = '';
+    switchTab(SCREEN_FIRST[name]);
+  }
 }
 
 /** Tanlangan bo'lim ostidagi "tabletka"ni siljitadi */
@@ -1806,6 +1834,23 @@ function moveTabPill() {
   el.tabPill.style.transform = 'translateX(' + active.offsetLeft + 'px)';
 }
 window.addEventListener('resize', moveTabPill);
+
+/* Muloqot ekranida bo'lim tugmasi kalit vazifasini bajaradi:
+   bir bosilsa ochiladi, yana bosilsa yopiladi. Shunda birinchi
+   ekranda e'tibor kamerada qoladi. */
+function toggleTab(name) {
+  if (S.screen === 'say' && S.tab === name && !S.panelsClosed) {
+    S.panelsClosed = true;
+    document.querySelector('.card').classList.add('panels-closed');
+    el.tabs.querySelectorAll('[data-tab]').forEach((b) => b.setAttribute('aria-selected', 'false'));
+    el.tabPill.style.opacity = '0';
+    return;
+  }
+  S.panelsClosed = false;
+  document.querySelector('.card').classList.remove('panels-closed');
+  el.tabPill.style.opacity = '';
+  switchTab(name);
+}
 
 function switchTab(name) {
   S.tab = name;
@@ -1844,7 +1889,7 @@ function syncTrainPanel() {
 }
 
 el.tabs.querySelectorAll('[data-tab]').forEach((b) =>
-  b.addEventListener('click', () => switchTab(b.dataset.tab))
+  b.addEventListener('click', () => toggleTab(b.dataset.tab))
 );
 document.querySelectorAll('.screen-btn').forEach((b) =>
   b.addEventListener('click', () => switchScreen(b.dataset.screen))
@@ -1962,6 +2007,8 @@ async function init() {
   renderAll();
   switchScreen('say');
   el.watchPanel.classList.toggle('cam-off', !S.camera.on);
+  el.camCall.classList.toggle('on', !S.camera.on);
+  el.camCallBtn.addEventListener('click', () => startCamera());
   moveTabPill();
   setStatus('off', t('cam.start'));
 
@@ -1972,6 +2019,18 @@ async function init() {
     if (base) {
       const n = await importBaseModel(base, { silent: true });
       if (n) toast(t('set.baseLoaded', { n }), 'ok');
+    }
+  }
+
+  /* Kamerani avtomatik yoqish: faqat foydalanuvchi ilgari o'zi yoqqan
+     va brauzer ruxsatni eslab qolgan bo'lsa. Birinchi tashrifda
+     hech kimdan so'ralmaydi. */
+  if (S.settings.autoCamera) {
+    try {
+      const st = await navigator.permissions.query({ name: 'camera' });
+      if (st.state === 'granted') startCamera();
+    } catch (e) {
+      /* ba'zi brauzerlarda permissions.query yo'q — o'tkazib yuboramiz */
     }
   }
 
