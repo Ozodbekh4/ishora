@@ -7,7 +7,7 @@
    oshiring, aks holda brauzer eski nusxani ko'rsatadi.
    ============================================================ */
 
-const CACHE = 'ishora-v12';
+const CACHE = 'ishora-v13';
 
 const CORE = [
   './',
@@ -23,6 +23,7 @@ const CORE = [
   './js/builtin.js',
   './js/handicons.js',
   './js/uzsl.js',
+  './signs/posters.jpg',
   './icons/icon.svg',
   './fonts/bricolage-grotesque-latin-wght-normal.woff2',
   './fonts/bricolage-grotesque-latin-ext-wght-normal.woff2',
@@ -104,7 +105,7 @@ self.addEventListener('fetch', (e) => {
         AVVAL KESH. Ular deyarli hech qachon o'zgarmaydi va 24 MB
         bo'lgani uchun har safar tarmoqdan tortib o'tirish ma'nosiz. */
 
-  const isAsset = /\/(vendor|fonts|icons|models)\//.test(url.pathname);
+  const isAsset = /\/(vendor|fonts|icons|models|signs)\//.test(url.pathname);
 
   if (isAsset) {
     e.respondWith(

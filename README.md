@@ -4,8 +4,8 @@ Qo'l ishoralarini **matnga va ovozga** aylantiruvchi veb-ilova. Gapirish imkoniy
 
 - Kameradan boshqa hech narsa kerak emas — server, hisob, internet talab qilinmaydi
 - **Oflayn ishlaydi** (PWA — telefonga ilova sifatida o'rnatiladi)
-- **26 ta ishora darhol ishlaydi** — o'rgatish shart emas (jami 36 ta)
-- **UzSL rejimi** — 50 ta haqiqiy o'zbek imo-ishorasi (ixtiyoriy)
+- **26 ta oddiy ishora darhol ishlaydi** — o'rgatish shart emas (jami 36 ta). Bular shu ilova uchun o'ylab topilgan, **rasmiy UzSL emas**
+- **UzSL rejimi** — 50 ta haqiqiy o'zbek imo-ishorasi, har biri video bilan (birinchi ekrandagi tugma)
 - **266 ta tayyor ibora** 14 guruhda + ekran klaviaturasi (istalgan so'zni yozish)
 - Ishoralar **foydalanuvchining o'ziga o'rgatiladi** — standart imo-ishora bilish shart emas
 - Bir va **ikki qo'lli** ishoralar, qimirlamaydigan va harakatli ishoralar
@@ -74,7 +74,8 @@ Yoqmagan ishorani **O'tkazib yuborish** bilan tashlab ketasiz, istalgan paytda *
 
 | Bo'lim | Vazifasi |
 |---|---|
-| **Bazaviy** | O'rgatishsiz ishlaydigan 11 ta ishora. Ma'nosini o'zgartirish mumkin |
+| **UzSL ishoralari** | 50 ta haqiqiy ishora, har birining videosi bor |
+| **Oddiy ishoralar** | O'rgatishsiz ishlaydigan 36 ta ishora (ilovaning o'ziniki, UzSL emas). Ma'nosini o'zgartirish mumkin |
 | **Lug'at** | 266 ta tayyor ibora 14 guruhda. Har biriga ishora biriktiriladi. Yangi ibora ham qo'shsa bo'ladi |
 | **Tezkor** | Katta tugmalar — kamera ishlamasa yoki shoshilinch holatda bir teginishda ishlaydi |
 | **Klaviatura** | **Istalgan so'zni yozish** — so'z bashorati bilan. Lug'atda yo'q so'z, ism, joy nomi uchun |
@@ -143,7 +144,7 @@ Agar siz biror shaklni o'zingiz yozib olsangiz, o'sha shakl ko'rsatilganda **siz
 
 Lug'atga 50 ta so'zdan iborat alohida guruh qo'shilgan — ular `uzslr-isolated-dynamic` loyihasidagi 50 ta ishoraga mos keladi: *assalomu alaykum, iltimos, yordam berish, kitob, maktab, bozor, qor, poezd…*
 
-**Bu yerda faqat so'zlar ro'yxati — ishoralarning o'zi emas.** Har bir so'z uchun ishorani o'zingiz yozib olasiz. To'g'ri bajarilishini rasmiy lug'atdan ko'ring: [imo-ishora.uz](https://imo-ishora.uz)
+Har birining videosi **Sozlash → UzSL ishoralari** bo'limida. Boshqa so'zlarni rasmiy lug'atdan ko'ring: [imo-ishora.uz](https://imo-ishora.uz)
 
 Agar UzSL rejimini yoqsangiz, bu so'zlarni ishora bilan **o'rgatmasdan ham** tanish mumkin — lekin u rejim yuzni talab qiladi (pastga qarang).
 
@@ -180,7 +181,7 @@ PyTorch modeli ONNX formatiga o'tkazildi va brauzerda `onnxruntime-web` orqali i
 | **Yuz kerak** | Model kirishidagi 118 nuqtadan 76 tasi yuz (lab, ko'z, burun). Imo-ishora tilida yuz ifodasi grammatik ma'no tashiydi. **Yuz ko'rinmasa model ishlamaydi** — karavotda yotgan yoki niqob taqqan foydalanuvchi uchun yaramaydi |
 | **~48 MB** | Holistic (26 MB) + ONNX Runtime (14 MB) + model (7 MB). Faqat rejim yoqilganda yuklanadi, keyin keshlanadi |
 | **Og'irroq** | Holistic yuz + tana + ikki qo'lni kuzatadi — oddiy rejimdan ancha ko'p resurs talab qiladi |
-| **87% aniqlik** | Muallifning sinov to'plamida. Boshqa odamda va boshqa yorug'likda pasayadi. Ayrim so'zlar zaif: `internet` f1=0.29, `bozor` f1=0.50 |
+| **87% aniqlik** | Muallifning sinov to'plamida. Bizning sinovda (muallifning 50 ta klipi, telefon tezligiga qarab) 31–33 tasi birinchi o'rinda, 39–45 tasi birinchi uchtalikda chiqdi; 2–5 tasi ishonch bilan xato yozildi. Kliplar kompyuterda yaratilgan avatar, haqiqiy odamda sinalmagan. Boshqa odamda va boshqa yorug'likda pasayadi. Ayrim so'zlar zaif: `internet` f1=0.29, `bozor` f1=0.50 |
 | **Lug'at boshqacha** | 50 ta so'z umumiy/o'quv lug'ati. Kundalik ehtiyoj so'zlari (suv, og'riq, dori, hojatxona) unda **yo'q** |
 
 Shuning uchun UzSL rejimi asosiy rejimni **almashtirmaydi** — yonida turadi. Asosiy rejim yengil, tez va yuzni talab qilmaydi.

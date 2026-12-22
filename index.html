@@ -75,6 +75,17 @@
         </div>
       </section>
 
+      <!-- ============ QAYSI ISHORALAR TANILADI ============ -->
+      <section class="modebar" id="modeBar">
+        <button class="mode" data-mode="vocab" aria-pressed="true">
+          <strong data-i18n="mode.own"></strong><span data-i18n="mode.ownSub"></span>
+        </button>
+        <button class="mode" data-mode="uzsl" aria-pressed="false">
+          <strong data-i18n="mode.uzsl"></strong><span data-i18n="mode.uzslSub"></span>
+        </button>
+        <button class="mode-how" id="modeHow" data-i18n="mode.how"></button>
+      </section>
+
       <!-- ============ KAMERA + TANILGAN (bitta panel) ============ -->
       <section class="camcall" id="camCall">
         <div class="camcall-ico" aria-hidden="true">👋</div>
@@ -121,6 +132,7 @@
               <div class="detect-sub" id="detectSub"></div>
             </div>
           </div>
+          <div class="uzsl-pick" id="uzslPick"></div>
           <label class="sr-only" for="modeSelect" data-i18n="cam.mode"></label>
           <select id="modeSelect">
             <option value="vocab" data-i18n="cam.modeVocab"></option>
@@ -138,11 +150,31 @@
           <span class="tab-pill" id="tabPill" aria-hidden="true"></span>
           <button class="tab" role="tab" data-tab="quick" data-screen="say" aria-selected="true" data-i18n="nav.quick"></button>
           <button class="tab" role="tab" data-tab="kb" data-screen="say" aria-selected="false" data-i18n="nav.keyboard"></button>
+          <button class="tab" role="tab" data-tab="uzsl" data-screen="setup" aria-selected="false" data-i18n="nav.uzsl" hidden></button>
           <button class="tab" role="tab" data-tab="vocab" data-screen="setup" aria-selected="false" data-i18n="nav.vocab" hidden></button>
           <button class="tab" role="tab" data-tab="base" data-screen="setup" aria-selected="false" data-i18n="nav.base" hidden></button>
           <button class="tab" role="tab" data-tab="alpha" data-screen="setup" aria-selected="false" data-i18n="nav.alphabet" hidden></button>
           <button class="tab" role="tab" data-tab="set" data-screen="setup" aria-selected="false" data-i18n="nav.settings" hidden></button>
           <button class="tab" role="tab" data-tab="help" data-screen="setup" aria-selected="false" data-i18n="nav.help" hidden></button>
+        </div>
+
+        <!-- ---- UzSL: 50 TA HAQIQIY ISHORA ---- -->
+        <div class="panel" id="panel-uzsl" role="tabpanel" hidden style="margin-top: 18px">
+          <h3 data-i18n="uzsl.listTitle"></h3>
+          <p class="hint" data-i18n="uzsl.listIntro"></p>
+          <button class="btn btn-primary" id="uzslTry" style="margin: 12px 0 16px" data-i18n="uzsl.try"></button>
+          <div class="usign-list" id="uzslList"></div>
+          <p class="hint" style="margin-top: 16px">
+            <span data-i18n="uzsl.avatar"></span>
+          </p>
+          <p class="hint">
+            <span data-i18n="uzsl.source"></span>
+            <a href="https://github.com/akkomron/uzslr-isolated-dynamic" target="_blank" rel="noopener">GitHub</a>
+          </p>
+          <p class="hint">
+            <span data-i18n="uzsl.more"></span>
+            <a href="https://imo-ishora.uz/" target="_blank" rel="noopener">imo-ishora.uz</a>
+          </p>
         </div>
 
         <!-- ---- BAZAVIY ISHORALAR ---- -->
