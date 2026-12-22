@@ -751,15 +751,24 @@ function saveBuiltinMap() {
 }
 
 function renderBase() {
-  const rows = BUILTINS.map((b) => {
-    const cur = S.builtinMap[b.id] || { text: b.text, enabled: true };
+  // Yoqilganlar oldinda: ro'yxat uzun, foydalanuvchi avval ishlayotganini ko'rsin
+  const sorted = [...BUILTINS].sort((a, b) => {
+    const ao = (S.builtinMap[a.id] || a).enabled !== false && (S.builtinMap[a.id] ? S.builtinMap[a.id].enabled !== false : a.on !== false);
+    const bo = (S.builtinMap[b.id] || b).enabled !== false && (S.builtinMap[b.id] ? S.builtinMap[b.id].enabled !== false : b.on !== false);
+    return (bo ? 1 : 0) - (ao ? 1 : 0);
+  });
+  const onCount = BUILTINS.filter((b) =>
+    S.builtinMap[b.id] ? S.builtinMap[b.id].enabled !== false : b.on !== false
+  ).length;
+  const rows = sorted.map((b) => {
+    const cur = S.builtinMap[b.id] || { text: b.text, enabled: b.on !== false };
     const tags = [];
-    if (b.hands === 2) tags.push(t('base.twoHands'));
+    if (b.pair) tags.push(t('base.twoHands'));
     if (b.dynamic) tags.push(t('base.dynamic'));
-    const steps = (b.steps || [b.how])
+    const steps = (b.steps || [])
       .map((x) => `<li>${esc(x)}</li>`)
       .join('');
-    return `<div class="bsign">
+    return `<div class="bsign${cur.enabled === false ? ' off' : ''}">
       <div class="bsign-show">
         ${
           b.icon
@@ -792,7 +801,10 @@ function renderBase() {
       <input type="checkbox" id="useBuiltin" ${S.settings.useBuiltin !== false ? 'checked' : ''} />
       <span>${esc(t('base.useBuiltin'))}</span>
     </label>
-    <p class="hint" style="margin:0 0 16px">${esc(t('base.useBuiltinHint'))}</p>
+    <p class="hint" style="margin:0 0 6px">${esc(t('base.useBuiltinHint'))}</p>
+    <p class="notice" style="margin-bottom:16px">${esc(
+      t('base.count', { on: onCount, total: BUILTINS.length })
+    )}</p>
     <div class="bsign-list">${rows}</div>
     <button class="btn btn-sm" id="baseReset" style="margin-top:16px">${esc(t('base.reset'))}</button>`;
 

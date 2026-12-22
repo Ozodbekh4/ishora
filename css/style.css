@@ -1535,3 +1535,11 @@ html[data-fx='off'] .stage-wrap.live::after {
 .bsign-steps li {
   margin-bottom: 2px;
 }
+
+/* O'chirilgan bazaviy ishora xiraroq ko'rinadi */
+.bsign.off {
+  opacity: 0.55;
+}
+.bsign.off:hover {
+  opacity: 1;
+}

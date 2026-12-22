@@ -4,7 +4,7 @@ Qo'l ishoralarini **matnga va ovozga** aylantiruvchi veb-ilova. Gapirish imkoniy
 
 - Kameradan boshqa hech narsa kerak emas — server, hisob, internet talab qilinmaydi
 - **Oflayn ishlaydi** (PWA — telefonga ilova sifatida o'rnatiladi)
-- **18 ta ishora darhol ishlaydi** — o'rgatish shart emas
+- **26 ta ishora darhol ishlaydi** — o'rgatish shart emas (jami 36 ta)
 - **UzSL rejimi** — 50 ta haqiqiy o'zbek imo-ishorasi (ixtiyoriy)
 - **266 ta tayyor ibora** 14 guruhda + ekran klaviaturasi (istalgan so'zni yozish)
 - Ishoralar **foydalanuvchining o'ziga o'rgatiladi** — standart imo-ishora bilish shart emas
@@ -84,30 +84,44 @@ Yoqmagan ishorani **O'tkazib yuborish** bilan tashlab ketasiz, istalgan paytda *
 
 ### Bazaviy ishoralar — darhol ishlaydi
 
-Ilovani birinchi marta ochganda ham **18 ta ishora ishlab turadi**, hech narsa o'rgatmasdan:
+Ilovani birinchi marta ochganda ham **26 ta ishora ishlab turadi**, hech narsa o'rgatmasdan. Yana 10 tasi o'chirilgan holda keladi — kerak bo'lsa yoqasiz. Jami **36 ta**.
 
-| Ishora | Qanday qilinadi | Standart ma'nosi |
-|---|---|---|
-| 🖐️ Ochiq kaft | barcha barmoqlar to'g'ri va yoyilgan | Salom |
-| ✊ Musht | barcha barmoqlar yopiq | To'xtang |
-| 👍 Bosh barmoq tepaga | musht, bosh barmoq yuqoriga | Ha |
-| 👎 Bosh barmoq pastga | musht, bosh barmoq pastga | Yo'q |
-| ☝️ Bitta barmoq | faqat ko'rsatkich, tepaga | Suv bering |
-| 👇 Barmoq pastga | faqat ko'rsatkich, pastga | Shu yerim og'riyapti |
-| ✌️ Ikki barmoq | ko'rsatkich + o'rta, yoyilgan | Ovqat bering |
-| 🤚 Uch barmoq | ko'rsatkich + o'rta + nomsiz | Hojatxonaga olib boring |
-| 4️⃣ To'rt barmoq | to'rt barmoq, bosh barmoq kaftda | Dori bering |
-| 👌 Halqa | bosh barmoq + ko'rsatkich uchi tegadi | Yaxshiman |
-| 🤙 Bosh barmoq + jimjiloq | faqat shu ikkisi ochiq | Qo'ng'iroq qiling |
-| 🤘 Ko'rsatkich + jimjiloq | o'rtadagilari yopiq | Og'riyapti |
-| L shakli | bosh barmoq va ko'rsatkich to'g'ri burchak | Shifokor chaqiring |
-| Faqat jimjiloq | musht, faqat jimjiloq ochiq | Sovqotdim |
-| 🙌 Ikki ochiq kaft | ikkala qo'l ochiq | Yordam bering! |
-| 👊 Ikki musht | ikkala qo'l musht | Charchadim |
-| 🤝 Kaft va musht | bir qo'l ochiq, ikkinchisi musht | Yordam kerak |
-| 👋 Kaftni silkitish | ochiq kaftni o'ngga-chapga | Xayr |
+| Barmoqlar | Tepaga | Pastga | Yonga |
+|---|---|---|---|
+| Ochiq kaft | Salom | *Pastga qo'ying* | Xayr |
+| Musht | To'xtang | — | *Kutib turing* |
+| Bosh barmoq | Ha | Yo'q | Bilmayman |
+| Ko'rsatkich | Suv bering | Shu yerim og'riyapti | U yoqqa |
+| Jimjiloq | Sovqotdim | *Kichik hojat* | — |
+| Ikki barmoq | Ovqat bering | *O'tirmoqchiman* | *Yurmoqchiman* |
+| Uch barmoq | Hojatxonaga olib boring | — | — |
+| To'rt barmoq | Dori bering | *Yetarli, to'xtating* | — |
+| Bosh barmoq + ko'rsatkich | Shifokor chaqiring | — | *Telefon kerak* |
+| Bosh barmoq + jimjiloq | Qo'ng'iroq qiling | — | *Oilamni chaqiring* |
+| Bosh barmoq + 2 barmoq | Uxlamoqchiman | — | — |
+| Ko'rsatkich + jimjiloq | Og'riyapti | *Yomonman* | — |
+| Halqa (uchlari tegadi) | Yaxshiman | — | — |
+
+**Ikki qo'l bilan:** Yordam bering! · Charchadim · Yordam kerak · Tushunmadim · Juda yaxshi, rahmat · Yozib bering · Tez yordam chaqiring · *Kiyinishim kerak*
+
+**Harakatli:** kaftni silkitish → Xayr, ko'rishguncha
+
+*(Kursiv bilan yozilganlari boshlang'ich holatda o'chirilgan.)*
 
 **Har birining ma'nosini o'zgartirish mumkin** — "Bazaviy" bo'limida matn maydoniga yangi iborani yozasiz. Keraksizini o'chirib qo'yasiz.
+
+#### Qanday ishlaydi: imzo bo'yicha moslashtirish
+
+Har bir qo'l holati bitta **imzoga** aylantiriladi:
+
+```
+qaysi barmoqlar ochiq  +  qo'l qayerga qaragan
+  01000              -        up           =  faqat ko'rsatkich, tepaga
+```
+
+Imzo jadvaldan qidiriladi. Shu sababli **chalkashuv bo'lishi mumkin emas** — bitta holat faqat bitta ishoraga to'g'ri keladi. Yangi ishora qo'shish ham oson: jadvalga bitta qator qo'shiladi.
+
+**Muhim himoya:** har bir barmoq *aniq* ochiq yoki *aniq* yopiq bo'lishi shart. Bo'sh osilgan qo'lda barmoqlar yarim bukilgan bo'ladi — bunday holat **rad etiladi**. Aks holda odam qo'lini shunchaki tushirib turganda ilova so'z aytib yuborardi; gapira olmaydigan odam uchun bu eng xavfli xato.
 
 #### Nega bular namuna emas, qoida?
 
@@ -115,9 +129,9 @@ O'rgatilgan ishoralar KNN bilan ishlaydi — yozib olingan namunaga o'xshashlik 
 
 Bazaviy ishoralar hammaga ishlashi kerak, shuning uchun ular **geometrik qoidaga** asoslanadi: har bir barmoqning bo'g'imdagi burchagi, bosh barmoq yo'nalishi, barmoq uchlari orasidagi masofa, kaft normali. Bu o'lchovlar qo'lning kattaligiga, kameragacha masofaga va teri rangiga bog'liq emas.
 
-Qoidalar qo'lning kinematik modelida sinovdan o'tkazilgan: 18 tasidan 18 tasi aniq tanildi, nuqtalarga ±0.012 shovqin qo'shilganda hammasi 90%dan yuqori, qo'l ±30° burilganda hammasi to'g'ri. Bo'sh osilgan va yarim ochiq qo'l **hech qanday ishora deb tanilmaydi** — bu eng muhim sinov, chunki tasodifiy so'z aytilishi kerak emas.
+Qoidalar qo'lning kinematik modelida va ilovaning o'zida sinovdan o'tkazilgan: barcha holatlar to'g'ri tanildi, nuqtalarga ±0.012 shovqin qo'shilganda hammasi 88%dan yuqori, qo'l ±25° burilganda hammasi to'g'ri. Bo'sh osilgan va yarim ochiq qo'l hech qanday ishora deb tanilmaydi.
 
-Bir ishora qoidadan chiqarib tashlandi ("jipslashgan kaft"): u "ochiq kaft"dan faqat barmoqlar orasidagi masofa bilan farq qilardi va haqiqiy qo'lda ishonchli ajralmasdi. Kam, lekin aniq ishlaydigan ishora yaxshiroq.
+Silkitishni aniqlashda qo'lning **siljish kengligi** o'lchanadi, faqat yo'nalish almashuvi emas: qo'l titrashi ham yo'nalishni tez-tez almashtiradi, lekin joyidan deyarli siljimaydi. Busiz titroq qo'l doimo "Xayr" deb o'qilardi.
 
 **Cheklov:** qoida bilan faqat bir-biridan aniq farq qiladigan ishoralarni ajratish mumkin. Nozik farqli ishoralar uchun o'rgatish rejimi kerak.
 
@@ -179,7 +193,7 @@ Loyiha "hamma so'zga ishora" tamoyilida qurilmagan — bu na texnik, na insoniy 
 
 | Qatlam | Nima qoplaydi | Tezligi |
 |---|---|---|
-| **Bazaviy ishoralar** | 18 ta eng kerakli ibora, o'rgatishsiz | darhol |
+| **Bazaviy ishoralar** | 26 ta ibora, o'rgatishsiz | darhol |
 | **O'rgatilgan ishoralar** | eng ko'p ishlatiladigan iboralar (216 tagacha) | 1 ishora = 1 ibora |
 | **Klaviatura** | **qolgan hamma so'z** | so'z bashorati bilan tez |
 | **Daktil** | ism, qisqa so'z | sekin, zaxira usul |

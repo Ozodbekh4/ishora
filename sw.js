@@ -7,7 +7,7 @@
    oshiring, aks holda brauzer eski nusxani ko'rsatadi.
    ============================================================ */
 
-const CACHE = 'ishora-v11';
+const CACHE = 'ishora-v12';
 
 const CORE = [
   './',

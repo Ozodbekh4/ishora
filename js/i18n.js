@@ -129,6 +129,8 @@ export const LANGS = {
       on: 'Yoqilgan',
       how: 'Qanday qilinadi',
       asCamera: 'Kamera shunday ko\u02bbradi',
+      count:
+        'Yoqilgan: {on} / {total}. Qolganlari o\u02bbchirilgan \u2014 kerak bo\u02bblsa yoqing. Bir vaqtda juda ko\u02bbp ishora yoqilsa, ular bir-biriga o\u02bbxshab qolib, xato tanish ehtimoli oshadi.',
       saved: 'Ma\u02bcno o\u02bbzgartirildi',
       useBuiltin: 'Bazaviy ishoralardan foydalanish',
       useBuiltinHint:
