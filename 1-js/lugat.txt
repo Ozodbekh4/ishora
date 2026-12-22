@@ -1,0 +1,1557 @@
+1|1-a-a|sAWlqQ|A a
+1|2-b-b|kRmDmI|B b
+1|3-d-d|sYBfl2|D d
+1|4-e-e|shRLgD|E e
+1|5-f-f|PIDn3j|F f
+1|6-g-g-6|2N60qE|G g
+1|7-h-h|ItCLcf|H h
+1|8-i-i|1z24VT|I i
+1|9-j-j|Jo44AJ|J j
+1|10-k-k|dqV1QW|K k
+1|11-l-l|qWKFjM|L l
+1|12-m-m|YJ95nm|M m
+1|13-n-n|uH3Oe2|N n
+1|14-o-o-14|qhTtG3|O o
+1|15-p-p|A2Lr3N|P p
+1|16-q-q|5ad061|Q q
+1|17-r-r|unnr9U|R r
+1|18-s-s|aaS59X|S s
+1|19-t-t|Iz3s3Q|T t
+1|20-u-u|uHoEed|U u
+1|21-v-v|QEz9W2|V v
+1|22-x-x|ROjCta|X x
+1|23-y-y|NCPwre|Y y
+1|24-z-z|Ls5rbQ|Z z
+1|25-o-o-25|2qnKTC|O‘ o‘
+1|26-g-g-26|V8ieuj|Ğ ğ
+1|27-sh-sh|OC35o9|Sh sh
+1|28-ch-ch|JlXbiG|Ch ch
+1|30-x|HBQmcX|’
+2|31-1|f5DK7P|1
+2|32-2|k8BJyI|2
+2|33-3|ftK1LY|3
+2|34-4|rMYiB2|4
+2|35-5|j8TE8g|5
+2|36-6|OlDTnM|6
+2|37-7|cuBiUN|7
+2|38-8|4byEWO|8
+2|39-9|MHZzny|9
+2|40-10|WnfwYM|10
+2|41-11|jcLde6|11
+2|42-12|q2cfyq|12
+2|43-13|vp4juw|13
+2|44-14|kA04JL|14
+2|45-15|TNePMx|15
+2|46-16|AOvqYU|16
+2|47-17|uuKROD|17
+2|48-18|u3cxEb|18
+2|49-19|vr7WqJ|19
+2|50-20|m509W6|20
+2|51-21|MnZBp8|21
+2|52-22|b9t5UY|22
+2|53-23|a4vlHF|23
+2|54-24|ETbcaH|24
+2|55-25|KRkFBu|25
+2|56-26|CwiH7c|26
+2|57-27|LhWVIh|27
+2|58-28|kZUAXp|28
+2|59-29|LppXul|29
+2|60-30|4924ZX|30
+2|61-40|cNfdRn|40
+2|62-50|qWO89v|50
+2|63-60|BLbuuD|60
+2|64-70|ttUI28|70
+2|65-80|0ULzrW|80
+2|66-90|K7k82G|90
+2|67-100|mQn3Kr|100
+2|68-200|DXchsA|200
+2|69-300|0z9SF3|300
+2|70-400|kuE7Ua|400
+2|71-500|z1H0zP|500
+2|72-600|0ccd1k|600
+2|73-700|7Ro2yo|700
+2|74-800|YOYFKs|800
+2|75-900|NjSD03|900
+2|76-1-000|KtnjTv|1 000
+2|77-2-000|2EQz51|2 000
+2|78-3-000|lwb4b3|3 000
+2|79-4-000|XKN4PX|4 000
+2|80-5-000|2yVQ0G|5 000
+2|81-6-000|dc3gKc|6 000
+2|82-7-000|dCtjne|7 000
+2|83-8-000|6FUiOh|8 000
+2|84-9-000|V4c3kX|9 000
+2|85-10-000|hlh1rI|10 000
+2|86-20-000|Ox0IGB|20 000
+2|87-30-000|vBZBEs|30 000
+2|88-40-000|gzaHau|40 000
+2|89-50-000|sfXAq1|50 000
+2|90-60-000|1iK5mT|60 000
+2|91-70-000|TewYcF|70 000
+2|92-80-000|CzN5Uj|80 000
+2|93-90-000|bg1xrQ|90 000
+2|94-100-000|CwxbK5|100 000
+2|95-1-000-000|sG5i3f|1 000 000
+2|96-2-000-000|XFiBor|2 000 000
+2|97-10-000-000|WUA2qF|10 000 000
+2|98-20-000-000|JhjJlB|20 000 000
+2|99-1-000-000-000|zTjlve|1 000 000 000
+2|100-bir-trillion|LWwHFe|bir trillion
+2|111-birinchi-raqam|84rJkR|birinchi raqam
+2|112-ikkinchi-joy|d7fcku|ikkinchi joy
+2|113-beshinchi-xona|QaitZs|beshinchi xona
+2|114-oltinchi-qavat|oFOykA|oltinchi qavat
+2|116-birinchi-orin|Q2lrYM|birinchi o‘rin
+2|117-1-soat|TxloyU|1 soat
+2|118-2-soat|JP7ydv|2 soat
+2|119-3-soat|brjVHw|3 soat
+2|120-4-soat|15yjn6|4 soat
+2|121-5-soat|9YGYoP|5 soat
+2|122-6-soat|MamBBZ|6 soat
+2|123-7-soat|ceYo3s|7 soat
+2|124-1-daqiqa|4j61Sr|1 daqiqa
+2|125-2-daqiqa|6M2y7p|2 daqiqa
+2|126-3-daqiqa|7Rm39w|3 daqiqa
+2|127-4-daqiqa|kIhitt|4 daqiqa
+2|128-5-daqiqa|purcF2|5 daqiqa
+2|129-6-daqiqa|J3jkRj|6 daqiqa
+2|130-ertalabgi-soat-8-30|i7ttDd|Ertalabgi soat 8:30
+2|131-kechki-soat-18-20|Oytpwl|Kechki soat 18:20
+2|134-tushlik-vaqti-soat-13-00-dan-14-00-gacha|fndMNU|Tushlik vaqti soat 13:00 dan 14:00 gacha
+2|135-24-7-soat|3kW2j2|24/7 soat
+3|136-bahor|gwwcx5|Bahor
+3|137-kuz|tE5Ihl|Kuz
+3|138-qish|2Nu2D6|Qish
+3|139-yoz|q29fK0|Yoz
+4|140-dushanba|UwVZdH|Dushanba
+4|141-seshanba|2sHZmp|Seshanba
+4|142-chorshanba|4lcRsA|Chorshanba
+4|143-payshanba|4Xnfk6|Payshanba
+4|144-juma|SP52s8|Juma
+4|145-shanba|VHKGju|Shanba
+4|146-yakshanba|7xHZyc|Yakshanba
+5|147-yanvar|cPQnIl|Yanvar
+5|148-fevral|UHWeH6|Fevral
+5|149-mart|XDYIRC|Mart
+5|150-aprel|vo66ab|Aprel
+5|151-may|gkC1kq|May
+5|154-avgust|XB7Uph|Avgust
+5|155-sentabr|cAJww8|Sentabr
+5|156-oktabr|eOc3so|Oktabr
+5|157-noyabr|K4Zv6i|Noyabr
+5|158-dekabr|Fk9s6O|Dekabr
+6|159-binafsharang|WH5LID|Binafsharang
+6|160-kok-rang|x0wn9l|Ko‘k rang
+6|162-oq-rang|bQGbui|Oq rang
+6|163-oltin|o01XuZ|Oltin
+6|165-qora|0G2KIO|Qora
+6|166-qizil|WSswAF|Qizil
+6|167-sariq|lBVf7q|Sariq
+6|168-yashil|a1STBz|Yashil
+6|169-jigarrang|PA1TKo|Jigarrang
+6|170-kulrang|wrdSDd|Kulrang
+6|171-qaymoqrang|aaY8x4|Qaymoqrang
+6|172-toq|fqzTk2|To‘q
+6|173-och|ROwYvN|Och
+6|174-yorqin|uWHxZG|Yorqin
+6|175-xira|xAeaL2|Xira
+6|176-yaltiroq-rang|F2FpGi|Yaltiroq rang
+7|177-aloqa|FeDITq|Aloqa
+7|178-avvalgi-tanish|t0AEvj|Avvalgi tanish
+7|180-bilish|AcbZZT|Bilish
+7|181-dost|JsoiOF|Do‘st
+7|182-dostona|K1MHjq|Do‘stona
+7|183-dostona-munosabat|wS6pFx|Do‘stona munosabat
+7|184-dildan-suhbat|XNXRi5|Dildan suhbat
+7|185-doimiy-aloqa|YkQmbY|Doimiy aloqa
+7|186-esdalik|lMUxrw|Esdalik
+7|187-etibor-187|KvWx3t|E’tibor
+7|188-elektron-pochta|BfzeQY|Elektron pochta
+7|189-etirof|dUCY6b|E’tirof
+7|190-fikr-almashish-190|R8y4U1|Fikr almashish
+7|191-foydali-tanishuv|z44YGO|Foydali tanishuv
+7|192-faoliyat|6gymiT|Faoliyat
+7|193-gaplashmoq|DG6Cea|Gaplashmoq
+7|194-gamxorlik-194|ASnkti|G‘amxo‘rlik
+7|195-hissiyot|QVRud1|Hissiyot
+7|196-hamsuhbat|N00s8d|Hamsuhbat
+7|197-hurmat-197|bRR1mh|Hurmat
+7|199-ishonchli|YC0OID|Ishonchli
+7|200-ijtimoiy-tarmoq|iGKUPN|Ijtimoiy tarmoq
+7|202-jamoa-202|8VlP63|Jamoa
+7|203-jonkuyar|PRenab|Jonkuyar
+7|204-jiddiy-suhbat|WK7bZX|Jiddiy suhbat
+7|206-korishmoq|g317e6|Ko‘rishmoq
+7|207-kelishuv-207|sbm4Zx|Kelishuv
+7|209-kulgili-suhbat|MWk1cc|Kulgili suhbat
+7|210-komak-210|9zrmFv|Ko‘mak
+7|211-muhokama|onclAU|Muhokama
+7|212-muloqot|M5Ll8C|Muloqot
+7|213-mehmondostlik|IoqwoR|Mehmondo‘stlik
+7|214-munosabat-214|9B5Air|Munosabat
+7|215-noziklik|WbfO0r|Noziklik
+7|216-nodir-inson|Zl2Z8P|Nodir inson
+7|217-norasmiy-uchrashuv|Bh5NBr|Norasmiy uchrashuv
+7|218-ozaro-tanishuv|TIB1Xw|O‘zaro tanishuv
+7|219-oila-219|heasXG|Oila
+7|220-ortoqlashmoq|9HB4qB|O‘rtoqlashmoq
+7|221-pozitiflik|AuuWO0|Pozitiflik
+7|222-professional-aloqa|ZC3DWX|Professional aloqa
+7|223-qadrdon-223|8lRUTY|Qadrdon
+7|224-qiziqarli-suhbat|4LMDvG|Qiziqarli suhbat
+7|225-qiziqish|Zzbcj0|Qiziqish
+7|226-qollab-quvvatlash-226|qjSglW|Qo‘llab-quvvatlash
+7|227-rishtalar|2fYKHM|Rishtalar
+7|228-rafiqa-228|qcWCBJ|Rafiqa
+7|229-salomlashish-229|oZRpx7|Salomlashish
+7|230-suhbatdosh|lfoVEg|Suhbatdosh
+7|232-sevgi|JX23sE|Sevgi
+7|233-tanishmoq-233|cmXKW6|Tanishmoq
+7|234-tashrif-234|lK4TuJ|Tashrif
+7|235-tashrif-qogozi|fKcHGA|Tashrif qog‘ozi
+7|236-uchrashuv|EMmIBf|Uchrashuv
+8|238-ayol|DmdnOD|Ayol
+8|239-aka-uka|iXEqzA|Aka-uka
+8|240-avlod|2zKrLT|Avlod
+8|241-ajdod|Dx0DZd|Ajdod
+8|242-ajdodlar-shajarasi|mnhQa2|Ajdodlar shajarasi
+8|243-ahillik|Bc1QZF|Ahillik
+8|244-ajrim|9i1xHl|Ajrim
+8|245-ajrim-alimenti|fYuexP|Ajrim alimenti
+8|246-asrab-olish|R4VvKy|Asrab olish
+8|247-amma|tPMFB3|Amma
+8|249-anana-249|SvDALe|An’ana
+8|250-aqiqa|gvH9BV|Aqiqa
+8|251-baxt-251|QQs7TT|Baxt
+8|252-bola|DREO7L|Bola
+8|254-buvi|9kk9p8|Buvi
+8|255-begona|OC24Ya|Begona
+8|256-beshik-256|VIyTT4|Beshik
+8|257-dada|BDHaUA|Dada
+8|258-dasturxon-258|SZqODz|Dasturxon
+8|259-dugona|1fjGuQ|Dugona
+8|260-davra-260|VOY1az|Davra
+8|263-er|elrbiE|Er
+8|264-erkak|k4jfkh|Erkak
+8|265-er-xotin|jCE2Bc|Er-xotin
+8|266-etibor-266|eq0Gyp|E’tibor
+8|267-farzand|FBMyfw|Farzand
+8|269-fidoyilik-269|9DrOY2|Fidoyilik
+8|271-fotiha-toyi|ogmjOx|Fotiha to‘yi
+8|272-godak|CbdBTr|Go‘dak
+8|273-gamxorlik-273|m1QBJ0|G‘amxo‘rlik
+8|274-gurur-274|1VSXHF|G‘urur
+8|275-gam|CMOSzL|G‘am
+8|276-giybat|bGqmGn|G‘iybat
+8|277-hurmat-277|TdG1qi|Hurmat
+8|278-hordiq-278|Jr5jGt|Hordiq
+8|279-homiladorlik|UC4KJL|Homiladorlik
+8|280-inson|hHS9Zf|Inson
+8|281-ishonch-281|ZlePjo|Ishonch
+8|283-jasorat|R7pUu4|Jasorat
+8|284-jamiyat-284|A2RiXA|Jamiyat
+8|285-kelin-285|4iIOzz|Kelin
+8|286-kelin-salom-286|WhBCui|Kelin salom
+8|288-kichkintoy|iX1k4j|Kichkintoy
+8|289-katta-oila|AZ4szy|Katta oila
+8|290-kenoyi|LV9E8F|Kenoyi
+8|291-kelishuv-291|nX23la|Kelishuv
+8|292-mehr-292|Ui8yyq|Mehr
+8|295-meros|vfQQgn|Meros
+8|297-masuliyat|18Kvmc|Mas’uliyat
+8|300-munosabat-300|TQ8wE5|Munosabat
+8|301-nabira|xezYus|Nabira
+8|302-nasihat-302|hkvnFm|Nasihat
+8|303-niyat|1hbA7T|Niyat
+8|304-nikoh|V5MSky|Nikoh
+8|305-nikoh-shartnomasi|K2V2CP|Nikoh shartnomasi
+8|306-opa|bherCX|Opa
+8|307-ota-onaga-itoat|jgak1Z|Ota-onaga itoat
+8|308-ona|59odd5|Ona
+8|309-oila-309|jY8UFI|Oila
+8|310-oila-davrasida|Zej5bG|Oila davrasida
+8|312-oilaviy-bayram|zVrX4A|Oilaviy bayram
+8|313-oilaviy-byudjet|NQgLzk|Oilaviy byudjet
+8|314-oilaviy-rishtalar|4YSOhh|Oilaviy rishtalar
+8|316-ota|NPfcHY|Ota
+8|317-ornak-317|qvyoaM|O‘rnak
+8|318-ogil|knAQ6p|O‘g‘il
+8|319-osmir|SEM8tM|o‘smir
+8|321-qarindosh-321|G2FA0o|Qarindosh
+8|322-qaynona|tLvePE|Qaynona
+8|323-qaynota|5FxEdQ|Qaynota
+8|324-qadrdon-324|nOafhZ|Qadrdon
+8|325-qattiqqollik|L57fI9|Qattiqqo‘llik
+8|326-qadr-qimmat|MFRpCJ|Qadr-qimmat
+8|327-qariyalar|A5bSBQ|Qariyalar
+8|328-qadriyatlar|LOvYOd|Qadriyatlar
+8|329-qiz-bola|Lbj7L8|Qiz bola
+8|330-qollab-quvvatlash-330|B2yFKy|Qo‘llab-quvvatlash
+8|331-pochcha|AFPW3Y|Pochcha
+8|333-rozgor-tutish|2D1clG|Ro‘zg‘or tutish
+8|334-rozgor-tebratuvchi|IOLZLr|Ro‘zg‘or tebratuvchi
+8|335-rahmat|1B93aH|Rahmat
+8|336-rafiqa-336|Fty2tP|Rafiqa
+8|337-rohat|0sWQip|Rohat
+8|338-samimiyat|HVJgSu|Samimiyat
+8|339-sogliq|wBxKpU|Sog‘liq
+8|340-sovchi-340|flkGAA|Sovchi
+8|341-sabr-341|oImbdk|Sabr
+8|342-sadoqat-342|faq2ye|Sadoqat
+8|343-singil|zlViPo|Singil
+8|344-toga|BPJ7Cn|Tog‘a
+8|345-tokinlik|JmpwKj|To‘kinlik
+8|346-turmush-ortoq|gSbKZn|Turmush o‘rtoq
+8|347-turmush-qurmoq|6XhRby|Turmush qurmoq
+8|348-tugruq|2iuedM|Tug‘ruq
+8|349-tinchlik-349|sMxpOs|Tinchlik
+8|350-toy-350|Y5Xzc4|To‘y
+8|351-tarbiya-351|LqlnUw|Tarbiya
+8|352-tashvish|hDZmvv|Tashvish
+8|354-uy|LazpkR|Uy
+8|355-uy-bekasi|VbXahR|Uy bekasi
+8|356-urf-odat-356|WqK7t6|Urf-odat
+8|357-vasiylik|yrJp3u|Vasiylik
+8|358-voris|4OGR88|Voris
+8|359-xotira|zqtxHz|Xotira
+8|360-xotin|4oktrg|Xotin
+8|362-xonadon-362|S8Xyoa|Xonadon
+8|363-yaqinlar|zpsBZe|Yaqinlar
+8|364-yaxshilik|Vdgy6t|Yaxshilik
+8|365-yaxshi-niyat|s1A5oF|Yaxshi niyat
+8|366-ziyofat|l2kvyc|Ziyofat
+8|367-zamonaviy-oila|PhJSeG|Zamonaviy oila
+8|368-chaqaloq|97rYPd|Chaqaloq
+8|370-chimildiq|y8qT1Q|Chimildiq
+9|371-tez-tibbiy-yordam|r029wM|Tez tibbiy yordam
+9|372-analiz|frXMbJ|Analiz
+9|373-anesteziya|0JW3Zp|Anesteziya
+9|375-antiseptik|GwmB47|Antiseptik
+9|377-anemiya|rRxpXo|Anemiya
+9|378-allergiya|MZKONp|Allergiya
+9|380-asabiylashmoq|kQ2SIt|Asabiylashmoq
+9|381-asorat|9365yu|Asorat
+9|382-assistent|xai9Xx|Assistent
+9|384-avariya|ZH5Y8p|Avariya
+9|385-bemor|6kSyjL|Bemor
+9|386-bint|5TmteX|Bint
+9|387-bandaj|RwLYlF|Bandaj
+9|388-bemor-kartasi|2rPIK4|Bemor kartasi
+9|389-bemor-kuzatuvchi|WRT7bR|Bemor kuzatuvchi
+9|390-burun-tomchisi|Yf0XfB|Burun tomchisi
+9|391-bolalar-bolimi|Po3wtk|Bolalar bo‘limi
+9|392-bolim|2kKlHe|Bo‘lim
+9|393-davolash|WPa1XX|Davolash
+9|394-diagnostika|LxG6hY|Diagnostika
+9|395-dori|yagqNr|Dori
+9|400-doza|63Nu8i|Doza
+9|402-davolovchi|HC5Usj|Davolovchi
+9|403-doimiy-nazorat|51hNdu|Doimiy nazorat
+9|405-endoskopiya|qgMgpv|Endoskopiya
+9|406-emlash|j3DTJD|Emlash
+9|407-ekspress-test|IPBk2l|Ekspress-test
+9|410-epidemolog|S37M31|Epidemolog
+9|412-erta-tashxis|0cJCs4|Erta tashxis
+9|413-elektron-karta|ckKCIo|Elektron karta
+9|415-eslatma|6WxXYj|Eslatma
+9|416-farmatsevt|qYR9qo|Farmatsevt
+9|417-farmatsevtika|sRdOks|Farmatsevtika
+9|418-falaj|HXt2yz|Falaj
+9|419-fizioterapiya|lLNwt8|Fizioterapiya
+9|420-feldsher|Cl4XPV|Feldsher
+9|421-foydalanish-yoriqnomasi|FI7De1|Foydalanish yo‘riqnomasi
+9|423-gematolog|p48owu|Gematolog
+9|424-ginekolog|gHCTt9|Ginekolog
+9|425-gripp|pwKiYX|Gripp
+9|426-gospital|pim4Vq|Gospital
+9|427-gigiyena|46tS7V|Gigiyena
+9|428-guruhlash|bGjVFT|Guruhlash
+9|430-genetika|vQZGtO|Genetika
+9|431-gormonal-muvozanat|PVAqX0|Gormonal muvozanat
+9|432-glukometr|Pz52IU|Glukometr
+9|433-gospitalizatsiya|tkuyhJ|Gospitalizatsiya
+9|434-hamshira|O3TVNk|Hamshira
+9|435-isitma|4tJHn4|Isitma
+9|436-ilmiy-tadqiqot-markazi|j5amQ8|Ilmiy tadqiqot markazi
+9|437-infeksion|W7zVPD|Infeksion
+9|438-inyeksiya|6g7ke1|Inyeksiya
+9|439-infarkt|nYau3u|Infarkt
+9|440-insult|KRMPUo|Insult
+9|441-immunitet|hvQprP|Immunitet
+9|442-ichki-kasalliklar-bolimi|7MAjeU|Ichki kasalliklar bo‘limi
+9|444-ishtaha|UZzfHO|Ishtaha
+9|445-intensiv|nLhpNj|Intensiv
+9|446-jarroh|lLJnNT|Jarroh
+9|447-jarrohlik|WKcKv0|Jarrohlik
+9|449-jigar|ytzeCF|Jigar
+9|450-jismoniy-mashq|A22Lao|Jismoniy mashq
+9|451-kardiologiya|DRUJKV|Kardiologiya
+9|452-kassa|9AFeqd|Kassa
+9|453-klinika|5ch6Xk|Klinika
+9|454-kuzatuv|9iKFR2|Kuzatuv
+9|455-kasallik|wmrMpJ|Kasallik
+9|456-karantin|yM5ZsO|Karantin
+9|457-kimyoterapiya|FSEzJk|Kimyoterapiya
+9|459-korik|9sVw6w|Ko‘rik
+9|461-laboratoriya|XSFz8M|Laboratoriya
+9|462-laborant|0N4kLT|Laborant
+9|463-lavozim|ktTSOf|Lavozim
+9|465-logoped|6MeHcc|Logoped
+9|466-markaz|GVVjKz|Markaz
+9|467-muolaja|z7ARs0|Muolaja
+9|468-mashgulot|GgCp2a|Mashg‘ulot
+9|469-mikroskop|Rl5IdR|Mikroskop
+9|470-malham|CZjsjI|Malham
+9|471-morg|4HpRhX|Morg
+9|472-mrt|tphGSR|MRT
+9|473-nevrolog|LhKHS3|Nevrolog
+9|474-nefrolog|2C3Pem|Nefrolog
+9|475-nafas-olish|xVGnha|Nafas olish
+9|476-nafas-siqilishi|YqLdSp|Nafas siqilishi
+9|477-narkoz|cVOnjS|Narkoz
+9|478-nogiron|rrRPEO|Nogiron
+9|479-nazorat-479|wToLee|Nazorat
+9|480-operatsiya|N6qX4c|Operatsiya
+9|481-ogriq-qoldiruvchi|W0m1Ne|Og‘riq qoldiruvchi
+9|482-ortoped|HP7vbC|Ortoped
+9|484-organizm|3TChG7|Organizm
+9|485-onkologiya|gpGEeS|Onkologiya
+9|487-patalogiya|rwCMRx|Patalogiya
+9|488-palata|aVEq6B|Palata
+9|489-pediatr|pHCIeh|Pediatr
+9|490-poliklinika|7xFEvV|Poliklinika
+9|491-parhez|26SrCA|Parhez
+9|492-profilaktika|vEJ27K|Profilaktika
+9|493-plastik-jarrohlik|c0RZDE|Plastik jarrohlik
+9|494-psixiatriya|7TIs9d|Psixiatriya
+9|495-qon|QmhY4w|Qon
+9|496-qon-analizi|2CKtL4|Qon analizi
+9|497-qon-bosimi|CNORDD|Qon bosimi
+9|498-qon-guruhi|FH1wIJ|Qon guruhi
+9|500-qon-quyish|TlXJ97|Qon quyish
+9|501-qizilcha|4Iy2P0|Qizilcha
+9|503-reanimatsiya|0RFF81|Reanimatsiya
+9|505-registratura|U5lWP1|Registratura
+9|507-rentgen|5VnNat|Rentgen
+9|508-reabilitatsiya|wCPzz2|Reabilitatsiya
+9|510-saraton|KIFzQz|Saraton
+9|511-shprits|wFnQwG|Shprits
+9|513-shifoxona|j2BhoN|Shifoxona
+9|514-soglomlashtirish|qUpl9Y|Sog‘lomlashtirish
+9|515-sanatoriya|Ze1iSJ|Sanatoriya
+9|516-sanitariya|2iykOv|Sanitariya
+9|517-sariq-kasallik|LYe4sR|Sariq kasallik
+9|518-sogayish|tWYgvC|Sog‘ayish
+9|520-statsionar|nYrxtk|Statsionar
+9|521-steril|z99gHK|Steril
+9|522-terapevt|pga7v7|Terapevt
+9|523-tabib|ejUPnX|Tabib
+9|524-tibbiyot-tabobat|O5QeAc|Tibbiyot, tabobat
+9|525-terapiya|GWdCDN|Terapiya
+9|526-tahlil|LXDhAx|Tahlil
+9|527-tashxis|jRvKT9|Tashxis
+9|528-termometr|hQQLB1|Termometr
+9|529-tiklanish|WomWzj|Tiklanish
+9|530-tibbiyot-xodimi|W6vexN|Tibbiyot xodimi
+9|531-tez-yordam|SYX4ii|Tez yordam
+9|532-tabletka|Qpr5tG|Tabletka
+9|533-tomografiya|1so0Di|Tomografiya
+9|534-urolog|gjMtVL|Urolog
+9|535-uqalash|0zXibD|Uqalash
+9|536-uyqu-buzilishi|NvKILB|Uyqu buzilishi
+9|537-ukol|a32C99|Ukol
+9|538-mushak-orasiga-ukol-qilish|x4BELK|Mushak orasiga ukol qilish
+9|539-tomirga-ukol-qilish|IoMv3h|Tomirga ukol qilish
+9|540-umumiy-terapiya|5DivSs|Umumiy terapiya
+9|541-umurtqa|KXTWFf|Umurtqa
+9|543-vaksina|n9u08u|Vaksina
+9|544-virus|ICEbRI|Virus
+9|545-vitamin|RgiEal|Vitamin
+9|546-venerologiya|esppoq|Venerologiya
+9|548-yuqumli-kasallik|Gnvf6C|Yuqumli kasallik
+9|549-yurak-qon-tomir-kasalliklari|VwMyvP|Yurak-qon tomir kasalliklari
+9|550-yurak-yetishmovchiligi|5yqrav|Yurak yetishmovchiligi
+9|551-yotal|dbkJbe|Yo‘tal
+9|552-yotoq|ZLIzAk|Yotoq
+9|553-zaharlanish|GmWcR8|Zaharlanish
+10|555-atletika|RF7dGa|Atletika
+10|556-antidoping|0h9YPo|Antidoping
+10|557-arqon-tortish|GH9dWF|Arqon tortish
+10|558-armrestling|EVvaPD|Armrestling
+10|559-ayollar-futboli|MQjj48|Ayollar futboli
+10|560-ayol-sportchi|ePpid3|Ayol sportchi
+10|561-aykido|i3hVJz|Aykido
+10|562-aerobika|loq5Sm|Aerobika
+10|563-akrobatika|5ogJZJ|Akrobatika
+10|564-badminton|ScJhGH|Badminton
+10|565-badiiy-gimnastika|aST7Ie|Badiiy gimnastika
+10|566-badiiy-suzish|NZ2wra|Badiiy suzish
+10|567-bahs|6A0Z1O|Bahs
+10|568-basketbol|3ZgByC|Basketbol
+10|569-biatlon|PKdc6n|Biatlon
+10|570-boks|gtIFP1|Boks
+10|571-bouling|Chiix5|Bouling
+10|572-burchak-topi|KEslN6|Burchak to‘pi
+10|573-bellashuv|uJpvQU|Bellashuv
+10|574-beysbol|MagDWl|Beysbol
+10|575-darvozabon|4aOGea|Darvozabon
+10|576-doping|KEaZ7m|Doping
+10|577-drift|YimtCN|Drift
+10|578-dzyudo|pQfNbx|Dzyudo
+10|579-duel|DnQukk|Duel
+10|580-durrang|WnA02y|Durrang
+10|582-erkin-kurash|4F9HVL|Erkin kurash
+10|583-erkak-sportchi|hLOT1C|Erkak sportchi
+10|584-estafeta|w4k0s3|Estafeta
+10|585-eshkak-eshish|37EUTi|Eshkak eshish
+10|586-futbol|AaokRM|Futbol
+10|587-futzal|K2eEtx|Futzal
+10|588-figuralik-uchish|5MONiY|Figuralik uchish
+10|589-final|lmbujw|Final
+10|590-gandbol|XIP0hw|Gandbol
+10|591-gimnastika|NWdUvI|Gimnastika
+10|592-guruh|J6bGFI|Guruh
+10|593-gol|6dyZEw|Gol
+10|594-golf|mNWMhk|Golf
+10|596-galaba|5qOfkO|G‘alaba
+10|597-golib|aWiax3|G‘olib
+10|598-hayajon|Z7MOqj|Hayajon
+10|599-hakam|xLJUNt|Hakam
+10|601-hushtak|xKC5dk|Hushtak
+10|602-himoya|4tc3AG|Himoya
+10|603-hisob-603|j0munz|Hisob
+10|604-instruktor|1JDiff|Instruktor
+10|605-ishtirokchi|wxBSuF|Ishtirokchi
+10|606-jang|qdOvLK|Jang
+10|609-jamoa-609|4hlaK2|Jamoa
+10|610-jamoa-tarkibi|4evc0Y|Jamoa tarkibi
+10|611-jamoa-sardori|EkuZrv|Jamoa sardori
+10|612-karate|OMdovO|Karate
+10|614-kamondan-oq-otish|EAdIyy|Kamondan o‘q otish
+10|615-kross|BjNL6V|Kross
+10|616-kriket|PRd1X2|Kriket
+10|618-kurashmoq|i2bqKv|Kurashmoq
+10|620-konkida-poyga|3I4dBG|Konkida poyga
+10|621-kort|p3ryjw|Kort
+10|622-korsatkich|BIit76|Ko‘rsatkich
+10|623-kopkari-623|UWXo6i|Ko‘pkari
+10|624-kibersport|5FexLX|Kibersport
+10|625-liga|GZP72e|Liga
+10|626-litsenziya|2fdQhZ|Litsenziya
+10|627-mototsikl-627|1EhG5R|Mototsikl
+10|628-motosport|2zLGps|Motosport
+10|629-marafon|9cbksf|Marafon
+10|631-mashq-dasturi|2sBhi1|Mashq dasturi
+10|632-maglubiyat|HXGeDE|Mag‘lubiyat
+10|633-maydon|17sEPH|Maydon
+10|634-medal|dNUqKe|Medal
+10|635-miltiqdan-otish|CeW4ky|Miltiqdan otish
+10|636-murabbiy|QntMhL|Murabbiy
+10|637-musobaqa|bBV4Rd|Musobaqa
+10|639-natija|Ut59RN|Natija
+10|640-nishon|vdczMf|Nishon
+10|641-norma|mvToiH|Norma
+10|642-normativ|U34rlN|Normativ
+10|643-nokaut|7VoTz6|Nokaut
+10|644-ot-sporti|rDCmXw|Ot sporti
+10|645-olimpiada|83bj2y|Olimpiada
+10|646-olimpiya-shiori|Jqckt0|Olimpiya shiori
+10|647-ochiq-chempionat|KhXFDp|Ochiq chempionat
+10|648-ogir-atletika|WrfNQe|Og‘ir atletika
+10|649-oyin-649|4WAjXd|O‘yin
+10|650-oyinga-tushish|smqnt4|O‘yinga tushish
+10|651-oyinchi|JL4PnJ|O‘yinchi
+10|652-oyin-vaqti|2hDm8B|O‘yin vaqti
+10|653-pas|HSLbcF|Pas
+10|654-paralimpiya|LOX9x1|Paralimpiya
+10|655-poyga|WiKOxI|Poyga
+10|656-pauerlifting|6TMtVy|Pauerlifting
+10|658-press-konferensiya|HaEF05|Press-konferensiya
+10|659-qatnashchi|R56YP8|Qatnashchi
+10|660-qoida|q8yZyI|Qoida
+10|661-qizil-chiziq|ZTHOpk|Qizil chiziq
+10|662-qilichbozlik|SRlXv8|Qilichbozlik
+10|663-qoshimcha-vaqt|2QWzTs|Qo‘shimcha vaqt
+10|664-raketka|djhuuW|Raketka
+10|665-ralli|CmvNrg|Ralli
+10|666-raqobatlashish|84mVA2|Raqobatlashish
+10|667-raqib|FMgIXL|Raqib
+10|668-rekord|YumeOz|Rekord
+10|669-regbi|vYhiUJ|Regbi
+10|671-ring|xiDcOd|Ring
+10|672-revansh|cAIvCk|Revansh
+10|673-saralash-bosqichi|ip10ZU|Saralash bosqichi
+10|675-statistika|xRsmIU|Statistika
+10|677-start|0HgPkM|Start
+10|678-sport-sharhlovchisi|8GcxkG|Sport sharhlovchisi
+10|679-sport|2k04jF|Sport
+10|680-sportchi-680|4D7OLe|Sportchi
+10|681-sport-turlari|JEJXlr|Sport turlari
+10|682-sovrin|PE2VtS|Sovrin
+10|683-soglom-turmush-tarzi|xCcqEC|Sog‘lom turmush tarzi
+10|684-sohil-voleyboli|00I0Ec|Sohil voleyboli
+10|685-sprint|sat1ta|Sprint
+10|686-stol-tennisi|WmSSMn|Stol tennisi
+10|687-sportchi-687|DqglTs|Sportchi
+10|688-snoubord|q9XD7Q|Snoubord
+10|689-suv-sporti|NYjUlC|Suv sporti
+10|690-suv-polosi|GYYbhx|Suv polosi
+10|691-suzish|ZBqJsP|Suzish
+10|692-suvga-sakrash|Rp4QO8|Suvga sakrash
+10|693-surdlimpiya-oyinlari|GlpaTA|Surdlimpiya o‘yinlari
+10|695-tafsilotlar|fSuIoG|Tafsilotlar
+10|696-taym|R7xi5k|Taym
+10|697-taekvondo|yT61oo|Taekvondo
+10|698-taktika|PEfPg4|Taktika
+10|699-tayyorgarlik|eiXknp|Tayyorgarlik
+10|700-taqdimot|BJKlwt|Taqdimot
+10|702-tezlik-702|Yo8c95|Tezlik
+10|703-tirishqoqlik|MSma6p|Tirishqoqlik
+10|705-transfer|NQzCBH|Transfer
+10|707-tog-sporti|v5VEgL|Tog‘ sporti
+10|708-tog-changisi|1uVy8Z|Tog‘ chang‘isi
+10|709-tosh-kotarish|Z5a2so|Tosh ko‘tarish
+10|710-turnir|71C2ed|Turnir
+10|711-uloqtirish|NNd455|Uloqtirish
+10|713-ustunlik-713|UHsdml|Ustunlik
+10|714-velosiped-714|m3qSRT|Velosiped
+10|716-voleybol|QqzuHY|Voleybol
+10|717-xokkey|XbDIaU|Xokkey
+10|718-xalq-oyinlari|OvathW|Xalq o‘yinlari
+10|719-yengil-atletika|LeQHSt|Yengil atletika
+10|720-yozgi-sport|bhrPv6|Yozgi sport
+10|721-zarba|0tEvDL|Zarba
+10|722-zarba-beruvchi|SVqfdA|Zarba beruvchi
+10|723-zamonaviy-sport|qcmce3|Zamonaviy sport
+10|724-yarim-final|ngJMwp|Yarim final
+10|725-yugurish|c5VymG|Yugurish
+10|726-yutuq|Qx8j0u|Yutuq
+10|727-yutish|0hDWZz|Yutish
+10|729-yunon-rum-kurashi|ZYgI26|Yunon-rum kurashi
+10|730-zaxiraga-chiqmoq|1QOqaq|Zaxiraga chiqmoq
+10|731-chavandozlik|DJb0fO|Chavandozlik
+10|732-changida-yugurish|Z3Pbr9|Chang‘ida yugurish
+10|733-shaxmat|vjGNxT|Shaxmat
+10|734-shashka|gVPwCw|Shashka
+10|735-chorak-final|PXJyZo|Chorak final
+11|737-ayollar-daftari|kFDBDT|Ayollar daftari
+11|738-ahil|lSitzW|Ahil
+11|739-aholi|EDISHQ|Aholi
+11|740-ayollar-qomitasi|NTr1CX|Ayollar qo‘mitasi
+11|741-ayvon|FahTWC|Ayvon
+11|742-adolat-742|9yWHXi|Adolat
+11|743-ariq|B7Y0PY|Ariq
+11|744-bagrikenglik|P0Vn1n|Bag‘rikenglik
+11|745-barqarorlik|Fn31q5|Barqarorlik
+11|746-baraka|KnzsTS|Baraka
+11|747-birlashuv|vabVtX|Birlashuv
+11|748-birdamlik|DS2u24|Birdamlik
+11|749-bolalik|zexJuy|Bolalik
+11|750-boshqaruv|Aa70Bt|Boshqaruv
+11|751-bog|v2SopK|Bog‘
+11|752-bozor-752|ZBnYYt|Bozor
+11|753-bolalar-maydonchasi|vtAdhP|Bolalar maydonchasi
+11|754-davra-754|jxVxjG|Davra
+11|755-dala|Qe3MOr|Dala
+11|756-dala-dokoni|PMdV2j|Dala do‘koni
+11|757-dasturxon-757|ELnZWW|Dasturxon
+11|758-dostlik-758|BgKOmr|Do‘stlik
+11|759-darvoza|3mO8r2|Darvoza
+11|760-darddosh|IkEO3T|Darddosh
+11|761-duo-761|iOjzwe|Duo
+11|762-ehtirom-762|YEpgBA|Ehtirom
+11|763-esonlik-763|wecPd3|Esonlik
+11|764-etibor-764|cDjWXt|E’tibor
+11|765-etiqod-765|AGqbw8|E’tiqod
+11|766-erkinlik|iB8pdS|Erkinlik
+11|767-faol|lDpDuO|Faol
+11|768-ferma|COH5lG|Ferma
+11|769-fidokorlik|mX2l7z|Fidokorlik
+11|770-fikr-almashish-770|2pilN4|Fikr almashish
+11|772-fuqaro|Id9miY|Fuqaro
+11|773-gamxorlik-773|SnjVTk|G‘amxo‘rlik
+11|774-garov|7DRcO8|Garov
+11|775-gozal-muhit|Z297aS|Go‘zal muhit
+11|776-guzar|8ro1cj|Guzar
+11|777-gurur-777|FTjt1b|G‘urur
+11|778-hashar-778|LrVWFE|Hashar
+11|779-hurmat-779|2bwmpC|Hurmat
+11|780-hudud|wug2wL|Hudud
+11|781-hamjihatlik|XX949F|Hamjihatlik
+11|782-hordiq-782|8c85EN|Hordiq
+11|785-ibrat-785|6SVJMK|Ibrat
+11|786-ishtirok|SwEVYB|Ishtirok
+11|787-ijodkorlik|XVCFmy|Ijodkorlik
+11|788-ijtimoiy-xodim|ZQiT4B|Ijtimoiy xodim
+11|789-jamoa-789|9Ksdt8|Jamoa
+11|790-jamiyat-790|egn7cD|Jamiyat
+11|791-javobgarlik-791|VZboXB|Javobgarlik
+11|793-katta-kichik|IEOP75|Katta-kichik
+11|794-kam-taminlangan-oila|DVoTcE|Kam ta’minlangan oila
+11|795-kattalarga-hurmat|3tbkgd|Kattalarga hurmat
+11|796-kengash|vERbUy|Kengash
+11|797-keksalar|d9WUQ6|Keksalar
+11|798-komak-798|a7jJEL|Ko‘mak
+11|799-kop-qavatli-uy|AjdRar|Ko‘p qavatli uy
+11|800-kongilli|POBmM8|Ko‘ngilli
+11|801-kocha|HHFJrF|Ko‘cha
+11|802-labbay|PUA57s|Labbay
+11|803-loyiha|9gshCV|Loyiha
+11|804-loy-gishtli-uy|qwnzbN|Loy g‘ishtli uy
+11|805-manzil-805|oBv1Lm|Manzil
+11|806-mamuriy-javobgarlik|HvLFfi|Ma’muriy javobgarlik
+11|807-mahalla-807|waNRK6|Mahalla
+11|808-mahalla-raisi|fbcHfx|Mahalla raisi
+11|809-mahalla-oqsoqoli|zCUCYL|Mahalla oqsoqoli
+11|810-mahalla-yettiligi|XYn10g|Mahalla yettiligi
+11|811-maslahatgoy|MdTMpq|Maslahatgo‘y
+11|812-mahalla-kengashi|DzMEeH|Mahalla kengashi
+11|813-manaviyat-813|si6Fom|Ma’naviyat
+11|814-madaniy-tadbir|QQWdAW|Madaniy tadbir
+11|815-marosim|EcacAS|Marosim
+11|816-maslahat|cwloNd|Maslahat
+11|817-masjid|bv2T22|Masjid
+11|818-mehr-818|cun6r0|Mehr
+11|819-mehr-oqibat|7FSzvI|Mehr-oqibat
+11|820-mehnatsevarlik|DwQi6e|Mehnatsevarlik
+11|821-mehmondorchilik|aIULeP|Mehmondorchilik
+11|822-moddiy-yordam|UqfBM3|Moddiy yordam
+11|823-muhtoj-oila|ngalgD|Muhtoj oila
+11|824-navbat-824|D26evq|Navbat
+11|825-nahor-oshi|ChEsGz|Nahor oshi
+11|826-novvoyxona|MFWQbQ|Novvoyxona
+11|827-navroz-sayli|41UM5i|Navro‘z sayli
+11|828-ozaro-yordam|hLk59c|O‘zaro yordam
+11|829-oila-829|ZtmoFG|Oila
+11|830-obodlik|6ng2Rf|Obodlik
+11|831-obodonlashtirish|9fmn14|Obodonlashtirish
+11|832-ornak-832|oP1437|O‘rnak
+11|833-ortoqlik|FiEmVo|O‘rtoqlik
+11|834-oyin-834|5czkdj|O‘yin
+11|835-peshqadam|MM1b3s|Peshqadam
+11|836-piyoda-yurish|OJB1tf|Piyoda yurish
+11|837-pichoq-charxlash|DPU3bw|Pichoq charxlash
+11|838-profilaktika-inspektori|6ZHVUu|Profilaktika inspektori
+11|839-qadrdon-839|YaitED|Qadrdon
+11|840-qarindosh-urug|kNSkAo|Qarindosh-urug‘
+11|842-qoshni|NVVdV5|Qo‘shni
+11|843-qurilish|Tk3qps|Qurilish
+11|844-qishloq|4NNisG|Qishloq
+11|845-rais|1hIB1n|Rais
+11|846-rivojlanish-846|O0q6RC|Rivojlanish
+11|847-ruxsat|ghEzoe|Ruxsat
+11|848-rayhon-hidi|wTkRAC|Rayhon hidi
+11|849-saxovat-849|idzg25|Saxovat
+11|850-sadoqat-850|ORHtU2|Sadoqat
+11|851-salomlashish-851|e8vI19|Salomlashish
+11|852-suhbat|BnNg29|Suhbat
+11|853-sayl-853|9CUGaD|Sayl
+11|854-sabr-854|I974IQ|Sabr
+11|855-soy|kWJdaG|Soy
+11|856-soliq-xodimi|Dt0Xjs|Soliq xodimi
+11|857-sport-maydonchasi|YFRh09|Sport maydonchasi
+11|858-tadbir|SnH6TS|Tadbir
+11|859-taraqqiyot|6u1zDi|Taraqqiyot
+11|860-tashrif-860|O4sEOB|Tashrif
+11|861-tashkiliy-ishlar|3O2lYq|Tashkiliy ishlar
+11|862-temir-daftar|UUQZrk|Temir daftar
+11|863-tinchlik-863|b19QfG|Tinchlik
+11|864-turar-joy-majmuasi|lTfWUs|Turar joy majmuasi
+11|865-tozalik|BIbM59|Tozalik
+11|867-toy-867|S1bk0G|To‘y
+11|868-uy-joy|CcGusj|Uy-joy
+11|869-ustuvorlik|7RJkUj|Ustuvorlik
+11|870-uzviylik|7x6xy3|Uzviylik
+11|871-uygunlik|njmOsB|Uyg‘unlik
+11|872-xayriya|6b40tQ|Xayriya
+11|873-xonadon-873|Ml8zW5|Xonadon
+11|874-xotin-qizlar-faoli|80I9tG|Xotin-qizlar faoli
+11|875-yoshlar-daftari|mJbSop|Yoshlar daftari
+11|876-yoshlar-yetakchisi|WTnQaA|Yoshlar yetakchisi
+11|877-yordam|4oXP4X|Yordam
+11|878-yashash-manzili|j8h0yS|Yashash manzili
+11|879-yigin-879|eCsVjI|Yig‘in
+11|880-choyxona-880|GFuzhG|Choyxona
+11|882-shahar|7aMhyl|Shahar
+11|883-shiypon|CRcGeX|Shiypon
+12|884-achchiq-chuchuk|fayDrb|Achchiq-chuchuk
+12|885-ayron|rQjVHB|Ayron
+12|886-atala|V8kN07|Atala
+12|888-barak|dWha2h|Barak
+12|889-botqa|Id193b|Bo‘tqa
+12|890-bogirsoq|nzGfpC|Bo‘g‘irsoq
+12|891-beshbarmoq|m4zi9g|Beshbarmoq
+12|892-bedana-kabob|dzawOO|Bedana kabob
+12|893-behi-murabbo|7eg7Mh|Behi murabbo
+12|894-bichak|tWnPN3|Bichak
+12|895-damlama-choy|tOXyPb|Damlama choy
+12|896-dasturxon-896|kFytUc|Dasturxon
+12|897-dolma|sHtTLg|Do‘lma
+12|898-dimlama|mZ7SEI|Dimlama
+12|899-dovcha|dElTKa|Dovcha
+12|900-dumba|Waw9Bu|Dumba
+12|901-dudlangan-gosht|T5Eu0t|Dudlangan go‘sht
+12|902-ezilgan-noxat-shorva|WdeO1v|Ezilgan no‘xat sho‘rva
+12|903-gumma|Ds8hdh|Gumma
+12|904-goja|kbvi5G|Go‘ja
+12|905-goshtli-patir|xC4Fjw|Go‘shtli patir
+12|906-halim|f3znM9|Halim
+12|907-hashtak|D4644q|Hashtak
+12|908-hasip|rt0EE8|Hasip
+12|909-hamir-hasip|pKJVd8|Hamir hasip
+12|910-ismaloqli-somsa|WIQO8e|Ismaloqli somsa
+12|912-jarkob|4GIgkf|Jarkob
+12|913-jigar-qovurma|G10mL0|Jigar qovurma
+12|914-jizzax-somsa|cVR8GH|Jizzax somsa
+12|915-jizza|l1HBCx|Jizza
+12|916-kabob|kUZhq1|Kabob
+12|917-kalla-pocha|KMrTTg|Kalla pocha
+12|919-karam-dolma|DuUhtf|Karam do‘lma
+12|920-kartoshka-somsa|VkScWI|Kartoshka somsa
+12|921-kok-chuchvara|g2jESg|Ko‘k chuchvara
+12|922-kok-somsa|TitGRr|Ko‘k somsa
+12|923-kashnich|EwteBN|Kashnich
+12|924-kulcha|earLR3|Kulcha
+12|925-koza-shorva|Q42Ho6|Ko‘za sho‘rva
+12|926-lagmon|0AfIb6|Lag‘mon
+12|927-lavlagi-salat|ZS9XzE|Lavlagi salat
+12|928-lazzatli-qayla|3bAS3F|Lazzatli qayla
+12|929-lagan|XkvRBU|Lagan
+12|930-manti|4i5Ibx|Manti
+12|931-manpar|qi8wjB|Manpar
+12|932-mastava|rBlLvp|Mastava
+12|933-moshkichiri|wW8GeK|Moshkichiri
+12|934-moshxorda|ENzHKY|Moshxo‘rda
+12|935-moshura|5tedlK|Moshura
+12|937-murabbo|K7upOI|Murabbo
+12|938-milliy-oshxona|MPFi4F|Milliy oshxona
+12|939-non-939|debTlm|Non
+12|940-non-kabob|oOr4wS|Non kabob
+12|941-norin|UkHQXQ|Norin
+12|942-novvot|VNT2vQ|Novvot
+12|943-noxat-shorva|oXVffX|No‘xat sho‘rva
+12|944-noxatli-palov|baBpAu|No‘xatli palov
+12|945-nisholda|vVgSwX|Nisholda
+12|946-nahor-osh|8BPtjp|Nahor osh
+12|948-obi-non|4mQq2Y|Obi non
+12|950-pashmak|wB7RQe|Pashmak
+12|951-patir-951|sQqzoh|Patir
+12|952-qatiq-952|uEy6n2|Qatiq
+12|953-qatlama-953|JOSclg|Qatlama
+12|954-qaymoq|2bQdT6|Qaymoq
+12|956-quymoq|j5wegT|Quymoq
+12|957-qatlama-957|Qje7nr|Qatlama
+12|958-qand-958|LRSDxi|Qand
+12|959-qaynatma-shorva|KmjV9r|Qaynatma sho‘rva
+12|960-qayla|0leKDu|Qayla
+12|961-qazi|mmFjlf|Qazi
+12|962-qarta|Um1Tir|Qarta
+12|963-qovurma-shorva|iw4o5B|Qovurma sho‘rva
+12|964-qovurilgan-baliq|212KQd|Qovurilgan baliq
+12|967-qimiz|DML7rV|Qimiz
+12|968-qurt|QxSknE|Qurt
+12|969-qurutob|USwuaj|Qurutob
+12|971-quyuq-taom|A24pMu|Quyuq taom
+12|972-qovurdoq|zpb13c|Qovurdoq
+12|973-rayhon|DAuDdt|Rayhon
+12|974-rezavor|fAuhwk|Rezavor
+12|976-suzma|U2qTel|Suzma
+12|977-sumalak-977|gpjiJl|Sumalak
+12|978-suyuq-taom|KPMNx5|Suyuq taom
+12|979-tandir-979|YpLZ0M|Tandir
+12|980-tandir-goshti|MEHOjX|Tandir go‘shti
+12|981-tandir-somsa|WfSr5w|Tandir somsa
+12|982-tuxum-qovurma|QbGfEt|Tuxum qovurma
+12|984-uzum-murabbo|PL5ua6|Uzum murabbo
+12|985-uzum-sirkasi|YXJchh|Uzum sirkasi
+12|986-varaqi|AeOzmd|Varaqi
+12|987-xorda|xXZ5ME|Xo‘rda
+12|988-xorozqand|rJAyQM|Xo‘rozqand
+12|990-xolvaytar|VWzn2B|Xolvaytar
+12|991-xolva|voyhnv|Xolva
+12|993-zira|SYF2Ks|Zira
+12|994-ziravor|02v0tz|Ziravor
+12|995-zigir-osh|strbT8|Zig‘ir osh
+12|996-ochoq-oshi|mcoDbr|O‘choq oshi
+12|997-orama-997|VFadaC|O‘rama
+12|998-ordak-goshti|cLclef|O‘rdak go‘shti
+12|999-shavla|c290Az|Shavla
+12|1001-sharbat|20Kuvo|Sharbat
+12|1002-shirchoy|Muwa07|Shirchoy
+12|1003-shirmoy-non|VPpzCB|Shirmoy non
+12|1004-shakarob|xXFzHm|Shakarob
+12|1005-shivit-oshi|g4KAeS|Shivit oshi
+12|1009-chakchak|S77Oe4|Chakchak
+12|1010-chalpak|lU28dH|Chalpak
+13|1011-aeroport|mLfuGq|Aeroport
+13|1012-akkumulyator|tvxSLd|Akkumulyator
+13|1013-avariyaviy-vaziyat|CN2p1C|Avariyaviy vaziyat
+13|1014-aerodrom|HGHDcy|Aerodrom
+13|1015-aviachipta|ML93XW|Aviachipta
+13|1016-aviareys|WDoOla|Aviareys
+13|1017-avtomatlashtirish|j2VeGK|Avtomatlashtirish
+13|1018-avtomobil|smCo6y|Avtomobil
+13|1019-avtomobil-inspeksiyasi|x2q9k1|Avtomobil inspeksiyasi
+13|1020-avtomobil-yoli|mfBqSw|Avtomobil yo‘li
+13|1021-avtotransport|fv6M3Q|Avtotransport
+13|1022-avtoturargoh|Jw3PQj|Avtoturargoh
+13|1023-avtobus|k3LN4I|Avtobus
+13|1024-avtovokzal|sIO7AG|Avtovokzal
+13|1025-bagaj|zfNThI|Bagaj
+13|1026-beton|rzik8g|Beton
+13|1027-belgilar|KbNmIC|Belgilar
+13|1028-bekat|5cyNxR|Bekat
+13|1029-chipta|QjAmF3|Chipta
+13|1030-chiptaxona|bnxFzE|Chiptaxona
+13|1031-daryo-transporti|I0BF6i|Daryo transporti
+13|1032-dengiz-transporti|pIxowZ|Dengiz transporti
+13|1034-dvigatel|Szpvtw|Dvigatel
+13|1035-ekskavator|FBzesb|Ekskavator
+13|1036-eko-transport|nM362e|Eko-transport
+13|1037-elektron-chipta|sUVVNh|Elektron chipta
+13|1038-elektromobil|pbfxr1|Elektromobil
+13|1039-elektroskuter|utatle|Elektroskuter
+13|1040-fara|Q3TR32|Fara
+13|1041-garaj|3b1jl4|Garaj
+13|1042-gaz|XNB8tc|Gaz
+13|1043-gaz-balon|5jQHIE|Gaz-balon
+13|1044-gibrid-mashina|WRHWQW|Gibrid mashina
+13|1045-gps|lN15nr|GPS
+13|1046-harakat|BiFueL|Harakat
+13|1047-harbiy-transport|A3ciJ7|Harbiy transport
+13|1048-haydovchi|aVwxof|Haydovchi
+13|1049-haydovchisiz-avtomobil|q1nxz7|Haydovchisiz avtomobil
+13|1050-havo-transporti|5Ulf50|Havo transporti
+13|1051-ijaraga-olish|OePMOL|Ijaraga olish
+13|1052-jonatma|Zn77rk|Jo‘natma
+13|1053-jamoat-transporti|7NDWyF|Jamoat transporti
+13|1054-jarima-1054|FJAqv6|Jarima
+13|1055-karvon|YlE7Wi|Karvon
+13|1056-kapot|BDG62D|Kapot
+13|1057-kema|Fl15SU|Kema
+13|1058-kran|fh58gp|Kran
+13|1059-krossover|aRfaj1|Krossover
+13|1060-kruiz|I6zCxp|Kruiz
+13|1061-logistika|QL7FrQ|Logistika
+13|1062-magistral|sJjlPh|Magistral
+13|1063-manzil-1063|6AkHZc|Manzil
+13|1064-mashina|9FIRm5|Mashina
+13|1065-maxsus-transport|0guEoZ|Maxsus transport
+13|1066-metan|3voMQZ|Metan
+13|1067-metro|k3pLV4|Metro
+13|1068-metro-bekati|N51eMf|Metro bekati
+13|1069-mikroavtobus|fkDRd5|Mikroavtobus
+13|1070-miniven|0j4wOw|Miniven
+13|1071-mobil-ilova|yI0xEY|Mobil ilova
+13|1072-mototsikl-1072|e7H9nz|Mototsikl
+13|1073-motor|DWqPbn|Motor
+13|1074-moy|4buXeJ|Moy
+13|1075-narx-1075|pNA3I7|Narx
+13|1076-navigatsiya|EB3wgv|Navigatsiya
+13|1077-ot-arava|IpC8g7|Ot-arava
+13|1078-parom|BdYVRr|Parom
+13|1079-parovoz|jCkayS|Parovoz
+13|1080-parus|KntbZg|Parus
+13|1081-parvoz|rnkK7m|Parvoz
+13|1082-pedal|Z4VRDN|Pedal
+13|1083-piyoda|cj8Pbh|Piyoda
+13|1084-piyodalar-otish-yolakchasi|F0plVe|Piyodalar o‘tish yo‘lakchasi
+13|1086-pochta-mashinasi|lqqZyp|Pochta mashinasi
+13|1087-propan|lfJPxs|Propan
+13|1088-poyezd|n2TOWp|Poyezd
+13|1089-port|DTDjSl|Port
+13|1090-qayiq|sDuqCN|Qayiq
+13|1091-qoshimcha-gildirak|oJFcYy|Qo‘shimcha g‘ildirak
+13|1092-radar|RvE6t6|Radar
+13|1093-reys|Uppv9Q|Reys
+13|1094-rul|R7hH4t|Rul
+13|1095-ruxsat-etilgan-tezlik|vlYMUP|Ruxsat etilgan tezlik
+13|1096-ruxsatnoma-1096|h5TEl2|Ruxsatnoma
+13|1098-samolyot|6wzv3k|Samolyot
+13|1099-shaxsiy-avtomobil|YJIgNp|Shaxsiy avtomobil
+13|1100-shina|vHtjIq|Shina
+13|1101-signal|h8hBig|Signal
+13|1102-skuter|o60m9T|Skuter
+13|1103-stansiya|8g3Jkx|Stansiya
+13|1104-svetofor|KtsmLw|Svetofor
+13|1105-tamirlash|GpooYE|Ta’mirlash
+13|1106-tarif|EONmDV|Tarif
+13|1107-tashuvchi|3Rzmax|Tashuvchi
+13|1108-taksi|9M1cPb|Taksi
+13|1109-taksi-chaqirish|OJjyCQ|Taksi chaqirish
+13|1110-tez-yordam-mashinasi|kgrwYk|Tez yordam mashinasi
+13|1111-tezlik-1111|Gpz7X8|Tezlik
+13|1112-tezlik-cheklovi|l5maI3|Tezlik cheklovi
+13|1113-temir-yol|uaWjhO|Temir yo‘l
+13|1114-texnik-xizmat|uWMp6o|Texnik xizmat
+13|1115-texnik-korik|0llHGS|Texnik ko‘rik
+13|1116-texpasport|DN808E|Texpasport
+13|1117-tirbandlik|XY9kdH|Tirbandlik
+13|1118-tramvay|n0klWY|Tramvay
+13|1119-traktor|UUCmrc|Traktor
+13|1120-trolleybus|1sy83M|Trolleybus
+13|1121-tormoz|reGA28|Tormoz
+13|1122-tortish|gXykuZ|Tortish
+13|1123-transport|VszY0h|Transport
+13|1124-transport-vositasi|qry7wn|Transport vositasi
+13|1125-uchish|54BPP1|Uchish
+13|1127-ustunlik-1127|3cOJeY|Ustunlik
+13|1128-vagon|9QXpRj|Vagon
+13|1129-velosiped-1129|ROGSUg|Velosiped
+13|1130-vertolyot|J6hPQX|Vertolyot
+13|1131-yer-ostidan-otish-joyi|ZD7Pil|Yer ostidan o‘tish joyi
+13|1132-yer-ustidan-otish-joyi|HmB4jy|Yer ustidan o‘tish joyi
+13|1133-yer-usti-koprik|ccbJg2|Yer usti ko‘prik
+13|1134-yuk-tashish|jMCswc|Yuk tashish
+13|1135-yuk-vagon|nTrBez|Yuk vagon
+13|1136-yolsoz-texnika|Es0zsa|Yo‘lsoz texnika
+13|1138-yhxx|UjH47j|YHXX
+13|1139-zanjir|4XKdxC|Zanjir
+13|1140-zona|zTB5lW|Zona
+13|1141-ot-ochirish-mashinasi|zNGmOJ|O‘t o‘chirish mashinasi
+13|1142-gildirak|qydc6b|G‘ildirak
+13|1143-shlagbaum|p5HDIa|Shlagbaum
+13|1144-chorraha|bJZWl2|Chorraha
+14|1145-adab|fWyWig|Adab
+14|1146-alla|h997qg|Alla
+14|1147-andisha|RKfTiy|Andisha
+14|1148-afsona|Jh1Rse|Afsona
+14|1149-alpomish|PJSUtd|Alpomish
+14|1150-adras|ent0e7|Adras
+14|1151-anana-1151|D8iSOQ|An’ana
+14|1152-andijon-polkasi|VFKKRW|Andijon polkasi
+14|1153-ashula|9ZsYic|Ashula
+14|1154-atlas|YLel3Q|Atlas
+14|1155-askiya|lUJa14|Askiya
+14|1156-beshik-1156|Q9cxNo|Beshik
+14|1157-beshik-toy|l4iqLs|Beshik to‘y
+14|1158-dasturxon-1158|upkpDM|Dasturxon
+14|1159-dafn|Cd52ws|Dafn
+14|1160-duo-1160|Fn3CWC|Duo
+14|1161-doppi|sRsstL|Do‘ppi
+14|1162-doppidozlik|0JMwlQ|Do‘ppido‘zlik
+14|1163-doston|nLSvrl|Doston
+14|1164-doira|uMHHEW|Doira
+14|1165-dorboz|wgzcjR|Dorboz
+14|1166-dutor|BXLMe9|Dutor
+14|1167-duradgorlik|jTNoO2|Duradgorlik
+14|1168-etiqod-1168|TnIFO3|E’tiqod
+14|1169-ertak|Kz0oBP|Ertak
+14|1170-esonlik-1170|c8WaDR|Esonlik
+14|1171-ezgulik|rCghUF|Ezgulik
+14|1172-ehtirom-1172|YB8sim|Ehtirom
+14|1173-ehson|KDUVxv|Ehson
+14|1174-fotiha|OlzprY|Fotiha
+14|1175-fidoyilik-1175|0pYri3|Fidoyilik
+14|1176-gap|qtwF6g|Gap
+14|1177-gilamdozlik|3NvyyA|Gilamdo‘zlik
+14|1178-gamxorlik-1178|fkRt8Q|G‘amxo‘rlik
+14|1179-gazal|bDg5BP|G‘azal
+14|1180-galla-bayrami|wk0rQk|G‘alla bayrami
+14|1181-gurur-1181|FA0rRh|G‘urur
+14|1182-hashar-1182|ktbb5Y|Hashar
+14|1183-hurmat-1183|LFqtpw|Hurmat
+14|1184-hayo|ofrnB6|Hayo
+14|1185-hunar|uuBKji|Hunar
+14|1186-halol|B7qiNW|Halol
+14|1187-himmat|jYfFOa|Himmat
+14|1188-ibrat-1188|Xmq401|Ibrat
+14|1189-iffat|GbtkCX|Iffat
+14|1190-ilm|0emjgG|Ilm
+14|1191-ijod|dkWd3R|Ijod
+14|1192-iftor|hFGqEx|Iftor
+14|1193-insof|uZJz2y|Insof
+14|1194-isiriq|36atU1|Isiriq
+14|1195-janoza|QBsf7D|Janoza
+14|1196-jamiyat-1196|5qvaYH|Jamiyat
+14|1197-kashta|sLan3n|Kashta
+14|1198-kamzul|GJsvq0|Kamzul
+14|1200-kelin-1200|bEXYg0|Kelin
+14|1201-kuyov|oi3Roz|Kuyov
+14|1202-kelin-salom-1202|IFPMpO|Kelin salom
+14|1203-korpa|3vE1I6|Ko‘rpa
+14|1204-kopkari-1204|fD9uFM|Ko‘pkari
+14|1205-kinoya|W39Fm8|Kinoya
+14|1206-kurash|dDE9Jy|Kurash
+14|1207-kulolchilik|CLyEjV|Kulolchilik
+14|1208-karnay-surnay|acR8to|Karnay-surnay
+14|1210-latifa|11AoVf|Latifa
+14|1211-lazgi|UG4vH7|Lazgi
+14|1212-likopcha|688KdR|Likopcha
+14|1213-madaniyat|zb2mdo|Madaniyat
+14|1214-mahalla-1214|4nwIvV|Mahalla
+14|1215-manaviyat-1215|xOT3wp|Ma’naviyat
+14|1216-maqom|eW3UNa|Maqom
+14|1217-maqol|eqGjJv|Maqol
+14|1218-mehr-1218|tbnkRT|Mehr
+14|1219-motam|eCrsP4|Motam
+14|1220-navroz|eHQclq|Navro‘z
+14|1221-namuna|7h6XJK|Na’muna
+14|1222-naqqoshlik|3Gw0V4|Naqqoshlik
+14|1223-nasihat-1223|qmOKbk|Nasihat
+14|1224-non-1224|aSTfoD|Non
+14|1225-nigoh|PVfdwC|Nigoh
+14|1226-omin|YMq8rk|Omin
+14|1227-ozlik|rB92o5|O‘zlik
+14|1228-ozaro-hurmat|pwjCHZ|O‘zaro hurmat
+14|1229-osma|hgk2L1|O‘sma
+14|1230-palov|2ums9K|Palov
+14|1231-patir-1231|CePL8n|Patir
+14|1232-pishiriq-1232|3JQrYS|Pishiriq
+14|1233-poyondoz|kHgXbL|Poyondoz
+14|1234-piyola|GeX37t|Piyola
+14|1235-qadriyat|vs1C1J|Qadriyat
+14|1236-qarindosh-1236|UtncxD|Qarindosh
+14|1237-qiz-oshi|EGFcX4|Qiz oshi
+14|1238-qozon-1238|9OPcNG|Qozon
+14|1239-qogirchoq|hO8LIB|Qo‘g‘irchoq
+14|1240-qurbonlik|WE1JtB|Qurbonlik
+14|1241-raqs|wdtkeM|Raqs
+14|1242-rivoyat|K1gMaH|Rivoyat
+14|1243-roza|gQ8ptU|Ro‘za
+14|1244-ramazon-oyi|QMt4XX|Ramazon oyi
+14|1245-rishta|25cmQK|Rishta
+14|1246-rivojlanish-1246|8Bz67y|Rivojlanish
+14|1247-saxovat-1247|54XATD|Saxovat
+14|1249-sadaqa|LlOweA|Sadaqa
+14|1250-sadoqat-1250|mA17nv|Sadoqat
+14|1251-sanat|OdmBAx|San’at
+14|1252-sayl-1252|ixEgo6|Sayl
+14|1253-sovchi-1253|A7Tg8z|Sovchi
+14|1254-sumalak-1254|Et7cNR|Sumalak
+14|1255-supa|h26h8D|Supa
+14|1256-tarbiya-1256|vd8LnK|Tarbiya
+14|1257-taziya|aXsoGl|Ta’ziya
+14|1258-tandir-1258|WAQUVJ|Tandir
+14|1259-tabrik|AHQEUv|Tabrik
+14|1260-toy-1260|MLNQvB|To‘y
+14|1262-tuhfa|ghEbEg|Tuhfa
+14|1263-urf-odat-1263|0sjsKV|Urf-odat
+14|1264-ustoz-shogird|cci4Ub|Ustoz-shogird
+14|1265-uy-rozgor|TruwAJ|Uy-ro‘zg‘or
+14|1267-uluglik|kO7Shh|Ulug‘lik
+14|1268-uvol|jj8UYP|Uvol
+14|1269-vijdon|N5vz0j|Vijdon
+14|1270-xatna-toy|Vof44p|Xatna to‘y
+14|1271-xalq-ogzaki-ijodi|3yhE9a|Xalq og‘zaki ijodi
+14|1272-yigin-1272|y1NGR2|Yig‘in
+14|1273-zardozlik|6qd5Zs|Zardo‘zlik
+14|1274-ziyoratgoh|6IifT2|Ziyoratgoh
+14|1275-shashmaqom|dktNWV|Shashmaqom
+14|1276-choyxona-1276|rwFIS9|Choyxona
+14|1277-chilla|xvvpnn|Chilla
+14|1278-chaqiriq|ePAy95|Chaqiriq
+14|1279-chopon|NLO6l0|Chopon
+15|1280-arava|3I2N0B|Arava
+15|1281-assortiment|bBEFvJ|Assortiment
+15|1282-aravakash|Ds0pb7|Aravakash
+15|1283-arzon|dlx3mz|Arzon
+15|1284-aksiya|jOALsQ|Aksiya
+15|1285-avtomobil-bozori|HoDxRR|Avtomobil bozori
+15|1286-baho|YUFyP0|Baho
+15|1287-baholash|fqq98Q|Baholash
+15|1288-baliq-bozori|Ac7oH6|Baliq bozori
+15|1289-bojxona|nCFWfD|Bojxona
+15|1290-bozor-1290|AX8oKs|Bozor
+15|1291-bozor-kursi|kY34Uj|Bozor kursi
+15|1292-brend|gMSSU3|Brend
+15|1293-daromad-1293|vudUxn|Daromad
+15|1294-dokon|8jwWTW|Do‘kon
+15|1295-dehqon-bozori|QWKq9H|Dehqon bozori
+15|1296-don-mahsulotlari|gyhrbw|Don mahsulotlari
+15|1297-doimiy-mijoz|QGym88|Doimiy mijoz
+15|1298-un-mahsulotlari|CwRfHJ|Un mahsulotlari
+15|1299-eksport|ERIyr2|Eksport
+15|1300-elektron-savdo|ERL4pi|Elektron savdo
+15|1301-ehtiyot-qismlar|UmyICU|Ehtiyot qismlar
+15|1302-eski-buyum-bozori|6aTe2f|Eski buyum bozori
+15|1303-farrosh|oHSHl4|Farrosh
+15|1304-foyda|hTaY5P|Foyda
+15|1305-gosht|AdspIa|G‘osht
+15|1306-gilam|85IvGN|Gilam
+15|1307-gul-bozori|jDzQt0|Gul bozori
+15|1308-hamyon|or7KE5|Hamyon
+15|1309-hisob-1309|U1hx7L|Hisob
+15|1310-hisob-kitob-qilmoq|drYZEB|Hisob-kitob qilmoq
+15|1311-hunarmand|inv8xY|Hunarmand
+15|1312-ijara|by9CzL|Ijara
+15|1313-ipak-mato|0VSdDg|Ipak mato
+15|1314-ichimliklar|lgsb3P|Ichimliklar
+15|1315-idish-tovoq|DVorNA|Idish-tovoq
+15|1316-ishlab-chiqaruvchi|Ymaz0q|Ishlab chiqaruvchi
+15|1317-istemol|oQAmnI|Iste’mol
+15|1319-jomadon|47qFH7|Jomadon
+15|1320-javdar|U36S3n|Javdar
+15|1321-jarayon|N9ce2N|Jarayon
+15|1322-kassir|Agcfx3|Kassir
+15|1323-kartadan-otkazma|zmYwt6|Kartadan o‘tkazma
+15|1324-kiyim-bozori|Oe1LEb|Kiyim bozori
+15|1325-kiyim-kechak|Gp9Bdq|Kiyim-kechak
+15|1326-kitob-bozori|2zW5Ts|Kitob bozori
+15|1327-kalish|IVdwlL|Kalish
+15|1328-konserva|qtmXfi|Konserva
+15|1329-kokat|ykkt8z|Ko‘kat
+15|1330-mahsulot|Hr5gw9|Mahsulot
+15|1331-milliy-mahsulot|0SkVBM|Milliy mahsulot
+15|1332-mol|bItlYq|Mol
+15|1333-meva|Te2wZm|Meva
+15|1334-mijoz|K7tWgw|Mijoz
+15|1335-moyna|Gx9isP|Mo‘yna
+15|1336-muzlatkich-1336|FeekPZ|Muzlatkich
+15|1337-navbat-1337|H9eFff|Navbat
+15|1338-narx-1338|5IQzbV|Narx
+15|1339-narxni-tushurish|vLGbci|Narxni tushurish
+15|1340-naqd-tolov|TzNpwZ|Naqd to‘lov
+15|1341-narx-navoni-sorash|Q2vDWe|Narx-navoni so‘rash
+15|1342-non-1342|HGkDpp|Non
+15|1343-novvoy|R6jUo1|Novvoy
+15|1344-noxat|zO0eM0|No‘xat
+15|1345-oziq-ovqat|yxVQsd|Oziq-ovqat
+15|1346-ombor|zzDyo3|Ombor
+15|1347-olchov|Bcsxab|O‘lchov
+15|1348-orama-1348|D45T7n|O‘rama
+15|1349-osimlik-yogi|7iStvw|O‘simlik yog‘i
+15|1350-pishiriq-1350|DksdwQ|Pishiriq
+15|1351-poliz-mahsulotlari|AWr77j|Poliz mahsulotlari
+15|1352-piyoz|Fzh8wJ|Piyoz
+15|1353-qatiq-1353|Ubjlq2|Qatiq
+15|1354-qaytim|vxPcLs|Qaytim
+15|1355-qand-1355|LAVx1F|Qand
+15|1356-qassob|Jn552V|Qassob
+15|1357-qoy-goshti|TtzNUj|Qo‘y go‘shti
+15|1358-quritilgan-meva|beoCP2|Quritilgan meva
+15|1359-rasta|j1FwxC|Rasta
+15|1360-reklama|PZ0ugM|Reklama
+15|1361-ruxsatnoma-1361|ICvmYO|Ruxsatnoma
+15|1362-sabzavot|deDyP9|Sabzavot
+15|1363-sabzi|aonJhP|Sabzi
+15|1364-savdo-markazi|Hhozoo|Savdo markazi
+15|1365-savdo|LvkFvb|Savdo
+15|1366-savdogar|OqgzEo|Savdogar
+15|1367-savdolashish|KHaoJg|Savdolashish
+15|1368-savat|qMJBgW|Savat
+15|1369-sanoat-mahsulotlari|RzKyg0|Sanoat mahsulotlari
+15|1370-sotuvchi|zt9GlZ|Sotuvchi
+15|1371-som|GCplCO|So‘m
+15|1372-sirka|0qvZdD|Sirka
+15|1373-sut-mahsulotlari|9es58o|Sut mahsulotlari
+15|1374-tandir-1374|3JQsVH|Tandir
+15|1375-talab|6IKi5k|Talab
+15|1376-taklif|gN1q21|Taklif
+15|1377-tarozi|GKKNTW|Tarozi
+15|1378-taminotchi|Nks9AR|Ta’minotchi
+15|1379-texnika-bozori|71hlDe|Texnika bozori
+15|1381-urug|uOaWKn|Urug‘
+15|1382-ulgurji|hhqROz|Ulgurji
+15|1383-uy-rozgor-buyumlari|gpIRP1|Uy-ro‘zg‘or buyumlari
+15|1384-usta|gfqNWG|Usta
+15|1385-uzum|DjBQHt|Uzum
+15|1386-xaridor|wrIHrL|Xaridor
+15|1387-xarajat|84ySHU|Xarajat
+15|1388-xorijiy-mahsulot|HsWP2Q|Xorijiy mahsulot
+15|1389-xomashyo|FUgRez|Xomashyo
+15|1390-xojalik-mollari|nanrYl|Xo‘jalik mollari
+15|1391-yetkazib-berish-xizmati|7URn8L|Yetkazib berish xizmati
+15|1392-ziravorlar|PcnhjW|Ziravorlar
+15|1393-shovqin|TtWQnT|Shovqin
+15|1394-chakana-savdo|oI5P6u|Chakana savdo
+15|1395-chegirma|X3qh6D|Chegirma
+15|1396-chorsu|dRisyX|Chorsu
+16|1398-andijon-viloyati|SwQMk6|Andijon viloyati
+16|1399-buxoro-viloyati|jxTsff|Buxoro viloyati
+16|1400-fargona-viloyati|Q0yzeq|Fargʻona viloyati
+16|1401-jizzax-viloyati|uS2GuT|Jizzax viloyati
+16|1402-namangan-viloyati|zgXf7L|Namangan viloyati
+16|1403-navoiy-viloyati|7LwW5k|Navoiy viloyati
+16|1404-qashqadaryo-viloyati|S1IqXK|Qashqadaryo viloyati
+16|1405-qoraqalpogiston-respublikasi|cdhXWt|Qoraqalpogʻiston Respublikasi
+16|1406-samarqand-viloyati|0lb9qe|Samarqand viloyati
+16|1407-sirdaryo-viloyati|QarV9M|Sirdaryo viloyati
+16|1408-surxondaryo-viloyati|bCjZuQ|Surxondaryo viloyati
+16|1409-toshkent-viloyati|PeSjRo|Toshkent viloyati
+16|1410-toshkent-shahri|RxnRhI|Toshkent shahri
+16|1411-xorazm-viloyati|is4Ulm|Xorazm viloyati
+17|1443-dostlik-1443|5DvfrY|Doʻstlik
+17|1490-baxt-1490|ddHbyD|Baxt
+18|1538-aralashtirgich|kZXxA3|Aralashtirgich
+18|1539-blender|AnZIX1|Blender
+18|1540-bugli-choynak|Zyf3Oc|Bug'li choynak
+18|1541-banka-ochgich|fFAfYV|Banka ochgich
+18|1542-beshbarmoq-taxtasi|RoHZig|Beshbarmoq taxtasi
+18|1543-dasturxon-1543|tkuQxK|Dasturxon
+18|1544-taxtacha|KONkLK|Taxtacha
+18|1546-dumaloq-tova|7tAZPr|Dumaloq tova
+18|1547-elektr-choynak|Efjmro|Elektr choynak
+18|1548-elektr-plita|0hGI8U|Elektr plita
+18|1549-elektr-pech|YA6Bx2|Elektr pech
+18|1550-elektr-kofe-tayyorlagich|vrIB5W|Elektr kofe tayyorlagich
+18|1551-elektr-gosht-maydalagich|poJ3M8|Elektr go‘sht maydalagich
+18|1552-elektr-mikser|Tx5gYZ|Elektr mikser
+18|1553-elektr-non-pishirgich|uaCgO1|Elektr non pishirgich
+18|1554-filtrli-suv-idishi|StYqM6|Filtrli suv idishi
+18|1555-folga|8sx0XV|Folga
+18|1557-gaz-plitasi|Mp1TFi|Gaz plitasi
+18|1558-gazli-pech|jPVJwB|Gazli pech
+18|1559-gosht-maydalagich|3egosA|Go‘sht maydalagich
+18|1560-gosht-kesgich|CaXwdR|Go‘sht kesgich
+18|1561-gumbaz-qopqoq|1zs5FC|Gumbaz qopqoq
+18|1562-gril|SkEBiJ|Gril
+18|1564-hamir|94nDca|Hamir
+18|1565-hamirturush-saqlagich|p9lIJK|Hamirturush saqlagich
+18|1567-havo-tozalagich|IdSbsG|Havo tozalagich
+18|1568-idish-quritgich|KSrGbF|Idish quritgich
+18|1569-ikki-kamerali-muzlatkich|3P4gRV|Ikki kamerali muzlatkich
+18|1570-idish-qopqogi|N8xHeg|Idish qopqog‘i
+18|1571-jomrak|aHLFPM|Jo‘mrak
+18|1572-kofemashina|sPBSkd|Kofemashina
+18|1573-kartoshka-tozalagich|fobv68|Kartoshka tozalagich
+18|1574-kartoshka-ezgich|eCaqm1|Kartoshka ezgich
+18|1575-kastryulka|KYx2xG|Kastryulka
+18|1576-mikser|IYm3LL|Mikser
+18|1577-multivarka|Qwb0zE|Multivarka
+18|1578-muzlatkich-1578|tReLb0|Muzlatkich
+18|1579-manti-qozoni|NTAWT9|Manti qozoni
+18|1580-mikrotolqinli-pech|3xreTN|Mikroto‘lqinli pech
+18|1581-non-qutisi|ks7JAv|Non qutisi
+18|1582-non-pishirish-pechi|pqhBEF|Non pishirish pechi
+18|1583-oshxona-stoli|ZkQQis|Oshxona stoli
+18|1584-oshxona-stuli|IYCUwQ|Oshxona stuli
+18|1585-oshxona-toplami|TUfk25|Oshxona to‘plami
+18|1586-oziq-ovqat-saqlagich|igJjvy|Oziq-ovqat saqlagich
+18|1587-pech|kPuGhN|Pech
+18|1588-pichoq|1X9rpg|Pichoq
+18|1589-pichoqlar-toplami|X450Y1|Pichoqlar to‘plami
+18|1590-patnis|e9SUYV|Patnis
+18|1591-qirgich|1EfY6E|Qirg‘ich
+18|1592-qozon-1592|qmrkrL|Qozon
+18|1593-qozon-qopqogi|g3N7N7|Qozon qopqog‘i
+18|1594-qoshiq|AOdJkG|Qoshiq
+19|1598-adolat-1598|IGlUzQ|Adolat
+19|1599-aldov|YTuuM4|Aldov
+19|1600-amaldor|MEPFxt|Amaldor
+19|1601-ayblov|PGc9y3|Ayblov
+19|1602-aybnoma-tan-olish|OnxBZY|Aybnoma tan olish
+19|1603-bank-hisobi|PFLV29|Bank hisobi
+19|1605-boyish|4gE16n|Boyish
+19|1606-byudjet|7OTTqO|Byudjet
+19|1607-dalil|fBUesB|Dalil
+19|1608-daromad-1608|AgWrhX|Daromad
+19|1609-daromadlar-deklaratsiyasi|kYcozx|Daromadlar deklaratsiyasi
+19|1610-daromadni-yashirish|Py90yr|Daromadni yashirish
+19|1611-davlat|ArqIYG|Davlat
+19|1612-davlat-shartnomasi|V2RvWz|Davlat shartnomasi
+19|1613-davlat-siri|0qMcuD|Davlat siri
+19|1614-davlat-xizmatchisi|IFXPhw|Davlat xizmatchisi
+19|1615-etika|oBCgvq|Etika
+19|1616-firibgarlik|UUsUcs|Firibgarlik
+19|1617-guvoh|51qxRh|Guvoh
+19|1618-halollik|aWKXNJ|Halollik
+19|1619-hibsga-olish|iOWuRw|Hibsga olish
+19|1621-hokimiyat|33lvWj|Hokimiyat
+19|1622-hujjat|tmLPDo|Hujjat
+19|1623-hujjatlarni-soxtalashtirish|XUOWAy|Hujjatlarni soxtalashtirish
+19|1624-ishdan-boshatish|MWZalq|Ishdan bo‘shatish
+19|1625-ishonch-1625|WBdJ8e|Ishonch
+19|1626-ishonchni-suiistemol-qilish|xXFQPC|Ishonchni suiiste’mol qilish
+19|1627-jamoatchilik-nazorati|fhNs2V|Jamoatchilik nazorati
+19|1628-jarima-1628|4f7b13|Jarima
+19|1629-javobgarlik-1629|SQtThH|Javobgarlik
+19|1630-jazo|gG4dqE|Jazo
+19|1631-jazosizlik|TJyrvG|Jazosizlik
+19|1632-jinoyat|DD7qIu|Jinoyat
+19|1633-jinoyatni-yashirish|LG4jOs|Jinoyatni yashirish
+19|1634-komissiya|oLo3Ki|Komissiya
+19|1635-kompaniya|bFXuqO|Kompaniya
+19|1636-kontrabanda|UrMDaJ|Kontrabanda
+19|1637-korrupsiya|jsZZXG|Korrupsiya
+19|1638-korrupsiyaga-qarshi-kurash|5LgQhe|Korrupsiyaga qarshi kurash
+19|1640-korrupsiyaga-qarshi-qonun|ScHU3X|Korrupsiyaga qarshi qonun
+19|1641-lobbichilik|ojUOxz|Lobbichilik
+19|1642-manipulyatsiya|9vguz5|Manipulyatsiya
+19|1643-manfaatlar-toqnashuvi|8JDh9Z|Manfaatlar to‘qnashuvi
+19|1644-martaba|Oft5uF|Martaba
+19|1645-maxfiylik|gK1JzA|Maxfiylik
+19|1646-moliyaviy-jinoyat-1646|1vUJtc|Moliyaviy jinoyat
+19|1647-moliyaviy-jinoyat-1647|HTgGrp|Moliyaviy jinoyat
+19|1648-mulkni-tekshirish|zqG8Dc|Mulkni tekshirish
+19|1649-musodara|sbZ3Qn|Musodara
+19|1650-nazorat-1650|jh1JxQ|Nazorat
+19|1651-nazorat-organi|07nyfm|Nazorat organi
+19|1652-nepotizm|mAJ79Y|Nepotizm
+19|1653-noqonuniy-bitim|Qeiv8G|Noqonuniy bitim
+19|1654-noqonuniy-daromad|U9wuj7|Noqonuniy daromad
+19|1655-noqonuniy-homiylik|rYXxLi|Noqonuniy homiylik
+19|1656-noqonuniy-mulk|RBhZtH|Noqonuniy mulk
+19|1657-noqonuniy-qaror|6pqBEU|Noqonuniy qaror
+19|1658-obro|BZhgKC|Obro‘
+19|1659-ovoz-berish|Xv9nkm|Ovoz berish
+19|1660-politsiya|8qRIop|Politsiya
+19|1661-pora|3bJ16q|Pora
+19|1662-pora-bermoq|8YOSr3|Pora bermoq
+19|1663-pora-haqida-xabar-berish|tpIiWq|Pora haqida xabar berish
+19|1664-pora-olmoq|7cb6uu|Pora olmoq
+19|1665-prokuror|5AXqdl|Prokuror
+19|1666-pul|Cm9ysZ|Pul
+19|1667-qamoqxona|SOU91k|Qamoqxona
+19|1668-qarindosh-urugchilik|FyYXef|Qarindosh-urug‘chilik
+19|1669-qaytim-pora|gCsJNW|Qaytim pora
+19|1670-qonun|0qxp0j|Qonun
+19|1671-qonun-buzilishi|rFJH1R|Qonun buzilishi
+19|1672-saylov|dcoGyc|Saylov
+19|1673-saylovchilarni-pora-bilan-sotib-olish|eMZF7g|Saylovchilarni pora bilan sotib olish
+19|1674-shaffoflik|3FVeOV|Shaffoflik
+19|1675-shantaj|B2LUEL|Shantaj
+19|1676-shaxsiy-manfaat|qPUlnj|Shaxsiy manfaat
+19|1677-shikoyat|sRlC3f|Shikoyat
+19|1678-soxta-bitim|EkMdXW|Soxta bitim
+19|1679-soxta-kompaniya|yKjBm0|Soxta kompaniya
+19|1680-soxta-hisobot|lxFlB4|Soxta hisobot
+19|1681-soxta-shaxs|MfOrLd|Soxta shaxs
+19|1683-soxtalashtirish|zPHR9W|Soxtalashtirish
+19|1684-sud|slxusG|Sud
+19|1685-sud-hukmi|C6VG9V|Sud hukmi
+19|1686-sudga-bosim-otkazish|IUn8u0|Sudga bosim o‘tkazish
+19|1687-sudya|H7YX9k|Sudya
+19|1688-suiistemol|17Xtsi|Suiiste’mol
+19|1690-taloj-qilish|qE99o1|Taloj qilish
+19|1691-tayinlash|TF9a4T|Tayinlash
+19|1692-tekshiruv|6w3zqG|Tekshiruv
+19|1693-tekshiruvchini-pora-bilan-sotib-olish|2Qmux6|Tekshiruvchini pora bilan sotib olish
+19|1694-tender|VDgj9y|Tender
+19|1695-tender-golibi|fSEDBA|Tender g‘olibi
+19|1696-tergov|sh54hc|Tergov
+19|1697-tergovga-tosqinlik-qilish|9Zv5l8|Tergovga to‘sqinlik qilish
+19|1698-til-biriktirish|GFnF8A|Til biriktirish
+19|1699-tovlamachilik|vSC6YO|Tovlamachilik
+19|1701-vakolatni-suiistemol-qilish|p7w79f|Vakolatni suiiste’mol qilish
+19|1702-xabar-berish|kxgbZG|Xabar berish
+19|1703-xaridlar|Y1jfL5|Xaridlar
+19|1704-xizmat-hujjatini-soxtalashtirish|ImH5Ay|Xizmat hujjatini soxtalashtirish
+19|1705-xizmat-orqali-pora|JRtLO8|Xizmat orqali pora
+19|1706-xizmat-mavqei|b41JvW|Xizmat mavqei
+19|1707-yashirin-iqtisodiyot|LAnvO1|Yashirin iqtisodiyot
+19|1708-yashirin-kelishuv|xjyO0W|Yashirin kelishuv
+20|1712-aytmoq|FsjSq7|Aytmoq
+20|1713-baqirmoq|H9l93H|Baqirmoq
+20|1714-bekor-qilmoq|3KbRv8|Bekor qilmoq
+20|1715-bermoq|CqfUI9|Bermoq
+20|1716-bilmoq|Yew4w4|Bilmoq
+20|1717-bolmoq|otDOFu|Bo‘lmoq
+20|1718-bormoq|4Uzvap|Bormoq
+20|1720-boshlamoq|UILQM0|Boshlamoq
+20|1721-chaqirmoq|GHV4xS|Chaqirmoq
+20|1722-chizmoq|CEGq3u|Chizmoq
+20|1723-dam-olmoq|WDq2sP|Dam olmoq
+20|1724-davolanmoq|XOM58w|Davolanmoq
+20|1725-davom-ettirmoq|ZTfyxr|Davom ettirmoq
+20|1726-etibor-bermaslik|f7wZPL|E’tibor bermaslik
+20|1727-eshitmoq|pGrtth|Eshitmoq
+20|1728-eslamoq|lnzb4K|Eslamoq
+20|1729-faxrlanmoq|iJchdp|Faxrlanmoq
+20|1730-foydalanmoq|YRgjrQ|Foydalanmoq
+20|1731-gapirmoq|mlwpza|Gapirmoq
+20|1732-hal-qilmoq|XLFUQ8|Hal qilmoq
+20|1733-harakat-qilmoq|LCZNeI|Harakat qilmoq
+20|1734-hayron-bolmoq|FHpd2q|Hayron bo‘lmoq
+20|1735-himoya-qilmoq|gsGHMV|Himoya qilmoq
+20|1736-hisoblamoq|wPvYRN|Hisoblamoq
+20|1738-ichmoq|bAiSi6|Ichmoq
+20|1739-ishlamoq|LN3WLk|Ishlamoq
+20|1740-ishonmoq|oTus2f|Ishonmoq
+20|1741-jahli-chiqmoq|kXTC5M|Jahli chiqmoq
+20|1742-javob-bermoq|xGhcHU|Javob bermoq
+20|1743-jim-turmoq|zO7N1Q|Jim turmoq
+20|1744-kasal-bolmoq|zeQM7J|Kasal bo‘lmoq
+20|1745-kelmoq|i5GYJe|Kelmoq
+20|1746-kechikmoq|9Kk7oC|Kechikmoq
+20|1747-kesmoq|00KK4s|Kesmoq
+20|1748-ketmoq|7iEwxu|Ketmoq
+20|1749-kiyinmoq|mOwCwo|Kiyinmoq
+20|1750-kochmoq|bf12Ct|Ko‘chmoq
+20|1751-korsatmoq|OyHRI8|Ko‘rsatmoq
+20|1752-kotarmoq|T3Cv2v|Ko‘tarmoq
+20|1753-kormoq|nXgo2Q|Ko‘rmoq
+20|1754-kulmoq|80ut3I|Kulmoq
+20|1755-kutmoq|rdLhR1|Kutmoq
+20|1756-kuylamoq|NXB4hG|Kuylamoq
+20|1757-ochmoq|gCYyyH|Ochmoq
+20|1758-olmoq|xuf4Ud|Olmoq
+20|1759-ochirmoq|vjEUO2|O‘chirmoq
+20|1760-olchamoq|HY7esU|O‘lchamoq
+20|1761-oqimoq|SNObQq|O‘qimoq
+20|1762-organmoq|cT4kL4|O‘rganmoq
+20|1763-osmoq|0Xevr0|O‘smoq
+20|1764-otirmoq|68f5jc|O‘tirmoq
+20|1765-oylamoq|VA2AoY|O‘ylamoq
+20|1766-oynamoq|03XNKC|O‘ynamoq
+20|1767-otmoq|H7jHv2|Otmoq
+20|1768-ovqat-tayyorlamoq|MEWIII|Ovqat tayyorlamoq
+20|1769-paydo-bolmoq|KoomQb|Paydo bo‘lmoq
+20|1770-payqamoq|R6NkBX|Payqamoq
+20|1771-pichirlash|c3pLAs|Pichirlash
+20|1772-qabul-qilmoq|QDLTKt|Qabul qilmoq
+20|1773-qaramoq|2pSaMz|Qaramoq
+20|1774-qaytmoq|Wcam0E|Qaytmoq
+20|1775-qidirmoq|97CeSA|Qidirmoq
+20|1776-qila-olmoq|8zTuai|Qila olmoq
+20|1777-qilmoq|5v0Yca|Qilmoq
+20|1778-qongiroq-qilmoq|vR45wE|Qo‘ng‘iroq qilmoq
+20|1780-qoymoq|iDz1SJ|Qo‘ymoq
+20|1781-quchoqlamoq|OfWw24|Quchoqlamoq
+20|1782-qurmoq|XmXbgq|Qurmoq
+20|1783-rad-etmoq|T3fmt3|Rad etmoq
+20|1784-raqs-tushmoq|b0brU7|Raqs tushmoq
+20|1785-rejalashtirmoq|08GpB1|Rejalashtirmoq
+20|1786-rozi-bolmoq|p3bEEW|Rozi bo‘lmoq
+20|1787-ruxsat-bermoq|uZs1XS|Ruxsat bermoq
+20|1788-saqlamoq|mCcXyt|Saqlamoq
+20|1789-sakramoq|blQGIu|Sakramoq
+20|1790-sayohat-qilmoq|CMqzeJ|Sayohat qilmoq
+20|1791-sevmoq|C2T4Qb|Sevmoq
+20|1792-shikoyat-qilmoq|js2TqM|Shikoyat qilmoq
+20|1793-shoshilmoq|fyvWtz|Shoshilmoq
+20|1794-shubhalanmoq|wRhLkM|Shubhalanmoq
+20|1795-sindirmoq|dP8Pbf|Sindirmoq
+20|1796-sinab-kormoq|dJdjLJ|Sinab ko‘rmoq
+20|1797-solishtirmoq|vC68VI|Solishtirmoq
+20|1798-sotib-olmoq|Fnxqyt|Sotib olmoq
+20|1799-soramoq|ewSzcE|So‘ramoq
+20|1800-suratga-olmoq|0XEwSJ|Suratga olmoq
+20|1801-tabassum-qilmoq|teN0Bk|Tabassum qilmoq
+20|1802-taklif-qilmoq|yIOVMU|Taklif qilmoq
+20|1803-takrorlamoq|qRjBvm|Takrorlamoq
+20|1804-tanlamoq|rmAWZV|Tanlamoq
+20|1805-tanishmoq-1805|8vVVbu|Tanishmoq
+20|1806-taqiqlamoq|CxdriA|Taqiqlamoq
+20|1807-tashrif-buyurmoq|FLhNnN|Tashrif buyurmoq
+20|1808-tavakkal-qilmoq|AjEgBD|Tavakkal qilmoq
+20|1809-tegmoq|MWzNS2|Tegmoq
+20|1810-tekshirmoq|MvISMz|Tekshirmoq
+20|1811-tinglamoq|4PpB3s|Tinglamoq
+20|1812-tolamoq|qt2VwF|To‘lamoq
+20|1814-topmoq|cAM8It|Topmoq
+20|1815-toxtamoq|afm1J0|To‘xtamoq
+20|1816-tugilmoq|meDmzK|Tug‘ilmoq
+20|1817-tugatmoq|ZTWCB5|Tugatmoq
+20|1818-tushunmoq|Zpjzsx|Tushunmoq
+20|1819-tushuntirmoq|XZlZrf|Tushuntirmoq
+20|1820-tutmoq|8mYygo|Tutmoq
+20|1821-turmoq|nYoiA1|Turmoq
+20|1822-tuzatmoq|zIDWhL|Tuzatmoq
+20|1823-uchratmoq|d880f7|Uchratmoq
+20|1824-umid-qilmoq|abqu9c|Umid qilmoq
+20|1825-unutmoq|Zd7hxq|Unutmoq
+20|1835-yaxshilamoq|snP9vP|Yaxshilamoq
+20|1836-yechinmoq|HfaqEL|Yechinmoq
+20|1837-yemoq|bTHsDy|Yemoq
+20|1839-yomonlashtirmoq|AyIBeu|Yomonlashtirmoq
+20|1840-yopmoq|WkdrKz|Yopmoq
+20|1841-yordam-bermoq|HOJ7cm|Yordam bermoq
+20|1842-yozmoq|Ua8BDV|Yozmoq
+20|1843-yubormoq|C0eqKC|Yubormoq
+20|1844-yugurmoq|cFTiX1|Yugurmoq
+20|1845-yutmoq|PRinqm|Yutmoq
+20|1846-yutqazmoq|Y5NRrY|Yutqazmoq
+20|1847-yoqolmoq|fTcf77|Yo‘qolmoq
+20|1848-yoqmoq|BjfQ79|Yoqmoq
+20|1849-oyoq-kiyim-kiymoq|tXKozP|Oyoq kiyim kiymoq

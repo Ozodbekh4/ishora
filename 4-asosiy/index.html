@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="uz">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Ishora → Matn</title>
+    <meta
+      name="description"
+      content="Qo'l ishoralarini matnga va ovozga aylantiruvchi vosita. Gapirish imkoniyati cheklangan odamlar uchun."
+    />
+    <meta name="theme-color" content="#16121f" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="icons/icon-192.png" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin
+      href="fonts/bricolage-grotesque-latin-wght-normal.woff2" />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <!-- ======================= SARLAVHA ======================= -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">👐</div>
+        <div class="brand-text">
+          <strong data-i18n="app.title">Ishora → Matn</strong>
+          <span data-i18n="app.subtitle"></span>
+        </div>
+      </div>
+
+      <div class="screens" role="tablist" aria-label="Rejim">
+        <button class="screen-btn" id="scSay" role="tab" aria-selected="true" data-screen="say"
+                data-i18n="nav.screenSay"></button>
+        <button class="screen-btn" id="scSet" role="tab" aria-selected="false" data-screen="setup"
+                data-i18n="nav.screenSetup"></button>
+      </div>
+
+      <div class="topbar-config" id="topConfig">
+        <label class="sr-only" for="profileSelect" data-i18n="set.profile"></label>
+        <select id="profileSelect" style="max-width: 150px"></select>
+        <label class="sr-only" for="langSelect">Til</label>
+        <select id="langSelect"></select>
+      </div>
+    </header>
+
+    <main class="main">
+      <!-- ============ QAHRAMON: AYTILGAN GAP ============ -->
+      <section class="say" aria-labelledby="sayHead">
+        <h2 id="sayHead" class="sr-only" data-i18n="text.label">Yig'ilgan matn</h2>
+
+        <div
+          class="say-text"
+          id="outText"
+          role="status"
+          aria-live="polite"
+          tabindex="0"
+          data-ph="…"
+        ></div>
+
+        <div class="say-actions">
+          <button class="btn btn-primary" id="btnSpeak">
+            <span aria-hidden="true">🔊</span><span data-i18n="text.speak"></span>
+          </button>
+          <button class="btn" id="btnCopy">
+            <span aria-hidden="true">⧉</span><span data-i18n="text.copy"></span>
+          </button>
+          <button class="btn" id="btnSpace">
+            <span aria-hidden="true">␣</span><span data-i18n="text.space"></span>
+          </button>
+          <button class="btn" id="btnBack">
+            <span aria-hidden="true">⌫</span><span data-i18n="text.backspace"></span>
+          </button>
+          <button class="btn btn-danger" id="btnClear">
+            <span aria-hidden="true">✕</span><span data-i18n="text.clear"></span>
+          </button>
+        </div>
+      </section>
+
+      <!-- ============ QAYSI ISHORALAR TANILADI ============ -->
+      <section class="modebar" id="modeBar">
+        <button class="mode" data-mode="vocab" aria-pressed="true">
+          <strong data-i18n="mode.own"></strong><span data-i18n="mode.ownSub"></span>
+        </button>
+        <button class="mode" data-mode="uzsl" aria-pressed="false">
+          <strong data-i18n="mode.uzsl"></strong><span data-i18n="mode.uzslSub"></span>
+        </button>
+        <button class="mode-how" id="modeHow" data-i18n="mode.how"></button>
+      </section>
+
+      <!-- ============ KAMERA + TANILGAN (bitta panel) ============ -->
+      <section class="camcall" id="camCall">
+        <div class="camcall-ico" aria-hidden="true">👋</div>
+        <div class="camcall-txt">
+          <strong data-i18n="cam.callTitle"></strong>
+          <span data-i18n="cam.callSub"></span>
+        </div>
+        <button class="btn btn-primary" id="camCallBtn" data-i18n="cam.start"></button>
+      </section>
+
+      <section class="watch" id="watchPanel">
+        <div class="stage-wrap" id="stageWrap">
+          <h2 class="sr-only">Kamera</h2>
+          <div class="stage mirrored" id="stage">
+            <video id="video" playsinline muted autoplay></video>
+            <canvas id="overlay"></canvas>
+            <div class="stage-empty" id="stageEmpty">
+              <div class="big" aria-hidden="true">📷</div>
+              <div id="stageMsg" data-i18n="cam.start">Kamerani yoqing</div>
+            </div>
+          </div>
+          <div class="stage-bar">
+            <span class="status-dot" id="statusDot" data-s="off"></span>
+            <button class="btn btn-sm btn-primary" id="camToggle" data-i18n="cam.start"></button>
+            <label class="switch" style="min-height: 34px">
+              <input type="checkbox" id="mirrorView" checked />
+              <span style="font-size: 0.8rem" data-i18n="cam.mirror"></span>
+            </label>
+            <span class="fps" id="fpsLabel"></span>
+          </div>
+        </div>
+
+        <div class="detect">
+          <div class="detect-top">
+            <div class="ring" id="confRing" role="img" aria-label="Ishonch darajasi">
+              <svg viewBox="0 0 72 72" aria-hidden="true">
+                <circle class="track" cx="36" cy="36" r="32"></circle>
+                <circle class="bar" id="ringBar" cx="36" cy="36" r="32"></circle>
+              </svg>
+              <span class="ring-icon" id="ringIcon" aria-hidden="true">👋</span>
+            </div>
+            <div style="min-width: 0">
+              <div class="detect-label dim" id="detectLabel" data-i18n="rec.waiting"></div>
+              <div class="detect-sub" id="detectSub"></div>
+            </div>
+          </div>
+          <div class="uzsl-pick" id="uzslPick"></div>
+          <label class="sr-only" for="modeSelect" data-i18n="cam.mode"></label>
+          <select id="modeSelect">
+            <option value="vocab" data-i18n="cam.modeVocab"></option>
+            <option value="alpha" data-i18n="cam.modeAlpha"></option>
+            <option value="all" data-i18n="cam.modeAll"></option>
+            <option value="uzsl" data-i18n="cam.modeUzsl"></option>
+          </select>
+          <p class="hint" id="emptyHint" style="margin: 0"></p>
+        </div>
+      </section>
+
+      <!-- ============ BO'LIMLAR ============ -->
+      <section class="card">
+        <div class="tabs" role="tablist" id="tabs">
+          <span class="tab-pill" id="tabPill" aria-hidden="true"></span>
+          <button class="tab" role="tab" data-tab="quick" data-screen="say" aria-selected="true" data-i18n="nav.quick"></button>
+          <button class="tab" role="tab" data-tab="kb" data-screen="say" aria-selected="false" data-i18n="nav.keyboard"></button>
+          <button class="tab" role="tab" data-tab="lugat" data-screen="setup" aria-selected="false" data-i18n="nav.lugat" hidden></button>
+          <button class="tab" role="tab" data-tab="uzsl" data-screen="setup" aria-selected="false" data-i18n="nav.uzsl" hidden></button>
+          <button class="tab" role="tab" data-tab="vocab" data-screen="setup" aria-selected="false" data-i18n="nav.vocab" hidden></button>
+          <button class="tab" role="tab" data-tab="base" data-screen="setup" aria-selected="false" data-i18n="nav.base" hidden></button>
+          <button class="tab" role="tab" data-tab="alpha" data-screen="setup" aria-selected="false" data-i18n="nav.alphabet" hidden></button>
+          <button class="tab" role="tab" data-tab="set" data-screen="setup" aria-selected="false" data-i18n="nav.settings" hidden></button>
+          <button class="tab" role="tab" data-tab="help" data-screen="setup" aria-selected="false" data-i18n="nav.help" hidden></button>
+        </div>
+
+        <!-- ---- KATTA LUG'AT (imo-ishora.uz) ---- -->
+        <div class="panel" id="panel-lugat" role="tabpanel" hidden style="margin-top: 18px">
+          <h3 data-i18n="lugat.title"></h3>
+          <p class="hint" data-i18n="lugat.intro"></p>
+          <div class="row" style="margin: 12px 0">
+            <label class="sr-only" for="lugatFind" data-i18n="lugat.find"></label>
+            <input type="search" id="lugatFind" data-i18n-placeholder="lugat.find" style="flex: 1; min-width: 180px" />
+            <label class="sr-only" for="lugatGroup" data-i18n="lugat.all"></label>
+            <select id="lugatGroup" style="flex: 1; min-width: 180px"></select>
+          </div>
+          <div class="lugat-list" id="lugatList"></div>
+          <button class="btn" id="lugatMore" style="margin-top: 14px" data-i18n="lugat.more" hidden></button>
+          <p class="hint" style="margin-top: 16px">
+            <span data-i18n="lugat.source"></span>
+            <a href="https://imo-ishora.uz/" target="_blank" rel="noopener">imo-ishora.uz</a>
+          </p>
+        </div>
+
+        <!-- ---- UzSL: 50 TA HAQIQIY ISHORA ---- -->
+        <div class="panel" id="panel-uzsl" role="tabpanel" hidden style="margin-top: 18px">
+          <h3 data-i18n="uzsl.listTitle"></h3>
+          <p class="hint" data-i18n="uzsl.listIntro"></p>
+          <button class="btn btn-primary" id="uzslTry" style="margin: 12px 0 16px" data-i18n="uzsl.try"></button>
+          <div class="usign-list" id="uzslList"></div>
+          <p class="hint" style="margin-top: 16px">
+            <span data-i18n="uzsl.avatar"></span>
+          </p>
+          <p class="hint">
+            <span data-i18n="uzsl.source"></span>
+            <a href="https://github.com/akkomron/uzslr-isolated-dynamic" target="_blank" rel="noopener">GitHub</a>
+          </p>
+          <p class="hint">
+            <span data-i18n="uzsl.more"></span>
+            <a href="https://imo-ishora.uz/" target="_blank" rel="noopener">imo-ishora.uz</a>
+          </p>
+        </div>
+
+        <!-- ---- BAZAVIY ISHORALAR ---- -->
+        <div class="panel" id="panel-base" role="tabpanel" hidden style="margin-top: 18px">
+          <h3 data-i18n="base.title"></h3>
+          <p class="hint" style="margin-bottom: 14px" data-i18n="base.intro"></p>
+          <div id="baseList"></div>
+        </div>
+
+        <!-- ---- LUG'AT ---- -->
+        <div class="panel" id="panel-vocab" role="tabpanel" hidden style="margin-top: 18px">
+          <h3 data-i18n="vocab.title"></h3>
+          <p class="hint" data-i18n="vocab.intro"></p>
+          <div class="progress-bar"><i id="vocabFill"></i></div>
+          <p class="hint" id="vocabProgress" style="margin-top: -8px"></p>
+          <div class="row" style="margin: 14px 0">
+            <input type="text" id="newPhrase" data-i18n-placeholder="vocab.addPh" style="flex: 1; min-width: 180px" />
+            <button class="btn" id="btnAddPhrase" data-i18n="vocab.add"></button>
+          </div>
+          <div id="vocabList"></div>
+        </div>
+
+        <!-- o'rgatish Lug'at bo'limi ichida ochiladi -->
+        <div class="panel" id="panel-train" role="tabpanel" hidden style="margin-top: 18px">
+          <h3 data-i18n="train.title"></h3>
+          <div class="steps" id="trainSteps">
+            <div class="on" data-i18n="train.step1"></div>
+            <div data-i18n="train.step2"></div>
+            <div data-i18n="train.step3"></div>
+          </div>
+          <div id="trainBody"></div>
+        </div>
+
+        <!-- ---- TEZKOR ---- -->
+        <div class="panel" id="panel-quick" role="tabpanel" style="margin-top: 18px">
+          <h3 data-i18n="quick.title"></h3>
+          <p class="hint" style="margin-bottom: 14px" data-i18n="quick.intro"></p>
+          <div class="quick-grid" id="quickGrid"></div>
+        </div>
+
+        <!-- ---- KLAVIATURA ---- -->
+        <div class="panel" id="panel-kb" role="tabpanel" hidden style="margin-top: 18px">
+          <h3 data-i18n="kb.title"></h3>
+          <p class="hint" style="margin-bottom: 14px" data-i18n="kb.intro"></p>
+          <div id="kbBody"></div>
+        </div>
+
+        <!-- ---- ALIFBO ---- -->
+        <div class="panel" id="panel-alpha" role="tabpanel" hidden style="margin-top: 18px">
+          <h3 data-i18n="alpha.title"></h3>
+          <p class="hint" data-i18n="alpha.intro"></p>
+          <label class="field" style="max-width: 320px; margin-top: 12px">
+            <span class="lbl" data-i18n="alpha.outputAs"></span>
+            <select id="scriptSelect">
+              <option value="new" data-i18n="alpha.newAlpha"></option>
+              <option value="old" data-i18n="alpha.oldAlpha"></option>
+            </select>
+          </label>
+          <div class="alpha-grid" id="alphaGrid"></div>
+        </div>
+
+        <!-- ---- SOZLAMALAR ---- -->
+        <div class="panel" id="panel-set" role="tabpanel" hidden style="margin-top: 18px">
+          <div id="setBody"></div>
+        </div>
+
+        <!-- ---- YORDAM ---- -->
+        <div class="panel" id="panel-help" role="tabpanel" hidden style="margin-top: 18px">
+          <div id="helpBody"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <p>Ishora → Matn · ochiq manba · ma'lumotlar faqat shu qurilmada saqlanadi</p>
+    </footer>
+
+    <div class="toast-wrap" id="toasts" aria-live="polite"></div>
+
+    <div class="modal" id="confirmModal" hidden role="dialog" aria-modal="true">
+      <div class="modal-box">
+        <p id="confirmText" style="font-size: 1.05rem"></p>
+        <div class="row">
+          <button class="btn" id="confirmNo" data-i18n="common.no"></button>
+          <button class="btn btn-danger" id="confirmYes" data-i18n="common.yes"></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MediaPipe Hands — oflayn ishlashi uchun loyihaning o'zida turadi -->
+    <script src="vendor/mediapipe/hands.js"></script>
+    <script type="module" src="js/app.js"></script>
+  </body>
+</html>
