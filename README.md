@@ -156,7 +156,7 @@ Lug'at Toshkent shahar **"SHAROIT PLYUS"** nogironlar jamoat birlashmasiga tegis
 
 **Nega bu muhim:** ilova foydalanuvchiga o'z ishorasini o'ylab topishga ruxsat beradi — bu qo'l imkoniyati cheklanganlar uchun zarur. Lekin imkoni bo'lsa, **haqiqiy UzSL ishorasini** o'rgangan yaxshiroq: shunda foydalanuvchini boshqa odamlar ham tushunadi, faqat ilova emas.
 
-**Muhim:** bu loyiha lug'atdan hech narsa ko'chirmaydi — faqat havola beradi. Sayt materiallari himoyalangan (© SHAROIT PLYUS). Agar ularning video yoki ma'lumotlaridan foydalanmoqchi bo'lsangiz, to'g'ridan-to'g'ri murojaat qiling: imoishora.uz@gmail.com
+**Lug'at bo'limi:** 1557 ta so'z ilovaning o'zida (`data/lugat.txt`), videolari lug'at serveridan ochiladi (internet kerak). Loyiha egasining aytishicha, foydalanishga ruxsat olingan; materiallar egasi — © SHAROIT PLYUS, imoishora.uz@gmail.com. Bu videolardan model o'rgatilmagan: ilova so'zni tanishi uchun foydalanuvchi uni 3 marta yozib oladi.
 
 ### UzSL rejimi — 50 ta haqiqiy imo-ishora
 

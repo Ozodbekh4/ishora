@@ -25,7 +25,9 @@ export const LANGS = {
     nav: {
       screenSay: '\u{1F4AC} Muloqot',
       screenSetup: '\u2699\uFE0F Sozlash',
-      base: 'Bazaviy ishoralar',
+      lugat: 'Lug\u02bbat',
+      uzsl: '50 ta ishora',
+      base: 'Oddiy ishoralar',
       vocab: 'Ishoralar',
       alphabet: 'Alifbo',
       quick: '\u26A1 Tezkor iboralar',
@@ -58,6 +60,22 @@ export const LANGS = {
       modeUzsl: 'UzSL \u2014 50 ta imo-ishora',
     },
 
+    lugat: {
+      title: 'UzSL lug\u02bbati: 1557 ta ishora',
+      intro:
+        'So\u02bbzni bosing \u2014 ishora videosi ochiladi. "Kameraga o\u02bbrgatish"ni bosib, uni 3 marta takrorlasangiz, ilova shu ishorangizni taniydigan bo\u02bbladi.',
+      find: 'So\u02bbz qidirish',
+      all: 'Barcha guruhlar',
+      more: 'Yana ko\u02bbrsatish',
+      none: 'Bunday so\u02bbz topilmadi. Qisqaroq yozib ko\u02bbring.',
+      teach: 'Kameraga o\u02bbrgatish',
+      say: 'Gapga qo\u02bbshish',
+      added: 'Qo\u02bbshildi: {word}',
+      videoFail: 'Video ochilmadi. Lug\u02bbat videolari uchun internet kerak.',
+      listFail: 'Ro\u02bbyxat yuklanmadi. Sahifani yangilang.',
+      source: 'Videolar egasi: "SHAROIT PLYUS",',
+    },
+
     dict: {
       title: 'Rasmiy UzSL lug\u02bbati',
       intro:
@@ -72,10 +90,24 @@ export const LANGS = {
       catFamily: 'Oila',
       catMeet: 'Tani\u015fuv',
       owner:
-        'Lug\u02bbat Toshkent shahar "SHAROIT PLYUS" nogironlar jamoat birlashmasiga tegishli. Bu ilova unga faqat havola beradi \u2014 video va materiallar ko\u02bbchirilmagan.',
+        'Lug\u02bbat Toshkent shahar "SHAROIT PLYUS" nogironlar jamoat birlashmasiga tegishli. Uning 1557 ta videosi ilovaning "Lug\u02bbat" bo\u02bblimida, to\u02bcg\u02bcridan-to\u02bcg\u02bcri lug\u02bbat serveridan ochiladi.',
+    },
+
+    mode: {
+      own: 'Oddiy ishoralar',
+      ownSub: 'yengil, internetsiz ishlaydi',
+      uzsl: 'UzSL \u2014 50 ta haqiqiy ishora',
+      uzslSub: 'yuz va qo\u02bbllar ko\u02bbrinsin',
+      how: 'Ishoralar qanday qilinadi?',
     },
 
     uzsl: {
+      listTitle: 'O\u02bbzbek imo-ishora tili: 50 ta ishora',
+      listIntro:
+        'Rasmni bosing \u2014 ishora videosi sekinlashtirib ko\u02bbrsatiladi. Keyin shu ishorani kamera oldida takrorlang.',
+      try: 'Kamerada sinab ko\u02bbrish',
+      more: 'Yana 2000 dan ortiq ishora videosi rasmiy lug\u02bbatda:',
+      videoFail: 'Video yuklanmadi. Internetni tekshirib, qayta bosing.',
       title: 'UzSL rejimi',
       ask:
         'Bu rejim qo\u02bbshimcha ~48 MB yuklab oladi va YUZINGIZ kameraga ko\u02bbrinib turishini talab qiladi. Davom etaylikmi?',
@@ -90,7 +122,10 @@ export const LANGS = {
       needFace: 'Yuzingiz kameraga ko\u02bbrinsin',
       lowConf: 'Ishonchsiz: {label}',
       note:
-        'Bu model 50 ta ishorani taniydi va muallifning ma\u02bclumotlarida 87% aniqlik ko\u02bbrsatgan. Boshqa odamda va boshqa yorug\u02bblikda aniqlik pasayishi mumkin.',
+        'Ishorani boshlang va tugatgach qo\u02bblingizni pastga tushiring \u2014 so\u02bbz shundan keyin chiqadi. Ishonch past bo\u02bblsa, uchta variantdan birini tanlaysiz.',
+      which: 'Qaysi biri?',
+      avatar:
+        'Videodagi odam \u2014 kompyuterda yaratilgan qahramon, harakatlar haqiqiy ishora yozuvidan olingan. Barmoq shakli ba\u02bczan noaniq chiqadi, shubha bo\u02bblsa rasmiy lug\u02bbatga qarang.',
       source: 'Manba: akkomron/uzslr-isolated-dynamic (muallif ruxsati bilan)',
       signList: 'Taniydigan ishoralar',
     },
@@ -103,7 +138,7 @@ export const LANGS = {
       unknown: 'Noma\u02bclum ishora',
       confidence: 'Ishonch',
       moving: 'Harakat\u2026',
-      empty: 'Bazaviy ishoralar yoqilgan \u2014 "Bazaviy" bo\u02bblimidagi ishoralarni darhol sinab ko\u02bbring. O\u02bbz ishorangizni qo\u02bbshish uchun "O\u02bbrgatish" bo\u02bblimiga o\u02bbting.',
+      empty: 'Oddiy ishoralar yoqilgan \u2014 "Oddiy ishoralar" bo\u02bblimidagi ishoralarni darhol sinab ko\u02bbring. O\u02bbz ishorangizni qo\u02bbshish uchun "Ishoralar" bo\u02bblimiga o\u02bbting.',
       emptyShort: 'Ishora o\u02bbrgatilmagan',
     },
 
@@ -121,9 +156,9 @@ export const LANGS = {
     },
 
     base: {
-      title: 'Bazaviy ishoralar',
+      title: 'Oddiy ishoralar',
       intro:
-        'Bular darhol ishlaydi \u2014 o\u02bbrgatish shart emas. Ilova barmoqlarning holatini o\u02bblchab taniydi, shuning uchun har qanday qo\u02bblga mos keladi.',
+        'Bularni shu ilova uchun o\u02bbzimiz tuzganmiz: ular rasmiy o\u02bbzbek imo-ishora tili (UzSL) emas, boshqa odamlar ularni tushunmasligi mumkin. Haqiqiy ishoralar "Lug\u02bbat" bo\u02bblimida. Bular darhol ishlaydi \u2014 o\u02bbrgatish shart emas. Ilova barmoqlarning holatini o\u02bblchab taniydi, shuning uchun har qanday qo\u02bblga mos keladi.',
       meaning: 'Ma\u02bcnosi',
       meaningPh: 'Bu ishora nimani bildirsin?',
       on: 'Yoqilgan',
@@ -132,9 +167,9 @@ export const LANGS = {
       count:
         'Yoqilgan: {on} / {total}. Qolganlari o\u02bbchirilgan \u2014 kerak bo\u02bblsa yoqing. Bir vaqtda juda ko\u02bbp ishora yoqilsa, ular bir-biriga o\u02bbxshab qolib, xato tanish ehtimoli oshadi.',
       saved: 'Ma\u02bcno o\u02bbzgartirildi',
-      useBuiltin: 'Bazaviy ishoralardan foydalanish',
+      useBuiltin: 'Oddiy ishoralardan foydalanish',
       useBuiltinHint:
-        'O\u02bbzingiz yozib olgan ishora doim ustun turadi. Bazaviy ishora faqat mos keladigan o\u02bbrgatilgan ishora topilmaganda ishlaydi.',
+        'O\u02bbzingiz yozib olgan ishora doim ustun turadi. Oddiy ishora faqat mos keladigan o\u02bbrgatilgan ishora topilmaganda ishlaydi.',
       reset: 'Standart ma\u02bcnolarni qaytarish',
       twoHands: 'ikki qo\u02bbl',
       dynamic: 'harakatli',
@@ -297,7 +332,7 @@ export const LANGS = {
     help: {
       title: 'Yordam',
       h1: 'Qanday boshlash kerak',
-      p1: '1. "Kamerani yoqish" tugmasini bosing va ruxsat bering.\n2. "O\u02bbrgatish" bo\u02bblimiga o\u02bbting.\n3. Lug\u02bbatdan ibora tanlab, unga o\u02bbzingizga qulay ishorani yozib oling.\n4. 10\u201315 ta ibora o\u02bbrgatilgandan keyin "Lug\u02bbat" rejimida ishlatishingiz mumkin.',
+      p1: '1. "Kamerani yoqish" tugmasini bosing va ruxsat bering.\n2. "Sozlash" ichidagi "Ishoralar" bo\u02bblimiga o\u02bbting.\n3. Lug\u02bbatdan ibora tanlab, unga o\u02bbzingizga qulay ishorani yozib oling.\n4. 10\u201315 ta ibora o\u02bbrgatilgandan keyin "Lug\u02bbat" rejimida ishlatishingiz mumkin.',
       h2: 'Aniqlik pasaysa',
       p2: 'Yorug\u02bblikni yaxshilang, qo\u02bblingiz to\u02bbliq kadrda bo\u02bblsin, orqa fon sodda bo\u02bblsin. O\u02bbxshash ishoralarni qayta yozib oling.',
       h3: 'Muhim ogohlantirish',

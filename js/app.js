@@ -8,7 +8,8 @@ import { Recognizer, SampleCollector, packVec, unpackVec } from './recognizer.js
 import { Keyboard } from './keyboard.js';
 import { BuiltinRecognizer, BUILTINS, defaultMap } from './builtin.js';
 import { HAND_ICONS } from './handicons.js';
-import { UzslEngine, prettyLabel, UZSL_SIGNS } from './uzsl.js';
+import { GROUPS, ORDER, loadLugat, findWord, searchWords } from './lugat.js';
+import { UzslEngine, prettyLabel, signVideo, UZSL_SIGNS } from './uzsl.js';
 import * as store from './storage.js';
 
 /* ------------------------------------------------------------
@@ -379,7 +380,7 @@ async function loop() {
     sending = true;
     lastFrameAt = now;
     try {
-      if (S.mode === 'uzsl' && S.uzsl && S.uzsl.ready) {
+      if (S.mode === 'uzsl' && S.uzsl && S.uzsl.ready && !S.training && !S.series) {
         await S.uzsl.send(el.video);
       } else {
         await S.hands.send({ image: el.video });
@@ -910,29 +911,44 @@ async function ensureUzsl() {
     S.uzsl = new UzslEngine();
     S.uzsl.onProgress = (p) => setRing(p, p >= 1);
     S.uzsl.onFrame = (res) => drawHolistic(res);
-    S.uzsl.onResult = (label, conf, err) => {
-      if (err || !label) {
+    S.uzsl.onResult = (top, err) => {
+      const pick = $('uzslPick');
+      pick.innerHTML = '';
+      if (err || !top) {
         el.detectLabel.textContent = t('rec.unknown');
         el.detectLabel.classList.add('dim');
         return;
       }
-      const text = prettyLabel(label);
-      el.detectLabel.textContent = text;
-      el.detectLabel.classList.remove('dim');
-      el.detectSub.textContent = Math.round(conf * 100) + '%';
-      // Ishonch past bo'lsa matnga yozmaymiz — noto'g'ri so'z aytilgandan
-      // ko'ra hech narsa aytmagan yaxshiroq.
-      if (conf >= 0.55) {
+      const say = (label) => {
+        const text = prettyLabel(label);
+        el.detectLabel.textContent = text;
+        el.detectLabel.classList.remove('dim');
         appendPhrase(text);
         if (S.settings.speakOnDetect) speak(text);
+      };
+      if (top[0].conf >= 0.7) {
+        say(top[0].label);
+        el.detectSub.textContent = Math.round(top[0].conf * 100) + '%';
         if (S.settings.effects !== 'off') {
           el.stageWrap.classList.remove('hit');
           void el.stageWrap.offsetWidth;
           el.stageWrap.classList.add('hit');
           setTimeout(() => el.stageWrap.classList.remove('hit'), 600);
         }
-      } else {
-        el.detectSub.textContent = t('uzsl.lowConf', { label: text });
+        return;
+      }
+      // Ishonch past: noto'g'ri so'z aytgandan ko'ra odamning o'zi tanlagani yaxshi
+      el.detectLabel.textContent = t('uzsl.which');
+      el.detectSub.textContent = '';
+      for (const c of top) {
+        const b = document.createElement('button');
+        b.className = 'btn';
+        b.textContent = prettyLabel(c.label);
+        b.addEventListener('click', () => {
+          pick.innerHTML = '';
+          say(c.label);
+        });
+        pick.appendChild(b);
       }
     };
   }
@@ -950,17 +966,209 @@ async function ensureUzsl() {
       el.detectLabel.textContent = t('uzsl.loading', { part: parts[k] || k });
     });
     el.detectLabel.textContent = t('uzsl.ready');
-    el.emptyHint.textContent = t('uzsl.note') + ' ' + t('uzsl.source');
+    el.emptyHint.textContent = t('uzsl.note');
     toast(t('uzsl.ready'), 'ok');
     return true;
   } catch (e) {
     toast(t('uzsl.failed') + ' ' + (e && e.message ? e.message : ''), 'err');
-    S.mode = 'vocab';
-    if (el.modeSelect) el.modeSelect.value = 'vocab';
-    refreshRecognizer();
+    applyMode('vocab');
     return false;
   }
 }
+
+/** Rejimni qo'llaydi va ikkala tanlagichni (tugmalar, ro'yxat) moslaydi */
+function applyMode(mode) {
+  S.mode = mode;
+  if (S.uzsl) S.uzsl.reset();
+  $('uzslPick').innerHTML = '';
+  el.modeSelect.value = mode;
+  document.querySelectorAll('[data-mode]').forEach((b) =>
+    b.setAttribute('aria-pressed', String((b.dataset.mode === 'uzsl') === (mode === 'uzsl')))
+  );
+  refreshRecognizer();
+}
+
+async function setMode(mode) {
+  if (mode === S.mode) return true;
+  if (mode === 'uzsl' && !(S.uzsl && S.uzsl.ready) && !(await confirmAsk(t('uzsl.ask')))) {
+    applyMode(S.mode);
+    return false;
+  }
+  applyMode(mode);
+  if (mode === 'uzsl') {
+    el.emptyHint.textContent = t('uzsl.note');
+    if (S.camera.on) await ensureUzsl();
+  }
+  return true;
+}
+
+/* ------------------------------------------------------------
+   UzSL ISHORALARI — 50 ta video
+   Video bosilganda yuklanadi. Fayl to'liq (blob) olinadi: shunda Service
+   Worker uni keshlaydi va ko'rilgan ishora internetsiz ham ochiladi.
+   ------------------------------------------------------------ */
+
+function renderUzslSigns() {
+  const box = $('uzslList');
+  if (box.childElementCount) return;
+  box.innerHTML = UZSL_SIGNS.map((id, i) => {
+    const pos = `${((i % 10) * 100) / 9}% ${Math.floor(i / 10) * 25}%`;
+    return `<button class="usign" data-sign="${esc(id)}">
+      <span class="usign-pic" style="background-position:${pos}"></span>
+      <span class="usign-name">${esc(prettyLabel(id))}</span>
+    </button>`;
+  }).join('');
+  box.querySelectorAll('.usign').forEach((b) => b.addEventListener('click', () => playSign(b)));
+}
+
+async function playSign(btn) {
+  const pic = btn.querySelector('.usign-pic');
+  let v = pic.querySelector('video');
+  if (v) {
+    if (v.paused) v.play();
+    else v.pause();
+    btn.classList.toggle('playing', !v.paused);
+    return;
+  }
+  if (btn.classList.contains('wait')) return;
+  btn.classList.add('wait');
+  try {
+    const r = await fetch(signVideo(btn.dataset.sign));
+    if (!r.ok) throw new Error(r.status);
+    // bir vaqtda bitta video: telefon xotirasi tejaladi
+    document.querySelectorAll('.usign video').forEach((o) => {
+      URL.revokeObjectURL(o.src);
+      o.closest('.usign').classList.remove('playing');
+      o.remove();
+    });
+    v = document.createElement('video');
+    v.muted = v.loop = v.playsInline = true;
+    v.src = URL.createObjectURL(await r.blob());
+    v.defaultPlaybackRate = v.playbackRate = 0.5; // asli ~1 soniya, o'rganish uchun sekinroq
+    pic.appendChild(v);
+    await v.play();
+    btn.classList.add('playing');
+  } catch (e) {
+    toast(t('uzsl.videoFail'), 'err');
+  }
+  btn.classList.remove('wait');
+}
+
+/* ------------------------------------------------------------
+   KATTA LUG'AT — imo-ishora.uz, 1557 ta video
+   ------------------------------------------------------------ */
+const LUGAT_STEP = 60;
+let lugatShown = LUGAT_STEP;
+
+function lugatVideo(w) {
+  const v = document.createElement('video');
+  v.className = 'lugat-video';
+  v.controls = v.muted = v.loop = v.playsInline = v.autoplay = true;
+  v.addEventListener('error', () => {
+    const p = document.createElement('p');
+    p.className = 'notice';
+    p.textContent = t('lugat.videoFail');
+    v.replaceWith(p);
+  });
+  v.src = w.url;
+  return v;
+}
+
+async function renderLugat() {
+  const box = $('lugatList');
+  const sel = $('lugatGroup');
+  let all;
+  try {
+    all = await loadLugat();
+  } catch (e) {
+    box.innerHTML = `<p class="notice">${esc(t('lugat.listFail'))}</p>`;
+    return;
+  }
+  if (!sel.options.length) {
+    sel.innerHTML =
+      `<option value="">${esc(t('lugat.all'))} (${all.length})</option>` +
+      ORDER.map((g) => `<option value="${g}">${esc(GROUPS[g][1])} (${all.filter((w) => w.g === g).length})</option>`).join('');
+  }
+  const found = searchWords(all, $('lugatFind').value, sel.value);
+  box.innerHTML = found.length
+    ? found
+        .slice(0, lugatShown)
+        .map(
+          (w) => `<div class="lugat-item">
+            <button class="lugat-word" data-w="${w.i}" aria-expanded="false">
+              <b>${esc(w.word)}</b><small>${esc(GROUPS[w.g][1])}</small>
+            </button></div>`
+        )
+        .join('')
+    : `<p class="notice">${esc(t('lugat.none'))}</p>`;
+  $('lugatMore').hidden = found.length <= lugatShown;
+  box.querySelectorAll('.lugat-word').forEach((b) =>
+    b.addEventListener('click', () => openWord(b, all.find((w) => w.i === +b.dataset.w)))
+  );
+}
+
+function openWord(btn, w) {
+  const wasOpen = btn.getAttribute('aria-expanded') === 'true';
+  $('lugatList').querySelectorAll('.lugat-open').forEach((d) => d.remove());
+  $('lugatList').querySelectorAll('.lugat-word').forEach((b) => b.setAttribute('aria-expanded', 'false'));
+  if (wasOpen) return;
+  btn.setAttribute('aria-expanded', 'true');
+  const d = document.createElement('div');
+  d.className = 'lugat-open';
+  d.appendChild(lugatVideo(w));
+  const row = document.createElement('div');
+  row.className = 'row';
+  const add = (label, cls, fn) => {
+    const b = document.createElement('button');
+    b.className = 'btn ' + cls;
+    b.textContent = label;
+    b.addEventListener('click', fn);
+    row.appendChild(b);
+  };
+  add(t('lugat.teach'), 'btn-primary', () => trainWord(w));
+  add(t('lugat.say'), '', () => {
+    appendPhrase(w.word);
+    speak(w.word);
+    toast(t('lugat.added', { word: w.word }), 'ok');
+  });
+  d.appendChild(row);
+  btn.parentElement.appendChild(d);
+}
+
+/** Lug'atdagi so'zni shaxsiy ro'yxatga qo'shib, o'rgatish oynasini ochadi */
+function trainWord(w) {
+  let p = S.customPhrases.find((x) => x.text === w.word);
+  if (!p) {
+    p = { id: 'd_' + w.i, text: w.word, icon: '\u{1F91F}' };
+    S.customPhrases.push(p);
+    saveCustom();
+    renderQuick();
+  }
+  applyMode('vocab'); // o'rgatilgan ishora shu rejimda taniladi
+  startTraining({ phraseId: p.id }, 'dynamic');
+  if (!S.camera.on) startCamera();
+  window.scrollTo(0, 0);
+}
+
+$('lugatFind').addEventListener('input', () => {
+  lugatShown = LUGAT_STEP;
+  renderLugat();
+});
+$('lugatGroup').addEventListener('change', () => {
+  lugatShown = LUGAT_STEP;
+  renderLugat();
+});
+$('lugatMore').addEventListener('click', () => {
+  lugatShown += LUGAT_STEP;
+  renderLugat();
+});
+
+$('uzslTry').addEventListener('click', async () => {
+  if (!(await setMode('uzsl'))) return;
+  switchScreen('say');
+  window.scrollTo(0, 0);
+  startCamera();
+});
 
 /** Holistic natijasini chizish: qo'llar yorqin, yuz nuqtalari xira */
 function drawHolistic(res) {
@@ -1042,10 +1250,10 @@ function targetLabel(target) {
   return target.text || '';
 }
 
-function startTraining(target) {
+function startTraining(target, kind = 'static') {
   S.training = {
     target,
-    kind: 'static',
+    kind,
     phase: 'setup',
     collector: null,
     repIndex: 0,
@@ -1194,6 +1402,7 @@ function renderTrain() {
     setSteps(0);
     el.trainBody.innerHTML = `
       <p class="notice"><b>${esc(name)}</b></p>
+      <div id="trVideo"></div>
       <label class="field"><span class="lbl">${esc(t('train.kind'))}</span>
         <select id="trKind">
           <option value="static">${esc(t('train.kindStatic'))}</option>
@@ -1208,6 +1417,13 @@ function renderTrain() {
         <button class="btn btn-primary" id="trStart">${esc(t('train.startRec'))}</button>
         <button class="btn btn-ghost" id="trCancel">${esc(t('train.cancel'))}</button>
       </div>`;
+    const box = $('trVideo');
+    loadLugat()
+      .then((all) => {
+        const w = findWord(all, name);
+        if (w) box.appendChild(lugatVideo(w));
+      })
+      .catch(() => {});
     $('trKind').value = tr.kind;
     $('trKind').addEventListener('change', (e) => (tr.kind = e.target.value));
     $('trCancel').addEventListener('click', () => {
@@ -1784,12 +2000,6 @@ function renderHelp() {
     <h3>${esc(t('uzsl.title'))}</h3>
     <p>${esc(t('uzsl.note'))}</p>
     <p class="hint">${esc(t('uzsl.source'))}</p>
-    <details style="margin-bottom:14px">
-      <summary style="cursor:pointer;padding:8px 0">${esc(t('uzsl.signList'))} (50)</summary>
-      <div class="quick-grid" style="margin-top:10px">${UZSL_SIGNS.map(
-        (sg) => `<div class="quick-btn" style="min-height:58px;font-size:0.86rem;cursor:default">${esc(prettyLabel(sg))}</div>`
-      ).join('')}</div>
-    </details>
     <h3>${esc(t('help.h4'))}</h3><p>${nl(t('help.p4'))}</p>
     <p class="notice" id="swInfo"></p>`;
   const sw = $('swInfo');
@@ -1810,7 +2020,7 @@ function renderHelp() {
    Ajratishning sababi: ilovani har kuni ishlatadigan odam o'rgatish va
    sozlash bo'limlarini ko'rishi shart emas, ular faqat chalg'itadi. */
 
-const SCREEN_FIRST = { say: 'quick', setup: 'vocab' };
+const SCREEN_FIRST = { say: 'quick', setup: 'lugat' };
 
 function switchScreen(name) {
   S.screen = name;
@@ -1824,6 +2034,7 @@ function switchScreen(name) {
   // sozlash ekranida katta matn maydoni kerak emas
   const say = document.querySelector('.say');
   if (say) say.hidden = name === 'setup';
+  $('modeBar').hidden = name === 'setup';
   // profil va til tanlovi faqat sozlash ekranida
   const cfg = $('topConfig');
   if (cfg) cfg.hidden = name !== 'setup';
@@ -1876,7 +2087,7 @@ function switchTab(name) {
   moveTabPill();
   // O'rgatish alohida bo'lim emas: u "Ishoralar" ichida ochiladi.
   const training = !!(S.training || S.series);
-  ['base', 'vocab', 'quick', 'kb', 'alpha', 'train', 'set', 'help'].forEach((n) => {
+  ['lugat', 'uzsl', 'base', 'vocab', 'quick', 'kb', 'alpha', 'train', 'set', 'help'].forEach((n) => {
     const p = $('panel-' + n);
     if (!p) return;
     if (n === 'vocab') p.hidden = !(name === 'vocab' && !training);
@@ -1888,6 +2099,8 @@ function switchTab(name) {
   if (name === 'train') renderTrain();
   if (name === 'kb') renderKeyboard();
   if (name === 'base') renderBase();
+  if (name === 'uzsl') renderUzslSigns();
+  if (name === 'lugat') renderLugat();
   if (name === 'vocab') {
     if (S.training || S.series) renderTrain();
     else renderVocab();
@@ -1989,24 +2202,15 @@ async function init() {
   /* kirish rejimi */
   if (el.modeSelect) {
     el.modeSelect.value = S.mode;
-    el.modeSelect.addEventListener('change', async (e) => {
-      const want = e.target.value;
-      if (want === 'uzsl') {
-        const ok = await confirmAsk(t('uzsl.ask'));
-        if (!ok) {
-          e.target.value = S.mode;
-          return;
-        }
-        S.mode = 'uzsl';
-        refreshRecognizer();
-        await ensureUzsl();
-      } else {
-        S.mode = want;
-        if (S.uzsl) S.uzsl.reset();
-        refreshRecognizer();
-      }
-    });
+    el.modeSelect.addEventListener('change', (e) => setMode(e.target.value));
   }
+  document.querySelectorAll('[data-mode]').forEach((b) =>
+    b.addEventListener('click', () => setMode(b.dataset.mode))
+  );
+  $('modeHow').addEventListener('click', () => {
+    switchScreen('setup');
+    switchTab(S.mode === 'uzsl' ? 'uzsl' : 'base');
+  });
 
   try {
     const { profiles, activeId } = await store.ensureProfile();

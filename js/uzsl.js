@@ -51,13 +51,20 @@ const BASE = {
 };
 
 export const FRAMES = 32; // model aynan 32 kadr kutadi
+const MIN_FRAMES = 5; // bundan kam kadrdan ishonchli natija chiqmaydi
+const MIN_MS = 350; // bundan qisqa harakat ishora emas
+const MAX_MS = 3000; // bitta ishoraga ajratilgan eng ko'p vaqt
+const PRE_MS = 200; // qo'l ko'rinishidan oldingi qism ham modelga kerak
+const TAIL_MS = 100;
+const GAP_MS = 300; // qo'l shuncha vaqt ko'rinmasa, ishora tugagan
+const TRAIN_ASPECT = 16 / 9; // model 1280x720 kadrlarda o'rgatilgan
 const VEC = 1662; // yuz 468*3 + tana 33*4 + o'ng qo'l 21*3 + chap qo'l 21*3
 
 /** Kadrdagi nuqtalarni modelga mos tartibda bitta vektorga yig'adi.
  *  Tartib modelni o'rgatishda ishlatilgan tartib bilan bir xil bo'lishi
  *  SHART — aks holda model mutlaqo boshqa narsani taniydi.
  *  Topilmagan qism nol bo'lib qoladi (asl loyihada ham shunday). */
-export function packFrame(res) {
+export function packFrame(res, aspect = TRAIN_ASPECT) {
   const v = new Float32Array(VEC);
   let o = 0;
   if (res.faceLandmarks) for (const l of res.faceLandmarks) { v[o++] = l.x; v[o++] = l.y; v[o++] = l.z; }
@@ -67,8 +74,32 @@ export function packFrame(res) {
   if (res.rightHandLandmarks) for (const l of res.rightHandLandmarks) { v[o++] = l.x; v[o++] = l.y; v[o++] = l.z; }
   else o += 21 * 3;
   if (res.leftHandLandmarks) for (const l of res.leftHandLandmarks) { v[o++] = l.x; v[o++] = l.y; v[o++] = l.z; }
+  // Tik ushlangan telefonda gavda kadrga nisbatan kengroq ko'rinadi.
+  // x ni model ko'rgan kadr nisbatiga keltiramiz (0 = topilmagan nuqta).
+  const k = aspect / TRAIN_ASPECT;
+  if (Math.abs(k - 1) > 0.01) {
+    for (let i = 0; i < VEC; ) {
+      if (v[i]) v[i] = 0.5 + (v[i] - 0.5) * k;
+      i += i >= 1404 && i < 1536 ? 4 : 3;
+    }
+  }
   return v;
 }
+
+/** Har xil tezlikda kelgan {t, v} kadrlarni vaqt bo'yicha bir tekis 32 taga keltiradi */
+export function resample(items) {
+  const t0 = items[0].t;
+  const span = items[items.length - 1].t - t0;
+  let j = 0;
+  return Array.from({ length: FRAMES }, (_, i) => {
+    const want = t0 + (span * i) / (FRAMES - 1);
+    while (j < items.length - 1 && Math.abs(items[j + 1].t - want) <= Math.abs(items[j].t - want)) j++;
+    return items[j].v;
+  });
+}
+
+/** Ishora videosining manzili (fayl nomida apostrof yo'q) */
+export const signVideo = (id) => 'signs/' + id.replace(/'/g, '') + '.mp4';
 
 /** Skript faylini bir marta yuklash */
 function loadScript(src) {
@@ -91,12 +122,14 @@ export class UzslEngine {
     this.session = null;
     this.holistic = null;
     this.buf = [];
-    this.onResult = null; // (label, confidence) => void
+    this.onResult = null; // ([{label, conf} x3], xato) => void
     this.onProgress = null; // (0..1) => void
     this.onFrame = null; // (results) => void  — chizish uchun
     this._busy = false;
     this._lastEmit = 0;
-    this._absent = 0;
+    this._start = 0; // ishora boshlangan vaqt (0 = kutilmoqda)
+    this._lastHand = 0;
+    this._locked = false; // natijadan keyin qo'l tushishini kutadi
   }
 
   /** Og'ir fayllarni yuklaydi. onStatus(matn) — jarayonni ko'rsatish uchun. */
@@ -148,7 +181,8 @@ export class UzslEngine {
 
   reset() {
     this.buf = [];
-    this._absent = 0;
+    this._start = 0;
+    this._locked = false;
     this.onProgress && this.onProgress(0);
   }
 
@@ -156,6 +190,7 @@ export class UzslEngine {
   async send(video) {
     if (!this.ready || this._busy) return;
     this._busy = true;
+    this._aspect = video.videoWidth ? video.videoWidth / video.videoHeight : TRAIN_ASPECT;
     try {
       await this.holistic.send({ image: video });
     } catch (e) {
@@ -166,28 +201,37 @@ export class UzslEngine {
 
   _onResults(res) {
     this.onFrame && this.onFrame(res);
-
     const hands = !!(res.rightHandLandmarks || res.leftHandLandmarks);
-    if (!hands) {
-      // Qo'l yo'qolsa yig'ishni to'xtatamiz: yarim to'lgan buferdan
-      // chiqqan bashorat tasodifiy bo'ladi.
-      if (this.buf.length) {
-        this._absent++;
-        if (this._absent > 4) this.reset();
-      }
+    this._frame(packFrame(res, this._aspect), hands, performance.now());
+  }
+
+  /* Ishora qo'l ko'ringanda boshlanadi va qo'l tushganda tugaydi. Shunda
+     tez ham, sekin ham bajarsa bo'ladi, telefon tezligi ham muhim emas.
+     Oradagi qo'l topilmagan kadrlar TASHLANMAYDI: model shunday kadrlar
+     bilan o'rgatilgan, ularsiz xato javoblar ko'payadi. */
+  _frame(v, hands, now) {
+    if (hands) this._lastHand = now;
+    const gone = now - this._lastHand > GAP_MS;
+
+    if (this._locked) {
+      if (!gone) return;
+      this.reset();
+    }
+    this.buf.push({ t: now, v });
+    if (!this._start) {
+      while (now - this.buf[0].t > PRE_MS) this.buf.shift();
+      if (hands) this._start = now;
       return;
     }
-    this._absent = 0;
+    const long = now - this._start >= MAX_MS;
+    this.onProgress && this.onProgress(Math.min(1, (now - this._start) / MAX_MS));
+    if (!gone && !long) return;
 
-    this.buf.push(packFrame(res));
-    this.onProgress && this.onProgress(this.buf.length / FRAMES);
-
-    if (this.buf.length >= FRAMES) {
-      const frames = this.buf.slice(0, FRAMES);
-      this.buf = [];
-      this.onProgress && this.onProgress(1);
-      this._predict(frames);
-    }
+    const items = this.buf.filter((f) => f.t <= this._lastHand + TAIL_MS);
+    const enough = items.length >= MIN_FRAMES && this._lastHand - this._start >= MIN_MS;
+    this.reset();
+    this._locked = long && !gone;
+    if (enough) this._predict(resample(items));
   }
 
   async _predict(frames) {
@@ -210,13 +254,12 @@ export class UzslEngine {
         probs[i] = Math.exp(logits[i] - max);
         sum += probs[i];
       }
-      let bi = 0;
-      for (let i = 1; i < probs.length; i++) if (probs[i] > probs[bi]) bi = i;
-      const conf = probs[bi] / sum;
-
-      this.onResult && this.onResult(this.labels[bi] || String(bi), conf);
+      const top = Array.from(probs, (p, i) => ({ label: this.labels[i], conf: p / sum }))
+        .sort((x, y) => y.conf - x.conf)
+        .slice(0, 3);
+      this.onResult && this.onResult(top);
     } catch (e) {
-      this.onResult && this.onResult(null, 0, e);
+      this.onResult && this.onResult(null, e);
     }
   }
 
