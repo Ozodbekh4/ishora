@@ -63,7 +63,7 @@ export const LANGS = {
     lugat: {
       title: 'UzSL lug\u02bbati: 1557 ta ishora',
       intro:
-        'So\u02bbzni bosing \u2014 ishora videosi ochiladi. "Kameraga o\u02bbrgatish"ni bosib, uni 3 marta takrorlasangiz, ilova shu ishorangizni taniydigan bo\u02bbladi.',
+        'So\u02bbzni bosing \u2014 ishora videosi ochiladi. Kamera bu ishoralarni taniydi: bittasini bir marta ko\u02bbrsating, qo\u02bblingizni tushiring va 5 ta variantdan keraklisini bosing.',
       find: 'So\u02bbz qidirish',
       all: 'Barcha guruhlar',
       more: 'Yana ko\u02bbrsatish',
@@ -94,6 +94,8 @@ export const LANGS = {
     },
 
     mode: {
+      lugat: 'UzSL lug\u02bbati \u2014 1454 ta so\u02bbz',
+      lugatSub: '5 ta variant beradi, siz tanlaysiz',
       own: 'Oddiy ishoralar',
       ownSub: 'yengil, internetsiz ishlaydi',
       uzsl: 'UzSL \u2014 50 ta haqiqiy ishora',
@@ -122,7 +124,7 @@ export const LANGS = {
       needFace: 'Yuzingiz kameraga ko\u02bbrinsin',
       lowConf: 'Ishonchsiz: {label}',
       note:
-        'Ishorani boshlang va tugatgach qo\u02bblingizni pastga tushiring \u2014 so\u02bbz shundan keyin chiqadi. Ishonch past bo\u02bblsa, uchta variantdan birini tanlaysiz.',
+        'Ishorani boshlang va tugatgach qo\u02bblingizni pastga tushiring \u2014 so\u02bbz shundan keyin chiqadi. Ishonch past bo\u02bblsa, variantlardan birini tanlaysiz.',
       which: 'Qaysi biri?',
       avatar:
         'Videodagi odam \u2014 kompyuterda yaratilgan qahramon, harakatlar haqiqiy ishora yozuvidan olingan. Barmoq shakli ba\u02bczan noaniq chiqadi, shubha bo\u02bblsa rasmiy lug\u02bbatga qarang.',

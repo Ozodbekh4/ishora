@@ -48,12 +48,15 @@ const BASE = {
   ort: CDN + 'onnxruntime-web@1.31.1/dist/',
   model: 'models/uzsl-50.onnx',
   labels: 'models/uzsl-50-labels.json',
+  bigModel: 'models/lugat.onnx',
+  bigLabels: 'models/lugat-labels.json',
 };
 
 export const FRAMES = 32; // model aynan 32 kadr kutadi
 const MIN_FRAMES = 5; // bundan kam kadrdan ishonchli natija chiqmaydi
 const MIN_MS = 350; // bundan qisqa harakat ishora emas
 const MAX_MS = 3000; // bitta ishoraga ajratilgan eng ko'p vaqt
+const MAX_BIG_MS = 5500; // lug'atda ikki bo'g'inli, uzunroq ishoralar bor
 const PRE_MS = 200; // qo'l ko'rinishidan oldingi qism ham modelga kerak
 const TAIL_MS = 100;
 const GAP_MS = 300; // qo'l shuncha vaqt ko'rinmasa, ishora tugagan
@@ -114,8 +117,13 @@ function loadScript(src) {
   });
 }
 
+import { takeFrame, isRaised, featurize, DIM, STEPS } from './lugatnet.js';
+
 export class UzslEngine {
   constructor() {
+    this.big = false; // true — 1454 so'zli lug'at modeli
+    this.bigSession = null;
+    this.bigLabels = [];
     this.ready = false;
     this.loading = false;
     this.labels = [];
@@ -130,6 +138,17 @@ export class UzslEngine {
     this._start = 0; // ishora boshlangan vaqt (0 = kutilmoqda)
     this._lastHand = 0;
     this._locked = false; // natijadan keyin qo'l tushishini kutadi
+  }
+
+  /** Lug'at modelini yuklaydi (load() dan keyin) */
+  async loadBig(onStatus) {
+    if (this.bigSession) return;
+    onStatus && onStatus('model');
+    this.bigLabels = await fetch(BASE.bigLabels).then((r) => {
+      if (!r.ok) throw new Error('lugat-labels ' + r.status);
+      return r.json();
+    });
+    this.bigSession = await window.ort.InferenceSession.create(BASE.bigModel, { executionProviders: ['wasm'] });
   }
 
   /** Og'ir fayllarni yuklaydi. onStatus(matn) — jarayonni ko'rsatish uchun. */
@@ -201,6 +220,11 @@ export class UzslEngine {
 
   _onResults(res) {
     this.onFrame && this.onFrame(res);
+    if (this.big) {
+      const f = takeFrame(res, this._aspect);
+      this._frame(f, isRaised(f), performance.now());
+      return;
+    }
     const hands = !!(res.rightHandLandmarks || res.leftHandLandmarks);
     this._frame(packFrame(res, this._aspect), hands, performance.now());
   }
@@ -223,15 +247,35 @@ export class UzslEngine {
       if (hands) this._start = now;
       return;
     }
-    const long = now - this._start >= MAX_MS;
-    this.onProgress && this.onProgress(Math.min(1, (now - this._start) / MAX_MS));
+    const max = this.big ? MAX_BIG_MS : MAX_MS;
+    const long = now - this._start >= max;
+    this.onProgress && this.onProgress(Math.min(1, (now - this._start) / max));
     if (!gone && !long) return;
 
     const items = this.buf.filter((f) => f.t <= this._lastHand + TAIL_MS);
     const enough = items.length >= MIN_FRAMES && this._lastHand - this._start >= MIN_MS;
     this.reset();
     this._locked = long && !gone;
-    if (enough) this._predict(resample(items));
+    if (!enough) return;
+    if (this.big) this._predictBig(items);
+    else this._predict(resample(items));
+  }
+
+  async _predictBig(items) {
+    const x = featurize(items);
+    if (!x || !this.bigSession) return;
+    try {
+      const out = await this.bigSession.run({ x: new window.ort.Tensor('float32', x, [1, DIM, STEPS]) });
+      const top = Array.from(out.s.data, (conf, i) => ({ label: this.bigLabels[i], conf }))
+        .sort((a, b) => b.conf - a.conf)
+        .slice(0, 5);
+      // O'zi yozib yubormaydi: model ko'rmagan odamda "ishonchli" javoblarning
+      // ham yarmi xato chiqdi. So'zni doim foydalanuvchi tanlaydi.
+      top.sure = false;
+      if (this.big) this.onResult && this.onResult(top);
+    } catch (e) {
+      this.onResult && this.onResult(null, e);
+    }
   }
 
   async _predict(frames) {
@@ -257,6 +301,7 @@ export class UzslEngine {
       const top = Array.from(probs, (p, i) => ({ label: this.labels[i], conf: p / sum }))
         .sort((x, y) => y.conf - x.conf)
         .slice(0, 3);
+      top.sure = top[0].conf >= 0.7;
       this.onResult && this.onResult(top);
     } catch (e) {
       this.onResult && this.onResult(null, e);

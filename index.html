@@ -80,6 +80,9 @@
         <button class="mode" data-mode="vocab" aria-pressed="true">
           <strong data-i18n="mode.own"></strong><span data-i18n="mode.ownSub"></span>
         </button>
+        <button class="mode" data-mode="lugat" aria-pressed="false">
+          <strong data-i18n="mode.lugat"></strong><span data-i18n="mode.lugatSub"></span>
+        </button>
         <button class="mode" data-mode="uzsl" aria-pressed="false">
           <strong data-i18n="mode.uzsl"></strong><span data-i18n="mode.uzslSub"></span>
         </button>
@@ -138,6 +141,7 @@
             <option value="vocab" data-i18n="cam.modeVocab"></option>
             <option value="alpha" data-i18n="cam.modeAlpha"></option>
             <option value="all" data-i18n="cam.modeAll"></option>
+            <option value="lugat" data-i18n="mode.lugat"></option>
             <option value="uzsl" data-i18n="cam.modeUzsl"></option>
           </select>
           <p class="hint" id="emptyHint" style="margin: 0"></p>
@@ -163,6 +167,7 @@
         <div class="panel" id="panel-lugat" role="tabpanel" hidden style="margin-top: 18px">
           <h3 data-i18n="lugat.title"></h3>
           <p class="hint" data-i18n="lugat.intro"></p>
+          <button class="btn btn-primary" id="lugatTry" style="margin-top: 12px" data-i18n="uzsl.try"></button>
           <div class="row" style="margin: 12px 0">
             <label class="sr-only" for="lugatFind" data-i18n="lugat.find"></label>
             <input type="search" id="lugatFind" data-i18n-placeholder="lugat.find" style="flex: 1; min-width: 180px" />

@@ -1547,7 +1547,7 @@ html[data-fx='off'] .stage-wrap.live::after {
 /* ---- Rejim tanlash (birinchi ekran) ---- */
 .modebar {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 10px;
 }
 .mode {

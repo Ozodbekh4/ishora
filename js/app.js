@@ -325,7 +325,7 @@ async function startCamera() {
     el.camToggle.textContent = t('cam.stop');
     setStatus('ready');
     loop();
-    if (S.mode === 'uzsl') ensureUzsl();
+    if (isUzsl()) ensureUzsl();
   } catch (e) {
     const name = e && e.name;
     if (name === 'NotAllowedError' || name === 'SecurityError') {
@@ -380,7 +380,7 @@ async function loop() {
     sending = true;
     lastFrameAt = now;
     try {
-      if (S.mode === 'uzsl' && S.uzsl && S.uzsl.ready && !S.training && !S.series) {
+      if (isUzsl() && S.uzsl && S.uzsl.ready && !S.training && !S.series) {
         await S.uzsl.send(el.video);
       } else {
         await S.hands.send({ image: el.video });
@@ -906,6 +906,9 @@ el.scriptSelect.addEventListener('change', () => {
    Alohida model, alohida kuzatuv quvuri. Faqat so'ralganda yuklanadi.
    ------------------------------------------------------------ */
 
+/** To'liq gavdani kuzatadigan rejimlar: 50 ta ishora va katta lug'at */
+const isUzsl = () => S.mode === 'uzsl' || S.mode === 'lugat';
+
 async function ensureUzsl() {
   if (!S.uzsl) {
     S.uzsl = new UzslEngine();
@@ -926,9 +929,9 @@ async function ensureUzsl() {
         appendPhrase(text);
         if (S.settings.speakOnDetect) speak(text);
       };
-      if (top[0].conf >= 0.7) {
+      if (top.sure) {
         say(top[0].label);
-        el.detectSub.textContent = Math.round(top[0].conf * 100) + '%';
+        el.detectSub.textContent = S.mode === 'uzsl' ? Math.round(top[0].conf * 100) + '%' : '';
         if (S.settings.effects !== 'off') {
           el.stageWrap.classList.remove('hit');
           void el.stageWrap.offsetWidth;
@@ -952,7 +955,9 @@ async function ensureUzsl() {
       }
     };
   }
-  if (S.uzsl.ready) return true;
+  S.uzsl.big = S.mode === 'lugat';
+  S.uzsl.reset();
+  if (S.uzsl.ready && (S.mode !== 'lugat' || S.uzsl.bigSession)) return true;
 
   const parts = {
     labels: t('uzsl.partLabels'),
@@ -962,9 +967,12 @@ async function ensureUzsl() {
   };
   try {
     el.detectLabel.classList.add('dim');
-    await S.uzsl.load((k) => {
+    const st = (k) => {
       el.detectLabel.textContent = t('uzsl.loading', { part: parts[k] || k });
-    });
+    };
+    await S.uzsl.load(st);
+    if (S.mode === 'lugat') await S.uzsl.loadBig(st);
+    S.uzsl.big = S.mode === 'lugat';
     el.detectLabel.textContent = t('uzsl.ready');
     el.emptyHint.textContent = t('uzsl.note');
     toast(t('uzsl.ready'), 'ok');
@@ -979,23 +987,27 @@ async function ensureUzsl() {
 /** Rejimni qo'llaydi va ikkala tanlagichni (tugmalar, ro'yxat) moslaydi */
 function applyMode(mode) {
   S.mode = mode;
-  if (S.uzsl) S.uzsl.reset();
+  store.setSetting('mode', mode);
+  if (S.uzsl) {
+    S.uzsl.big = mode === 'lugat';
+    S.uzsl.reset();
+  }
   $('uzslPick').innerHTML = '';
   el.modeSelect.value = mode;
   document.querySelectorAll('[data-mode]').forEach((b) =>
-    b.setAttribute('aria-pressed', String((b.dataset.mode === 'uzsl') === (mode === 'uzsl')))
+    b.setAttribute('aria-pressed', String(b.dataset.mode === (isUzsl() ? mode : 'vocab')))
   );
   refreshRecognizer();
 }
 
 async function setMode(mode) {
   if (mode === S.mode) return true;
-  if (mode === 'uzsl' && !(S.uzsl && S.uzsl.ready) && !(await confirmAsk(t('uzsl.ask')))) {
+  if ((mode === 'uzsl' || mode === 'lugat') && !isUzsl() && !(S.uzsl && S.uzsl.ready) && !(await confirmAsk(t('uzsl.ask')))) {
     applyMode(S.mode);
     return false;
   }
   applyMode(mode);
-  if (mode === 'uzsl') {
+  if (isUzsl()) {
     el.emptyHint.textContent = t('uzsl.note');
     if (S.camera.on) await ensureUzsl();
   }
@@ -1150,6 +1162,12 @@ function trainWord(w) {
   window.scrollTo(0, 0);
 }
 
+$('lugatTry').addEventListener('click', async () => {
+  if (!(await setMode('lugat'))) return;
+  switchScreen('say');
+  window.scrollTo(0, 0);
+  startCamera();
+});
 $('lugatFind').addEventListener('input', () => {
   lugatShown = LUGAT_STEP;
   renderLugat();
@@ -2209,8 +2227,12 @@ async function init() {
   );
   $('modeHow').addEventListener('click', () => {
     switchScreen('setup');
-    switchTab(S.mode === 'uzsl' ? 'uzsl' : 'base');
+    switchTab(S.mode === 'uzsl' ? 'uzsl' : S.mode === 'lugat' ? 'lugat' : 'base');
   });
+
+  // oxirgi tanlangan rejim: har safar qayta tanlash shart emas
+  const savedMode = store.getSetting('mode', 'vocab');
+  if ([...el.modeSelect.options].some((x) => x.value === savedMode)) applyMode(savedMode);
 
   try {
     const { profiles, activeId } = await store.ensureProfile();

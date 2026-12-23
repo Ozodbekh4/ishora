@@ -4,7 +4,7 @@
    Egasi: "SHAROIT PLYUS" (imo-ishora.uz). Loyiha egasining aytishicha,
    foydalanishga ruxsat olingan.
 
-   Ilovada so'zlar ro'yxati saqlanadi (data/lugat.txt), videolar esa
+   Ilovada so'zlar ro'yxati saqlanadi (js/lugat.txt), videolar esa
    lug'atning o'z serveridan ochiladi — shuning uchun internet kerak.
    Qator tuzilishi:  guruh|raqam-nom|video-belgi|so'z
    ============================================================ */
@@ -51,7 +51,7 @@ let list = null;
 
 export async function loadLugat() {
   if (list) return list;
-  const r = await fetch('data/lugat.txt');
+  const r = await fetch('js/lugat.txt');
   if (!r.ok) throw new Error('lugat ' + r.status);
   list = (await r.text())
     .trim()
